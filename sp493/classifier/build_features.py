@@ -81,7 +81,8 @@ class SentenceTransformerEncoder:
         if revision:
             kw["revision"] = revision
         self._m = SentenceTransformer(name, **kw)
-        self.dim = self._m.get_sentence_embedding_dimension()
+        get_dim = getattr(self._m, "get_embedding_dimension", None) or self._m.get_sentence_embedding_dimension
+        self.dim = get_dim()                       # renamed in sentence-transformers 6.x
         self.batch_size = batch_size
 
     def encode(self, strings, batch_size=None):
