@@ -13,3 +13,10 @@ models/
 
 # regenerable sentence cache from analysis_calls/10_old_vernacular.py (32 MB)
 analysis_calls/out_vernacular/units_cache.csv.gz
+
+# Text- and label-bearing research files: local only, never committed
+sp493/analysis_full/sentences.csv.gz
+sp493/validation/sample.csv
+sp493/validation/sample_labels_*.csv
+sp493/validation/labels/
+sp493/validation/*adjudicat*.csv
