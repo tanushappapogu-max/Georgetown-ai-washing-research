@@ -1,0 +1,10 @@
+# Everything under private/ holds labels, sentence text, embeddings, models or unit-level predictions.
+private/
+# Belt and braces: model and embedding files never get committed from anywhere in this folder.
+*.joblib
+*.npy
+*.npz
+*.pkl
+*.pt
+*.safetensors
+*.csv.gz
