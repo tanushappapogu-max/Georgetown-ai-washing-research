@@ -1,4 +1,6 @@
 import collections
+import json
+import random
 import sys
 import tempfile
 import unittest
@@ -85,6 +87,71 @@ class Encoding(unittest.TestCase):
             again = tk.Tokenizer.load(path)
         for s in CORPUS[:5]:
             self.assertEqual(again.encode(s), self.tok.encode(s))
+
+
+class AuditRegressions(unittest.TestCase):
+    """Bugs found in the 2026-11-10 audit (four independent auditors); each test failed on the first version."""
+
+    def test_protected_term_after_hyphen_is_split_out(self):
+        self.assertEqual(tk.pretokenize("non-AI pre-ChatGPT non-AIDA"),
+                         [M + "non", "-", "AI", M + "pre", "-", "ChatGPT", M + "non-AIDA"])
+
+    def test_digits_look_the_same_after_a_space(self):
+        counts = tk.count_pretokens(["Revenue grew 4.2 billion.", "Revenue was $4.2 billion."] * 20)
+        tok = tk.train(counts, vocab_size=120, min_char_count=1)
+        self.assertEqual(tok.tokenize("grew 4.2")[-3:], tok.tokenize("$4.2")[-3:])
+        self.assertFalse([m for m in tok.merges if any(c.isdigit() for c in m[0] + m[1])])
+
+    def test_merges_never_produce_a_protected_form(self):
+        counts = collections.Counter({M + "HPAI": 50, M + "FAIR": 50, M + "AIDA": 50, M + "AI": 50, "AI": 50})
+        tok = tk.train(counts, vocab_size=80, min_char_count=1, min_word_count=1)
+        self.assertFalse([m for m in tok.merges if m[0] + m[1] in tk.PROTECTED_FORMS])
+        for w in ("HPAI", "FAIR", "AIDA"):
+            self.assertFalse(tk.PROTECTED_FORMS & set(tok.tokenize(w)), w)
+
+    def test_touching_unknown_characters_are_one_unk(self):
+        tok = build()
+        for s in ["��", "売上高、利益"]:
+            self.assertEqual(tok.tokenize(s), [M, tk.UNK], s)
+
+    def test_normalize_is_idempotent(self):
+        tricky = ["e", "=", " ", "­", "́", "̸", "�", "™", "½", "″", "‑",
+                  "​", "\x80", " ", "¨", ".", "…", "▁", "A", "I", "-", "﻿", "\t"]
+        rng = random.Random(7)
+        for _ in range(20000):
+            s = "".join(rng.choice(tricky) for _ in range(rng.randint(1, 8)))
+            once = tk.normalize(s)
+            self.assertEqual(tk.normalize(once), once, repr(s))
+
+    def test_normalize_symbols_and_broken_dashes(self):
+        self.assertEqual(tk.normalize("″x″ IQ™ ½ a​b"), '"x" IQ 1/2 ab')
+        self.assertEqual(tk.normalize("Swinburne ­ Morgan, cost � margin, trans­formation"),
+                         "Swinburne - Morgan, cost - margin, transformation")
+        self.assertEqual(tk.normalize("Operator.......... 3 and a\x80b\x07c"), "Operator... 3 and abc")
+        self.assertEqual(tk.pretokenize(tk.normalize("OpenAI™")), [M + "OpenAI"])
+
+    def test_load_rejects_inconsistent_files(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "tok.json"
+            build().save(path)
+            data = json.loads(path.read_text(encoding="utf-8"))
+            data["vocab"].remove("".join(data["merges"][-1]))
+            path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                tk.Tokenizer.load(path)
+            path.write_text("[]", encoding="utf-8")
+            with self.assertRaises(ValueError):
+                tk.Tokenizer.load(path)
+
+    def test_pct_is_nearest_rank(self):
+        self.assertEqual(tk.pct(list(range(1, 21)), 95), 19)
+        self.assertEqual(tk.pct([1, 2, 3, 4], 50), 2)
+        self.assertEqual(tk.pct([], 50), 0)
+
+    def test_report_survives_a_tiny_sample(self):
+        info = {"corpus": "x", "sha256": "0" * 64, "rows": 2, "limit": 2, "count_s": 0, "train_s": 0}
+        tk.build_report(build(), info, [("A_2021Q1_0", "A", "Hello."), ("A_2021Q1_1", "A", "Bye.")],
+                        collections.Counter(), collections.Counter())
 
 
 if __name__ == "__main__":

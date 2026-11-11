@@ -7,21 +7,28 @@ No pretrained vocabulary is used: the vocabulary is learned from the S&P 493 cal
    "hyperscaler") become single tokens if they are frequent enough; tokenizer_report.md shows what happened.
 2. Cased. BERT-base uncased (the vocabulary FinBERT is built on) lowercases, so "AI" becomes "ai" and
    "US" becomes "us".
-3. Every digit is its own token. Numbers don't use up vocabulary, and "4.2" looks the same to the model
-   wherever it appears (this matters for the specificity head: quantified vs vague).
-4. A short list of AI acronyms (PROTECTED) is always exactly one token. Everything else has to earn its
-   token by frequency.
-5. Transcript clean-up before splitting: Unicode NFKC, curly quotes to straight, hyphen-like dashes to "-",
-   soft hyphens removed.
-6. Characters at or above U+2100, or rarer than --min-char-count, become [UNK], and a run of them is one
-   [UNK]. The corpus has some Japanese text and U+FFFD replacement characters (broken encodings); the
-   report lists where.
-7. Smaller vocabulary (16k by default, vs BERT's 30k) to match a small model.
+3. Every digit is its own token and digits are never merged, so "4" is the same token in "grew 4.2" and
+   "$4.2" (after a space it is preceded by a bare word-start token). Numbers don't use up vocabulary
+   (this matters for the specificity head: quantified vs vague).
+4. A short list of AI acronyms (PROTECTED) is always exactly one token, also after a hyphen or apostrophe
+   ("non-AI" -> non, -, AI). No merge may rebuild a protected token, so its id never appears inside other
+   words (CHAIR, HPAI, AIDA). Everything else has to earn its token by frequency.
+5. Transcript clean-up before splitting (normalize, idempotent): control and zero-width characters removed;
+   a soft hyphen or U+FFFD standing between spaces (a dash broken in PDF extraction) becomes "-"; Unicode
+   NFKC; curly quotes to straight, hyphen-like dashes to "-", fraction slash to "/", trademark signs
+   removed (before and after NFKC, so "OpenAI(TM)" stays protected); runs of 4+ dots (dot leaders) become "...".
+6. Characters at or above U+2100, or rarer than --min-char-count, become [UNK], and a run of touching
+   unknown characters is one [UNK]. The corpus has some Japanese text and U+FFFD replacement characters
+   (broken encodings); the report lists where.
+7. Smaller vocabulary (16k by default, vs BERT's 30k) to match a small model. If the corpus cannot fill it,
+   the vocabulary comes out smaller (a warning is printed): size embeddings from len(tokenizer).
 
 Text is first split into words, digits and punctuation ("pretokens"). A pretoken that follows whitespace
 carries the marker "▁" (as in SentencePiece), so decode() can put the spaces back, and merges never
-cross a word boundary. Training is deterministic: ties between equally frequent pairs are broken
-alphabetically, so the same corpus always gives the same tokenizer.
+cross a word boundary. Promise: decode(encode(s)) == " ".join(normalize(s).split()) whenever every character
+of normalize(s) is in the alphabet. Training is deterministic: ties between equally frequent pairs are broken
+alphabetically, so the same corpus always gives the same tokenizer (audited 2026-11-10 against a
+recount-from-scratch reference BPE and across hash seeds).
 
 Usage (from the repo root):
   .venv/bin/python sp493/model/tokenizer.py --limit 200000     # quick run on the first 200k sentences
@@ -32,12 +39,14 @@ import argparse
 import collections
 import csv
 import gzip
+import hashlib
 import heapq
 import json
 import re
 import statistics
 import time
 import unicodedata
+import warnings
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -49,28 +58,38 @@ SPECIALS = [PAD, UNK, CLS, SEP, MASK]          # ids 0-4, fixed
 MARK = "▁"                                 # "starts a new word"
 PROTECTED = ["AI", "AIs", "A.I.", "GenAI", "OpenAI", "ChatGPT", "LLM", "LLMs", "AGI", "NLP"]
 PROTECTED_SET = set(PROTECTED)
+PROTECTED_FORMS = frozenset(form for t in PROTECTED for form in (MARK + t, t))
 MAX_CODEPOINT = 0x2100                          # Latin scripts, punctuation, currency; nothing above
 FORMAT = "ai-washing-bpe"
-VERSION = 1
+VERSION = 2
 
 _TRANSLATE = str.maketrans({
-    "‘": "'", "’": "'", "‛": "'", "′": "'",
+    "‘": "'", "’": "'", "‛": "'", "′": "'", "´": "'",
     "“": '"', "”": '"', "„": '"', "″": '"',
     "‐": "-", "‑": "-", "‒": "-", "–": "-", "−": "-",
-    "―": "—",
-    "­": None,
+    "―": "—", "⁄": "/",
+    "™": None, "℠": None,             # trademark / service mark
+    "­": None,                             # soft hyphen inside a word
     MARK: " ",
 })
+_INVISIBLE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f​-‍⁠﻿]")
+_SPACED_DASH = re.compile(r"(?<=\s)[­�](?=\s)")
+_DOT_RUN = re.compile(r"\.{4,}")
+
 _LETTERS = r"[^\W\d_]+"
+_PROT_WORD = (r"(?:" + "|".join(re.escape(t) for t in sorted(PROTECTED, key=len, reverse=True))
+              + r")(?![^\W\d_])")
 _PRETOKEN = re.compile(
-    r"(?<![^\W\d_])(?:" + "|".join(re.escape(t) for t in sorted(PROTECTED, key=len, reverse=True)) + r")(?![^\W\d_])"
-    r"|" + _LETTERS + r"(?:['\-]" + _LETTERS + r")*"
-    r"|\d|\S")
+    r"(?<![^\W\d_])" + _PROT_WORD
+    + r"|" + _LETTERS + r"(?:['\-](?!" + _PROT_WORD + r")" + _LETTERS + r")*"
+    + r"|\d|\S")
 _OUTSIDE = re.compile(r"[^\u0000-⃿]")
 
 
 def normalize(text):
-    return unicodedata.normalize("NFKC", text).translate(_TRANSLATE)
+    text = _SPACED_DASH.sub("-", _INVISIBLE.sub("", text))
+    text = unicodedata.normalize("NFKC", text.translate(_TRANSLATE)).translate(_TRANSLATE)
+    return _DOT_RUN.sub("...", _SPACED_DASH.sub("-", text))
 
 
 def pretokenize(text):
@@ -115,9 +134,21 @@ class Tokenizer:
         self.alphabet = set(alphabet)
         self.meta = dict(meta or {})
         self._cache = {}
+        self._check()
+
+    def _check(self):
+        """Refuse an inconsistent tokenizer instead of quietly encoding worse."""
         for i, s in enumerate(SPECIALS):
-            if self.id_to_token[i] != s:
+            if i >= len(self.id_to_token) or self.id_to_token[i] != s:
                 raise ValueError(f"special token {s} must have id {i}")
+        if len(self.token_to_id) != len(self.id_to_token):
+            raise ValueError("vocab has duplicate tokens")
+        if any(len(p) != 2 for p in self.merges):
+            raise ValueError("every merge must be a pair")
+        missing = [t for t in [MARK, *self.alphabet_list, *PROTECTED_FORMS] if t not in self.token_to_id]
+        missing += [t for a, b in self.merges for t in (a, b, a + b) if t not in self.token_to_id]
+        if missing:
+            raise ValueError(f"vocab lacks {len(missing)} tokens, e.g. {missing[:5]}")
 
     def __len__(self):
         return len(self.id_to_token)
@@ -162,7 +193,10 @@ class Tokenizer:
     def tokenize(self, text):
         out = []
         for p in pretokenize(normalize(text)):
-            out.extend(self._encode_pretoken(p))
+            toks = self._encode_pretoken(p)
+            if out and out[-1] == UNK and toks[0] == UNK:
+                toks = toks[1:]          # no space in between: touching unknown characters stay one [UNK]
+            out.extend(toks)
         return out
 
     def encode(self, text):
@@ -185,12 +219,21 @@ class Tokenizer:
     def load(cls, path):
         with open(path, encoding="utf-8") as f:
             data = json.load(f)
-        if data.get("format") != FORMAT or data.get("version") != VERSION:
+        if not isinstance(data, dict) or data.get("format") != FORMAT or data.get("version") != VERSION:
             raise ValueError(f"{path} is not a {FORMAT} v{VERSION} tokenizer")
-        if data["specials"] != SPECIALS or data["protected"] != PROTECTED or data["max_codepoint"] != MAX_CODEPOINT:
+        if (data.get("specials") != SPECIALS or data.get("protected") != PROTECTED
+                or data.get("max_codepoint") != MAX_CODEPOINT):
             raise ValueError(f"{path} was trained with different specials, protected terms or character range "
                              "than this code; retrain it")
-        return cls(data["vocab"], data["merges"], data["alphabet"], data["meta"])
+        for key in ("vocab", "merges", "alphabet"):
+            if not isinstance(data.get(key), list):
+                raise ValueError(f"{path}: '{key}' is missing or not a list")
+        meta = data.get("meta") or {}
+        trained_on = meta.get("unicode_version")
+        if trained_on and trained_on != unicodedata.unidata_version:
+            warnings.warn(f"{path} was trained with Unicode {trained_on}, this Python has "
+                          f"{unicodedata.unidata_version}; NFKC may differ for rare characters")
+        return cls(data["vocab"], data["merges"], data["alphabet"], meta)
 
 
 # ---------------------------------------------------------------------------
@@ -213,14 +256,18 @@ def choose_alphabet(counts, min_char_count):
                   if n >= min_char_count and ord(ch) < MAX_CODEPOINT and not ch.isspace())
 
 
-def learn_merges(words, freqs, n_new, seen, min_pair_count=2):
+def learn_merges(words, freqs, n_new, seen, min_pair_count=2, blocked=frozenset()):
     """Classic BPE: repeatedly merge the most frequent adjacent pair of symbols. Pair counts are updated
-    only for the words that contain the merged pair, so each merge is cheap. Returns (merges, new tokens)."""
+    only for the words that contain the merged pair, so each merge is cheap. Pairs containing UNK, or whose
+    merge would produce a string in `blocked`, are never counted or merged. Returns (merges, new tokens)."""
+    def countable(p):
+        return UNK not in p and p[0] + p[1] not in blocked
+
     pair_counts = collections.defaultdict(int)
     where = collections.defaultdict(set)
     for i, w in enumerate(words):
         for p in zip(w, w[1:]):
-            if UNK not in p:
+            if countable(p):
                 pair_counts[p] += freqs[i]
                 where[p].add(i)
     heap = [(-n, p) for p, n in pair_counts.items()]
@@ -246,13 +293,13 @@ def learn_merges(words, freqs, n_new, seen, min_pair_count=2):
                 continue
             f = freqs[i]
             for p in zip(w, w[1:]):
-                if UNK not in p:
+                if countable(p):
                     pair_counts[p] -= f
                     touched.add(p)
             w = _merge(w, a, b, merged)
             words[i] = w
             for p in zip(w, w[1:]):
-                if UNK not in p:
+                if countable(p):
                     pair_counts[p] += f
                     where[p].add(i)
                     touched.add(p)
@@ -275,16 +322,19 @@ def train(counts, vocab_size=16000, min_char_count=100, min_word_count=2, min_pa
     words, freqs = [], []
     for p in sorted(counts):
         n = counts[p]
-        if n < min_word_count or _body(p) in PROTECTED_SET:
-            continue
+        body = _body(p)
+        if n < min_word_count or body in PROTECTED_SET or body.isdigit():
+            continue                       # digits stay bare: "▁4" encodes as "▁", "4"
         syms = shaper.symbols(p)
         if len(syms) > 1:
             words.append(syms)
             freqs.append(n)
-    merges, new_tokens = learn_merges(words, freqs, vocab_size - len(base), set(base), min_pair_count)
+    merges, new_tokens = learn_merges(words, freqs, vocab_size - len(base), set(base), min_pair_count,
+                                      blocked=PROTECTED_FORMS)
     meta = {"vocab_size_requested": vocab_size, "min_char_count": min_char_count,
             "min_word_count": min_word_count, "min_pair_count": min_pair_count,
-            "distinct_pretokens": len(counts), "pretokens_used_for_merges": len(words)}
+            "distinct_pretokens": len(counts), "pretokens_used_for_merges": len(words),
+            "unicode_version": unicodedata.unidata_version}
     return Tokenizer(base + new_tokens, merges, alphabet, meta)
 
 
@@ -293,9 +343,10 @@ def train(counts, vocab_size=16000, min_char_count=100, min_word_count=2, min_pa
 # ---------------------------------------------------------------------------
 
 REPORT_TERMS = [
-    "AI", "AI-powered", "artificial intelligence", "machine learning", "generative AI", "agentic",
+    "AI", "AI-powered", "non-AI", "artificial intelligence", "machine learning", "generative AI", "agentic",
     "large language models", "Copilot", "Gemini", "Agentforce", "hyperscaler", "hyperscalers", "inference",
-    "Trainium", "Blackwell", "NotebookLM", "EBITDA", "year-over-year", "basis points", "$4.2 billion", "23%",
+    "Trainium", "Blackwell", "NotebookLM", "CHAIR", "HPAI", "EBITDA", "year-over-year", "basis points",
+    "$4.2 billion", "grew 4.2", "23%",
 ]
 
 
@@ -308,9 +359,18 @@ def iter_rows(path, limit=None):
             yield row
 
 
+def file_sha256(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
 def pct(xs, q):
+    """Nearest-rank percentile; 0 for an empty list."""
     xs = sorted(xs)
-    return xs[min(len(xs) - 1, int(q / 100 * len(xs)))]
+    return xs[max(0, -(-q * len(xs) // 100) - 1)] if xs else 0
 
 
 def build_report(tok, info, sample, outside_rows, fffd_rows):
@@ -331,11 +391,12 @@ def build_report(tok, info, sample, outside_rows, fffd_rows):
         calls = {u.rsplit("_", 1)[0] for u, _, _ in trio}
         if len(calls) == 1:
             windows.append(sum(enc[u] for u, _, _ in trio) + 3)   # [CLS] prev [SEP] target [SEP] next
+    n_win, n_sample = max(len(windows), 1), max(len(sample), 1)
     lines = [
         "# Tokenizer report", "",
-        f"Corpus: `{info['corpus']}`, {info['rows']:,} sentences read"
+        f"Corpus: `{info['corpus']}` (sha256 {info['sha256'][:16]}...), {info['rows']:,} sentences read"
         + (f" (limited to the first {info['limit']:,})" if info["limit"] else "") + ".",
-        f"Vocabulary: {len(tok):,} tokens ({len(SPECIALS)} special, {2 * len(PROTECTED)} protected forms, "
+        f"Vocabulary: {len(tok):,} tokens ({len(SPECIALS)} special, {len(PROTECTED_FORMS)} protected forms, "
         f"{len(tok.alphabet_list) + 1} base characters incl. the word marker, {len(tok.merges):,} merges).",
         f"Settings: {json.dumps(tok.meta)}.",
         f"Time: counting {info['count_s']:.0f}s, training {info['train_s']:.0f}s.", "",
@@ -343,25 +404,27 @@ def build_report(tok, info, sample, outside_rows, fffd_rows):
         f"Measured on {len(sample):,} sample sentences (rows whose index mod 50 is 0, 1 or 2; they were part of "
         "training, which is fine for a tokenizer because it uses no labels).", "",
         "| measure | value |", "|---|---|",
-        f"| tokens per sentence: mean / median / 95th / 99th / max | {statistics.mean(sent_lens):.1f} / "
-        f"{pct(sent_lens, 50)} / {pct(sent_lens, 95)} / {pct(sent_lens, 99)} / {max(sent_lens)} |",
+        f"| tokens per sentence: mean / median / 95th / 99th / max | {statistics.fmean(sent_lens or [0]):.1f} / "
+        f"{pct(sent_lens, 50)} / {pct(sent_lens, 95)} / {pct(sent_lens, 99)} / {max(sent_lens, default=0)} |",
         f"| tokens per window (prev + target + next + 3 specials): median / 95th / 99th | "
         f"{pct(windows, 50)} / {pct(windows, 95)} / {pct(windows, 99)} |",
-        f"| windows longer than 128 tokens | {sum(w > 128 for w in windows) / len(windows):.2%} |",
-        f"| windows longer than 256 tokens | {sum(w > 256 for w in windows) / len(windows):.2%} |",
-        f"| [UNK] share of tokens | {unk_tokens / total_tokens:.4%} |",
-        f"| sentences with any [UNK] | {unk_sents:,} ({unk_sents / len(sample):.3%}) |", "",
+        f"| windows longer than 128 tokens | {sum(w > 128 for w in windows) / n_win:.2%} |",
+        f"| windows longer than 256 tokens | {sum(w > 256 for w in windows) / n_win:.2%} |",
+        f"| [UNK] share of tokens | {unk_tokens / max(total_tokens, 1):.4%} |",
+        f"| sentences with any [UNK] | {unk_sents:,} ({unk_sents / n_sample:.3%}) |", "",
         "## How terms are split", "", "| text | tokens |", "|---|---|",
     ]
     for t in REPORT_TERMS:
-        toks = " · ".join(x.replace(MARK, "▁") for x in tok.tokenize(t))
-        lines.append(f"| {t} | {toks} |")
+        lines.append(f"| {t} | {' · '.join(tok.tokenize(t))} |")
     lines += ["", "## Text outside the character range",
               f"Sentences with characters at or above U+{MAX_CODEPOINT:04X} after normalization (become [UNK]): "
               f"{sum(outside_rows.values()):,}. Top firms: "
               + ", ".join(f"{k} {v:,}" for k, v in outside_rows.most_common(10)) + ".",
-              f"Sentences with U+FFFD replacement characters (broken encoding): {sum(fffd_rows.values()):,}. "
-              "Top firms: " + ", ".join(f"{k} {v:,}" for k, v in fffd_rows.most_common(10)) + ".", ""]
+              f"Of those, sentences with U+FFFD replacement characters not between spaces (broken encoding): "
+              f"{sum(fffd_rows.values()):,}. Top firms: "
+              + ", ".join(f"{k} {v:,}" for k, v in fffd_rows.most_common(10)) + ".",
+              "Rare characters below that range (fewer than --min-char-count uses) also become [UNK]; they are "
+              "included in the [UNK] rows of the table above.", ""]
     return "\n".join(lines)
 
 
@@ -398,14 +461,19 @@ def main():
     t1 = time.time()
     tok = train(counts, args.vocab_size, args.min_char_count, args.min_word_count)
     train_s = time.time() - t1
-    tok.meta.update({"corpus_rows": rows, "corpus": str(Path(args.corpus).relative_to(ROOT))
-                     if Path(args.corpus).is_relative_to(ROOT) else args.corpus})
+    corpus = Path(args.corpus).resolve()
+    tok.meta.update({"corpus_rows": rows, "corpus_sha256": file_sha256(corpus),
+                     "corpus": str(corpus.relative_to(ROOT)) if corpus.is_relative_to(ROOT) else str(corpus)})
     print(f"trained {len(tok):,} tokens ({len(tok.merges):,} merges) in {train_s:.0f}s", flush=True)
+    if len(tok) < args.vocab_size:
+        print(f"WARNING: vocabulary is {len(tok):,} tokens, not the {args.vocab_size:,} requested: no pair occurs "
+              f"at least {tok.meta['min_pair_count']} times any more. Size embeddings from len(tokenizer).")
 
+    info = {"corpus": tok.meta["corpus"], "sha256": tok.meta["corpus_sha256"], "rows": rows,
+            "limit": args.limit, "count_s": count_s, "train_s": train_s}
+    report = build_report(tok, info, sample, outside_rows, fffd_rows)
     out = Path(args.out_dir)
     tok.save(out / "tokenizer.json")
-    info = {"corpus": tok.meta["corpus"], "rows": rows, "limit": args.limit, "count_s": count_s, "train_s": train_s}
-    report = build_report(tok, info, sample, outside_rows, fffd_rows)
     (out / "tokenizer_report.md").write_text(report, encoding="utf-8")
     print(report)
 

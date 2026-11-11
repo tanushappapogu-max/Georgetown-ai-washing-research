@@ -11,7 +11,14 @@ Writes  sp493/analysis_full/
 
 How a transcript becomes classified units:
   - Layouts the filter already parses (Motley Fool, FactSet CallStreet, "[mm:ss]" machine
-    transcripts) go through filter_earnings_calls.parse(), exactly as process_file runs them.
+    transcripts) go through the filter's own parser, exactly as process_file runs them. For FactSet files,
+    page headers/footers the filter misses (FACTSET_PAGE, repeated FACTSET_COMPANY lines, bare Q/A role
+    markers, a merged disclaimer) are dropped first by drop_factset_page_lines(), which follows the parser's
+    speaker name/title state so that dropping a line never hands a name or title slot to speech; parse_flags
+    records how many. FactSet files go straight to fec.parse_factset() (what fec.parse runs for them), because
+    parse() would re-detect the layout from the cleaned lines. 2026-11-10 audit: without this, page furniture
+    reached more than 6,000 units in 396 official calls; the generic reader likewise drops Refinitiv/LSEG/S&P page
+    footers and counts repeated lines with whitespace collapsed (8,271 more units in 323 calls).
   - Every other layout (Refinitiv/LSEG StreetEvents and company-made official PDFs, MarketBeat,
     ROIC, stockanalysis.com, other secondary pages) goes through generic_turns() below: drop page
     furniture and running headers/footers, cut vendor disclaimers, drop speaker-label lines, then
@@ -53,7 +60,36 @@ PREP_HEADER = re.compile(r"^\s*(?:PRESENTATION|PREPARED (?:MANAGEMENT )?REMARKS|
 DISCLAIMER = re.compile(r"^\s*DISCLAIMER\s*:?\s*$", re.I)
 FURNITURE = re.compile(r"www\.(?:refinitiv|lseg|callstreet|factset)\.com|STREETEVENTS|1-877-FACTSET|^copyright\b|"
                        r"©|\ball rights reserved\b|^page \d+(?: of \d+)?$|^total pages\b|contact us$|^\d{1,3}$|"
-                       r"^-\s*\d{1,3}\s*-$", re.I)
+                       r"^-\s*\d{1,3}\s*-$|"
+                       # vendor footers the repeated-line rule cannot see: the Refinitiv/LSEG line ends in a full stop,
+                       # the S&P Global one carries the page number
+                       r"\bconsent of (?:Refinitiv|LSEG)\.|'(?:Refinitiv|LSEG)' and the (?:Refinitiv|LSEG) logo|"
+                       r"^(?:its )?affiliated companies\.(?:\s+\d{1,3})?$|^spglobal\.com/marketintelligence(?:\s+\d{1,3})?$", re.I)
+# FactSet CallStreet page furniture that the filter's FACTSET_NOISE misses. FACTSET_NOISE drops a footer starting
+# with a literal "©", page numbers, and lines that are only "Corrected Transcript", "Q4 2021 Earnings Call" or a
+# date; of company lines it knows only Nvidia's. It keeps (1) footers whose © became U+FFFD in PDF extraction,
+# (2) running headers that put the company and "Corrected Transcript" (or "Formatted Report"), or the call name and
+# date, on one line, (3) IDEXX's older CallStreet layout. Kept lines are glued onto the next real sentence.
+# Matched against the line with whitespace collapsed.
+FACTSET_PAGE = [re.compile(p) for p in (
+    r"^Copyright ?\S? ?\d{4} ?- ?\d{4} (?:FactSet )?CallStreet\b",
+    r"^.{2,90}\( ?[A-Za-z][A-Za-z.\-]{0,7} ?\) (?:I )?(?:(?:Corrected|Raw|Edited) Transcript|Formatted Report)$",
+    r"^Q\d \d{4} Earnings Call \d{1,2}-[A-Za-z]{3}-\d{4}$",
+    r"^.{2,90} [A-Z]{1,5} Q\d \d{4} Earnings Call [A-Z][a-z]{2}\.? \d{1,2}, \d{4}$",
+    r"^www\.CallStreet\.com\b.*\bCopyright\b",
+    r"^FACTSET: callstreet \d+$",
+    r"^Formatted Report$",
+    r"^(?:Event Type▲ Date▲|Company▲ Ticker▲)$",
+    r"^w ?w ?w ?\. ?C ?a ?l ?l ?S ?t ?r ?e ?e ?t ?\. ?c ?o ?m\b.*\bC ?o ?p ?y ?r ?i ?g ?h ?t\b",   # letter-spaced footer
+)]
+# "Ameren Corp. (AEE)" alone on a line (pdftotext without -layout); dropped only if it repeats >= 3 times in the
+# file, because speaker titles such as "Analyst, Morningstar, Inc. (Research)" have the same shape.
+FACTSET_COMPANY = re.compile(r"^.{2,90}\( ?[A-Z][A-Z.\-]{0,7} ?\)$")
+FACTSET_SECTIONS = {"MANAGEMENT DISCUSSION SECTION", "QUESTION AND ANSWER SECTION"}
+FACTSET_DISCLAIMER = re.compile(r"^Disclaimer The information herein\b")    # "Disclaimer" merged with its text
+FACTSET_SIDEBAR = re.compile(r"^(\s*)corrected transcript(?= {2})")       # IDEXX left-margin label
+SPEECH_IN_LINE = re.compile(r"[a-z]{2,}[.?!][\"'”’)]* [A-Z]|[?!]")
+ABBREV_END = re.compile(r"(?:\b[A-Z]|Inc|Co|Corp|Ltd|LLC|Plc|L\.P|N\.A|S\.A|N\.V|AG|Jr|Sr)\.$")
 SENT_INSIDE = re.compile(r"[.?!]\s+[A-Z]")
 TIMESTAMP = re.compile(r"\[\d{1,2}:\d{2}(?::\d{2})?\]")
 QA_PHRASE = re.compile("|".join(f"(?:{fec.QA_MARKERS[k].pattern})" for k in ("fool", "nvidia")), re.I)
@@ -105,6 +141,68 @@ def prepared_only_files():
     return files
 
 
+def factset_page_line(line):
+    s = re.sub(r"\s+", " ", line.strip())
+    return any(rx.search(s) for rx in FACTSET_PAGE)
+
+
+def speech_line(s):
+    """Looks like a line of speech rather than a speaker title ("Analyst, Bank of America  Q")."""
+    s = re.sub(r"\s[QA]$", "", s)
+    return bool(SPEECH_IN_LINE.search(s) or (s.endswith(".") and not ABBREV_END.search(s))
+                or sum(w[:1].islower() for w in s.split()) >= 5)
+
+
+def drop_factset_page_lines(body):
+    """Body lines without FactSet page furniture, and how many were dropped. Follows the filter parser's state:
+    after a dotted rule it reads the next two lines as speaker name and title, and some speaker blocks have no
+    title ("Vladimir Bystricky  Q", "Unverified Participant"), so a page line sitting in one of those slots is kept
+    (the parser consumes it, as before) whenever dropping it would hand the slot to a line of speech."""
+    body = [FACTSET_SIDEBAR.sub(lambda m: m.group(1) + " " * len("corrected transcript"), l) for l in body]
+    coll = [re.sub(r"\s+", " ", l.strip()) for l in body]
+    reps = collections.Counter(coll)
+    noise = [any(rx.search(l) for rx in fec.FACTSET_NOISE) for l in body]
+    furn = [bool(s) and (factset_page_line(l) or s in ("Q", "A") or (FACTSET_COMPANY.match(s) and reps[s] >= 3))
+            for l, s in zip(body, coll)]
+
+    def upcoming(i, k):
+        """The next k lines from i on that the parser reads as content (not blank, noise or page furniture)."""
+        out = []
+        for j in range(i, len(body)):
+            if coll[j] and not noise[j] and not furn[j]:
+                if fec.DOTTED.match(body[j]) or coll[j] in FACTSET_SECTIONS:
+                    break
+                out.append(coll[j])
+                if len(out) == k:
+                    break
+        return out
+
+    kept, dropped, section, expect = [], 0, None, None
+    for i, (line, s) in enumerate(zip(body, coll)):
+        if s in FACTSET_SECTIONS:                      # the parser skips these lines without touching its state
+            section = s
+            kept.append(line)
+            continue
+        if section and FACTSET_DISCLAIMER.match(s):
+            kept.append("Disclaimer")                  # the filter's parser stops at this line
+            dropped += 1
+            break
+        elif section and furn[i] and not noise[i]:
+            slots = upcoming(i + 1, 2)[:1 if expect == "title" else 2] if expect else []
+            if not any(speech_line(x) for x in slots):
+                dropped += 1
+                continue
+        if section and not noise[i]:                   # mirror fec.parse_factset's name/title state
+            if fec.DOTTED.match(line):
+                expect = "name"
+            elif s.startswith("Operator:"):
+                expect = None
+            elif s and expect:
+                expect = "title" if expect == "name" else None
+        kept.append(line)
+    return kept, dropped
+
+
 def is_label(line, block_has_more):
     """A speaker-label line: short, title-like, no sentence punctuation (e.g. 'Hans Vestberg Verizon
     Communications Inc. - Chairman & CEO', 'Operator', 'Jane Doe, CFO [00:01:23]')."""
@@ -126,11 +224,12 @@ def generic_turns(body):
     cut = next((i for i, l in enumerate(lines) if DISCLAIMER.match(l)), None)
     if cut is not None and cut > len(lines) * 0.5:
         lines = lines[:cut]
-    counts = collections.Counter(l.strip() for l in lines if l.strip())
-    clean = []
+    counts = collections.Counter(re.sub(r"\s+", " ", l.strip()) for l in lines if l.strip())   # pdftotext varies
+    clean = []                                                                                 # the spacing
     for l in lines:
         s = l.strip()
-        if s and (FURNITURE.search(s) or (counts[s] >= 3 and len(s.split()) <= 15 and not fec.TERMINAL.search(s))):
+        if s and (FURNITURE.search(s) or factset_page_line(s)
+                  or (counts[re.sub(r"\s+", " ", s)] >= 3 and len(s.split()) <= 15 and not fec.TERMINAL.search(s))):
             continue                                   # page furniture, running headers/footers, repeated labels
         clean.append(s)
     start = next((i for i, l in enumerate(clean) if PREP_HEADER.match(l)), None)
@@ -190,9 +289,15 @@ def measure(path, folder, force_generic=False):
     crashed = "filter parser produced zero units" if force_generic else None
     if force_generic:
         fmt = None
+    page_lines = 0
+    if fmt == "factset":
+        body, page_lines = drop_factset_page_lines(body)
     if fmt in FEC_LAYOUTS:
         try:
-            turns, _, flags, fmt = fec.parse(folder, meta, body)
+            if fmt == "factset":       # what fec.parse runs for this layout; parse() would re-detect the layout from
+                turns, _, flags = fec.parse_factset(body, folder)   # the cleaned lines, whose "callstreet" may be gone
+            else:
+                turns, _, flags, fmt = fec.parse(folder, meta, body)
         except Exception as e:                         # a bug inside the filter's own parser (it is not edited)
             crashed, fmt = f"{fmt} parser raised {type(e).__name__}", None
     if fmt in FEC_LAYOUTS:
@@ -231,6 +336,8 @@ def measure(path, folder, force_generic=False):
         return measure(path, folder, force_generic=True)
     if not units:
         flags = flags + ["PARSE FAILED: zero units"]
+    if page_lines:
+        flags = flags + [f"{page_lines} FactSet page header/footer lines dropped before parsing"]
     return {"parser": parser, "section_method": method, "encoding": enc, "parse_flags": "; ".join(flags),
             **{k: c[k] for k in ("units", "units_prepared", "units_qa", "ai", "ai_prepared", "ai_qa", "ai_core",
                                  "ai_weak_only", "borderline_auto", "borderline_infra", "words", "ai_words")}}, units
