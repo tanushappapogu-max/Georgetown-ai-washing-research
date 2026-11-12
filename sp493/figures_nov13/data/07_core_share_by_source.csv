@@ -1,0 +1,101 @@
+group,source,quarter,calls,mean_core_pct
+S&P 493 tech,Motley Fool,2021Q1,63,0.5308
+S&P 493 tech,Motley Fool,2021Q2,63,0.5058
+S&P 493 tech,Motley Fool,2021Q3,63,0.4556
+S&P 493 tech,Motley Fool,2021Q4,46,0.405
+S&P 493 tech,Motley Fool,2022Q1,41,0.5027
+S&P 493 tech,Motley Fool,2022Q2,44,0.3967
+S&P 493 tech,Motley Fool,2022Q3,31,0.4065
+S&P 493 tech,Motley Fool,2022Q4,30,1.7133
+S&P 493 tech,Motley Fool,2023Q1,24,5.3314
+S&P 493 tech,Motley Fool,2023Q2,29,5.7703
+S&P 493 tech,Motley Fool,2023Q3,30,4.5552
+S&P 493 tech,Motley Fool,2023Q4,30,4.6081
+S&P 493 tech,Motley Fool,2024Q1,30,5.4003
+S&P 493 tech,Motley Fool,2024Q2,30,5.6587
+S&P 493 tech,Motley Fool,2024Q3,32,5.354
+S&P 493 tech,Motley Fool,2024Q4,33,6.0762
+S&P 493 tech,Quartr-based sites,2021Q4,19,0.7226
+S&P 493 tech,Quartr-based sites,2022Q1,23,0.5274
+S&P 493 tech,Quartr-based sites,2022Q2,21,0.8426
+S&P 493 tech,Quartr-based sites,2022Q3,31,0.3569
+S&P 493 tech,Quartr-based sites,2022Q4,31,0.6731
+S&P 493 tech,Quartr-based sites,2023Q1,37,1.918
+S&P 493 tech,Quartr-based sites,2023Q2,32,4.4713
+S&P 493 tech,Quartr-based sites,2023Q3,31,3.1023
+S&P 493 tech,Quartr-based sites,2023Q4,32,3.2679
+S&P 493 tech,Quartr-based sites,2024Q1,31,4.1896
+S&P 493 tech,Quartr-based sites,2024Q2,32,4.1214
+S&P 493 tech,Quartr-based sites,2024Q3,30,3.7938
+S&P 493 tech,Quartr-based sites,2024Q4,28,4.0406
+S&P 493 tech,Quartr-based sites,2025Q1,55,4.4295
+S&P 493 tech,Quartr-based sites,2025Q2,58,6.2452
+S&P 493 tech,Quartr-based sites,2025Q3,58,7.1861
+S&P 493 tech,Quartr-based sites,2025Q4,60,7.3446
+S&P 493 tech,Quartr-based sites,2026Q1,58,8.0877
+S&P 493 tech,Quartr-based sites,2026Q2,59,8.1851
+S&P 493 tech,Official company transcripts,2025Q1,12,5.6685
+S&P 493 tech,Official company transcripts,2025Q2,13,6.772
+S&P 493 tech,Official company transcripts,2025Q3,13,7.1743
+S&P 493 tech,Official company transcripts,2025Q4,12,6.6369
+S&P 493 tech,Official company transcripts,2026Q1,13,7.6482
+S&P 493 tech,Official company transcripts,2026Q2,12,7.3978
+S&P 493 non-tech,Motley Fool,2021Q1,356,0.0913
+S&P 493 non-tech,Motley Fool,2021Q2,366,0.0713
+S&P 493 non-tech,Motley Fool,2021Q3,370,0.0674
+S&P 493 non-tech,Motley Fool,2021Q4,195,0.0998
+S&P 493 non-tech,Motley Fool,2022Q1,179,0.0742
+S&P 493 non-tech,Motley Fool,2022Q2,195,0.0728
+S&P 493 non-tech,Motley Fool,2022Q3,141,0.0785
+S&P 493 non-tech,Motley Fool,2022Q4,139,0.1475
+S&P 493 non-tech,Motley Fool,2023Q1,86,0.5062
+S&P 493 non-tech,Motley Fool,2023Q2,140,0.4522
+S&P 493 non-tech,Motley Fool,2023Q3,140,0.375
+S&P 493 non-tech,Motley Fool,2023Q4,141,0.4614
+S&P 493 non-tech,Motley Fool,2024Q1,137,0.5145
+S&P 493 non-tech,Motley Fool,2024Q2,138,0.5266
+S&P 493 non-tech,Motley Fool,2024Q3,155,0.4827
+S&P 493 non-tech,Motley Fool,2024Q4,155,0.6182
+S&P 493 non-tech,Quartr-based sites,2021Q1,29,0.2119
+S&P 493 non-tech,Quartr-based sites,2021Q2,28,0.0943
+S&P 493 non-tech,Quartr-based sites,2021Q3,22,0.0603
+S&P 493 non-tech,Quartr-based sites,2021Q4,178,0.0614
+S&P 493 non-tech,Quartr-based sites,2022Q1,191,0.0629
+S&P 493 non-tech,Quartr-based sites,2022Q2,181,0.0479
+S&P 493 non-tech,Quartr-based sites,2022Q3,227,0.0917
+S&P 493 non-tech,Quartr-based sites,2022Q4,229,0.1109
+S&P 493 non-tech,Quartr-based sites,2023Q1,266,0.1789
+S&P 493 non-tech,Quartr-based sites,2023Q2,221,0.3977
+S&P 493 non-tech,Quartr-based sites,2023Q3,225,0.287
+S&P 493 non-tech,Quartr-based sites,2023Q4,226,0.3993
+S&P 493 non-tech,Quartr-based sites,2024Q1,229,0.4166
+S&P 493 non-tech,Quartr-based sites,2024Q2,228,0.406
+S&P 493 non-tech,Quartr-based sites,2024Q3,218,0.4273
+S&P 493 non-tech,Quartr-based sites,2024Q4,216,0.5071
+S&P 493 non-tech,Quartr-based sites,2025Q1,319,0.3664
+S&P 493 non-tech,Quartr-based sites,2025Q2,326,0.6402
+S&P 493 non-tech,Quartr-based sites,2025Q3,324,0.927
+S&P 493 non-tech,Quartr-based sites,2025Q4,326,1.1866
+S&P 493 non-tech,Quartr-based sites,2026Q1,321,1.4693
+S&P 493 non-tech,Quartr-based sites,2026Q2,323,1.3082
+S&P 493 non-tech,Official company transcripts,2021Q1,15,0.1266
+S&P 493 non-tech,Official company transcripts,2021Q3,10,
+S&P 493 non-tech,Official company transcripts,2021Q4,24,0.0733
+S&P 493 non-tech,Official company transcripts,2022Q1,29,0.0996
+S&P 493 non-tech,Official company transcripts,2022Q2,24,0.0153
+S&P 493 non-tech,Official company transcripts,2022Q3,31,0.0325
+S&P 493 non-tech,Official company transcripts,2022Q4,32,0.0611
+S&P 493 non-tech,Official company transcripts,2023Q1,50,0.2809
+S&P 493 non-tech,Official company transcripts,2023Q2,40,0.5348
+S&P 493 non-tech,Official company transcripts,2023Q3,39,0.2789
+S&P 493 non-tech,Official company transcripts,2023Q4,39,0.4032
+S&P 493 non-tech,Official company transcripts,2024Q1,42,0.709
+S&P 493 non-tech,Official company transcripts,2024Q2,43,0.3874
+S&P 493 non-tech,Official company transcripts,2024Q3,37,0.3562
+S&P 493 non-tech,Official company transcripts,2024Q4,38,0.4746
+S&P 493 non-tech,Official company transcripts,2025Q1,85,0.481
+S&P 493 non-tech,Official company transcripts,2025Q2,84,0.9114
+S&P 493 non-tech,Official company transcripts,2025Q3,87,1.2791
+S&P 493 non-tech,Official company transcripts,2025Q4,82,1.551
+S&P 493 non-tech,Official company transcripts,2026Q1,86,1.8417
+S&P 493 non-tech,Official company transcripts,2026Q2,84,1.7193

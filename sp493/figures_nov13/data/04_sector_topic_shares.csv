@@ -1,0 +1,177 @@
+period,sector,topic,core_units,topic_units,pct_of_core
+pre,Information Technology,Machine learning,1152,146,12.67
+pre,Information Technology,LLMs / foundation models,1152,0,0.0
+pre,Information Technology,Generative AI,1152,42,3.65
+pre,Information Technology,AI agents,1152,3,0.26
+pre,Information Technology,Training & inference compute,1152,73,6.34
+pre,Information Technology,OpenAI / ChatGPT,1152,1,0.09
+pre,Information Technology,NVIDIA GPUs,1152,33,2.86
+pre,Information Technology,DeepSeek,1152,0,0.0
+pre,Financials,Machine learning,480,45,9.38
+pre,Financials,LLMs / foundation models,480,0,0.0
+pre,Financials,Generative AI,480,6,1.25
+pre,Financials,AI agents,480,0,0.0
+pre,Financials,Training & inference compute,480,2,0.42
+pre,Financials,OpenAI / ChatGPT,480,0,0.0
+pre,Financials,NVIDIA GPUs,480,0,0.0
+pre,Financials,DeepSeek,480,0,0.0
+pre,Industrials,Machine learning,202,41,20.3
+pre,Industrials,LLMs / foundation models,202,0,0.0
+pre,Industrials,Generative AI,202,5,2.48
+pre,Industrials,AI agents,202,0,0.0
+pre,Industrials,Training & inference compute,202,2,0.99
+pre,Industrials,OpenAI / ChatGPT,202,1,0.5
+pre,Industrials,NVIDIA GPUs,202,0,0.0
+pre,Industrials,DeepSeek,202,0,0.0
+pre,Consumer Discretionary,Machine learning,104,30,28.85
+pre,Consumer Discretionary,LLMs / foundation models,104,0,0.0
+pre,Consumer Discretionary,Generative AI,104,7,6.73
+pre,Consumer Discretionary,AI agents,104,0,0.0
+pre,Consumer Discretionary,Training & inference compute,104,4,3.85
+pre,Consumer Discretionary,OpenAI / ChatGPT,104,0,0.0
+pre,Consumer Discretionary,NVIDIA GPUs,104,0,0.0
+pre,Consumer Discretionary,DeepSeek,104,0,0.0
+pre,Health Care,Machine learning,206,40,19.42
+pre,Health Care,LLMs / foundation models,206,0,0.0
+pre,Health Care,Generative AI,206,14,6.8
+pre,Health Care,AI agents,206,1,0.49
+pre,Health Care,Training & inference compute,206,2,0.97
+pre,Health Care,OpenAI / ChatGPT,206,0,0.0
+pre,Health Care,NVIDIA GPUs,206,0,0.0
+pre,Health Care,DeepSeek,206,0,0.0
+pre,Real Estate,Machine learning,45,17,37.78
+pre,Real Estate,LLMs / foundation models,45,0,0.0
+pre,Real Estate,Generative AI,45,0,0.0
+pre,Real Estate,AI agents,45,0,0.0
+pre,Real Estate,Training & inference compute,45,2,4.44
+pre,Real Estate,OpenAI / ChatGPT,45,0,0.0
+pre,Real Estate,NVIDIA GPUs,45,0,0.0
+pre,Real Estate,DeepSeek,45,0,0.0
+pre,Communication Services,Machine learning,53,46,86.79
+pre,Communication Services,LLMs / foundation models,53,0,0.0
+pre,Communication Services,Generative AI,53,2,3.77
+pre,Communication Services,AI agents,53,0,0.0
+pre,Communication Services,Training & inference compute,53,0,0.0
+pre,Communication Services,OpenAI / ChatGPT,53,0,0.0
+pre,Communication Services,NVIDIA GPUs,53,0,0.0
+pre,Communication Services,DeepSeek,53,0,0.0
+pre,Consumer Staples,Machine learning,29,7,24.14
+pre,Consumer Staples,LLMs / foundation models,29,0,0.0
+pre,Consumer Staples,Generative AI,29,4,13.79
+pre,Consumer Staples,AI agents,29,0,0.0
+pre,Consumer Staples,Training & inference compute,29,1,3.45
+pre,Consumer Staples,OpenAI / ChatGPT,29,0,0.0
+pre,Consumer Staples,NVIDIA GPUs,29,0,0.0
+pre,Consumer Staples,DeepSeek,29,0,0.0
+pre,Energy,Machine learning,18,2,11.11
+pre,Energy,LLMs / foundation models,18,0,0.0
+pre,Energy,Generative AI,18,1,5.56
+pre,Energy,AI agents,18,0,0.0
+pre,Energy,Training & inference compute,18,0,0.0
+pre,Energy,OpenAI / ChatGPT,18,0,0.0
+pre,Energy,NVIDIA GPUs,18,0,0.0
+pre,Energy,DeepSeek,18,0,0.0
+pre,Utilities,Machine learning,13,6,46.15
+pre,Utilities,LLMs / foundation models,13,0,0.0
+pre,Utilities,Generative AI,13,0,0.0
+pre,Utilities,AI agents,13,0,0.0
+pre,Utilities,Training & inference compute,13,0,0.0
+pre,Utilities,OpenAI / ChatGPT,13,0,0.0
+pre,Utilities,NVIDIA GPUs,13,0,0.0
+pre,Utilities,DeepSeek,13,0,0.0
+pre,Materials,Machine learning,14,0,0.0
+pre,Materials,LLMs / foundation models,14,0,0.0
+pre,Materials,Generative AI,14,5,35.71
+pre,Materials,AI agents,14,0,0.0
+pre,Materials,Training & inference compute,14,0,0.0
+pre,Materials,OpenAI / ChatGPT,14,0,0.0
+pre,Materials,NVIDIA GPUs,14,0,0.0
+pre,Materials,DeepSeek,14,0,0.0
+post,Information Technology,Machine learning,28686,268,0.93
+post,Information Technology,LLMs / foundation models,28686,1198,4.18
+post,Information Technology,Generative AI,28686,2496,8.7
+post,Information Technology,AI agents,28686,2062,7.19
+post,Information Technology,Training & inference compute,28686,1175,4.1
+post,Information Technology,OpenAI / ChatGPT,28686,398,1.39
+post,Information Technology,NVIDIA GPUs,28686,569,1.98
+post,Information Technology,DeepSeek,28686,77,0.27
+post,Financials,Machine learning,7103,136,1.91
+post,Financials,LLMs / foundation models,7103,224,3.15
+post,Financials,Generative AI,7103,647,9.11
+post,Financials,AI agents,7103,617,8.69
+post,Financials,Training & inference compute,7103,30,0.42
+post,Financials,OpenAI / ChatGPT,7103,74,1.04
+post,Financials,NVIDIA GPUs,7103,5,0.07
+post,Financials,DeepSeek,7103,16,0.23
+post,Industrials,Machine learning,3904,105,2.69
+post,Industrials,LLMs / foundation models,3904,67,1.72
+post,Industrials,Generative AI,3904,352,9.02
+post,Industrials,AI agents,3904,209,5.35
+post,Industrials,Training & inference compute,3904,50,1.28
+post,Industrials,OpenAI / ChatGPT,3904,25,0.64
+post,Industrials,NVIDIA GPUs,3904,19,0.49
+post,Industrials,DeepSeek,3904,13,0.33
+post,Consumer Discretionary,Machine learning,2494,72,2.89
+post,Consumer Discretionary,LLMs / foundation models,2494,103,4.13
+post,Consumer Discretionary,Generative AI,2494,285,11.43
+post,Consumer Discretionary,AI agents,2494,183,7.34
+post,Consumer Discretionary,Training & inference compute,2494,50,2.0
+post,Consumer Discretionary,OpenAI / ChatGPT,2494,121,4.85
+post,Consumer Discretionary,NVIDIA GPUs,2494,14,0.56
+post,Consumer Discretionary,DeepSeek,2494,1,0.04
+post,Health Care,Machine learning,2375,68,2.86
+post,Health Care,LLMs / foundation models,2375,47,1.98
+post,Health Care,Generative AI,2375,106,4.46
+post,Health Care,AI agents,2375,113,4.76
+post,Health Care,Training & inference compute,2375,17,0.72
+post,Health Care,OpenAI / ChatGPT,2375,27,1.14
+post,Health Care,NVIDIA GPUs,2375,2,0.08
+post,Health Care,DeepSeek,2375,1,0.04
+post,Real Estate,Machine learning,1662,37,2.23
+post,Real Estate,LLMs / foundation models,1662,41,2.47
+post,Real Estate,Generative AI,1662,42,2.53
+post,Real Estate,AI agents,1662,36,2.17
+post,Real Estate,Training & inference compute,1662,123,7.4
+post,Real Estate,OpenAI / ChatGPT,1662,45,2.71
+post,Real Estate,NVIDIA GPUs,1662,24,1.44
+post,Real Estate,DeepSeek,1662,20,1.2
+post,Communication Services,Machine learning,1478,62,4.19
+post,Communication Services,LLMs / foundation models,1478,76,5.14
+post,Communication Services,Generative AI,1478,207,14.01
+post,Communication Services,AI agents,1478,67,4.53
+post,Communication Services,Training & inference compute,1478,34,2.3
+post,Communication Services,OpenAI / ChatGPT,1478,94,6.36
+post,Communication Services,NVIDIA GPUs,1478,0,0.0
+post,Communication Services,DeepSeek,1478,5,0.34
+post,Consumer Staples,Machine learning,654,14,2.14
+post,Consumer Staples,LLMs / foundation models,654,15,2.29
+post,Consumer Staples,Generative AI,654,89,13.61
+post,Consumer Staples,AI agents,654,50,7.65
+post,Consumer Staples,Training & inference compute,654,10,1.53
+post,Consumer Staples,OpenAI / ChatGPT,654,13,1.99
+post,Consumer Staples,NVIDIA GPUs,654,2,0.31
+post,Consumer Staples,DeepSeek,654,0,0.0
+post,Energy,Machine learning,487,25,5.13
+post,Energy,LLMs / foundation models,487,2,0.41
+post,Energy,Generative AI,487,22,4.52
+post,Energy,AI agents,487,7,1.44
+post,Energy,Training & inference compute,487,7,1.44
+post,Energy,OpenAI / ChatGPT,487,2,0.41
+post,Energy,NVIDIA GPUs,487,0,0.0
+post,Energy,DeepSeek,487,6,1.23
+post,Utilities,Machine learning,413,8,1.94
+post,Utilities,LLMs / foundation models,413,0,0.0
+post,Utilities,Generative AI,413,25,6.05
+post,Utilities,AI agents,413,2,0.48
+post,Utilities,Training & inference compute,413,9,2.18
+post,Utilities,OpenAI / ChatGPT,413,14,3.39
+post,Utilities,NVIDIA GPUs,413,0,0.0
+post,Utilities,DeepSeek,413,11,2.66
+post,Materials,Machine learning,292,8,2.74
+post,Materials,LLMs / foundation models,292,0,0.0
+post,Materials,Generative AI,292,21,7.19
+post,Materials,AI agents,292,12,4.11
+post,Materials,Training & inference compute,292,2,0.68
+post,Materials,OpenAI / ChatGPT,292,1,0.34
+post,Materials,NVIDIA GPUs,292,1,0.34
+post,Materials,DeepSeek,292,1,0.34
