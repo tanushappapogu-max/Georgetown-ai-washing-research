@@ -8,7 +8,7 @@
    "width": 4040,
    "height": 130,
    "color": "5",
-   "text": "# S&P 493 AI talk on earnings calls\n10,470 calls, 487 firms, 2021 Q1 to 2026 Q2. Core AI share 0.134% to 1.332% (9.93x)."
+   "text": "# S&P 493 AI talk on earnings calls\n10,491 calls, 487 firms, 2021 Q1 to 2026 Q2. Core AI share 0.134% to 1.332% (9.94x)."
   },
   {
    "id": "figa",
@@ -108,7 +108,7 @@
    "width": 760,
    "height": 400,
    "color": "3",
-   "text": "## Open question 1: core or all-terms as the headline?\n- All terms: 0.7415% to 2.1225% (2.86x). Core only: 0.1341% to 1.3319% (9.93x).\n- 79.3% of pre-ChatGPT AI sentences are weak-only matches (85.6% in non-tech), and 66% of those are bare \"model\".\n- Every figure on this board uses core only.\n\n**Ask:** lead with core and report all-terms as the secondary measure, or the reverse?"
+   "text": "## Open question 1: core or all-terms as the headline?\n- All terms: 0.7411% to 2.1216% (2.86x). Core only: 0.134% to 1.3322% (9.94x).\n- 79.4% of pre-ChatGPT AI sentences are weak-only matches (85.6% in non-tech), mostly bare \"model\".\n- Every figure on this board uses core only.\n\n**Ask:** lead with core and report all-terms as the secondary measure, or the reverse?"
   },
   {
    "id": "q_mag7",
@@ -128,7 +128,7 @@
    "width": 760,
    "height": 400,
    "color": "3",
-   "text": "## Open question 2: fix the parser and NIM before writing?\n- 251 MarketBeat files go through the caption parser; 94 lose more than half their text. 18 Bio-Techne files parse to zero units.\n- \"NIM\" (net interest margin) counts as a core AI term: 358 of 2,316 pre-ChatGPT core sentences, 1,083 post, mostly banks.\n- The filter is frozen; the parser fix is routing in run_measure.py, and NIM would be a dictionary change.\n\n**Ask:** fix and re-run now, or keep the frozen measure as primary and report fixed versions as sensitivity?"
+   "text": "## Open question 2: fix the parser and NIM before writing?\n- From the Nov 10 audit: 251 MarketBeat files go through the caption parser; 94 lose more than half their text. 18 Bio-Techne files parse to zero units.\n- \"NIM\" (net interest margin) counts as a core AI term: 358 of 2,316 pre-ChatGPT core sentences, 1,083 post, mostly banks (same audit).\n- The filter is frozen; the parser fix is routing in run_measure.py, and NIM would be a dictionary change.\n\n**Ask:** fix and re-run now, or keep the frozen measure as primary and report fixed versions as sensitivity?"
   },
   {
    "id": "q_ssrn",

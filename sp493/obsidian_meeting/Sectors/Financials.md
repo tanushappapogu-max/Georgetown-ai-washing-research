@@ -6,7 +6,7 @@
 
 ## Topics in this sector's core AI sentences
 
-7,583 core AI sentences (480 before, 7,103 after). A sentence can match several topics or none.
+7,583 core AI sentences (480 before, 7,103 after). A sentence can match several topics or none. 
 
 | Topic | Pre sentences | Pre % of core | Post sentences | Post % of core | All sentences | All % of core |
 |---|---:|---:|---:|---:|---:|---:|

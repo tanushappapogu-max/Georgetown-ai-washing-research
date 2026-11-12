@@ -7,7 +7,7 @@ AI concept. Pattern (case-insensitive): `\binference\b|AI training|training (?:a
 | Sector | Pre sentences | Post sentences | All sentences | % of the sector's core AI sentences |
 |---|---:|---:|---:|---:|
 | [[Real Estate]] | 2 | 123 | 125 | 7.32 |
-| [[Information Technology]] | 73 | 1175 | 1248 | 4.19 |
+| [[Information Technology]] | 73 | 1175 | 1248 | 4.18 |
 | Communication Services | 0 | 34 | 34 | 2.22 |
 | Utilities | 0 | 9 | 9 | 2.11 |
 | Consumer Discretionary | 4 | 50 | 54 | 2.08 |

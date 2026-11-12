@@ -9,9 +9,9 @@ AI concept. Pattern (case-insensitive): `agentic|AI agents?|\bagents\b`
 | [[Financials]] | 0 | 617 | 617 | 8.14 |
 | [[Consumer Staples]] | 0 | 50 | 50 | 7.32 |
 | [[Consumer Discretionary]] | 0 | 183 | 183 | 7.04 |
-| [[Information Technology]] | 3 | 2062 | 2065 | 6.93 |
+| [[Information Technology]] | 3 | 2062 | 2065 | 6.92 |
 | [[Industrials]] | 0 | 209 | 209 | 5.09 |
-| [[Health Care]] | 1 | 113 | 114 | 4.43 |
+| [[Health Care]] | 1 | 113 | 114 | 4.42 |
 | Communication Services | 0 | 67 | 67 | 4.38 |
 | [[Materials]] | 0 | 12 | 12 | 3.92 |
 | Real Estate | 0 | 36 | 36 | 2.11 |

@@ -1,12 +1,12 @@
 # Industrials
 
-81 firms, 544 calls before and 1,193 after ChatGPT. Core AI share 0.065% to 0.603% (9.27x; change 0.538 points, 95% CI 0.350 to 0.746). See [[Fig 4 - Core share by sector]].
+81 firms, 545 calls before and 1,193 after ChatGPT. Core AI share 0.065% to 0.603% (9.28x; change 0.538 points, 95% CI 0.350 to 0.747). See [[Fig 4 - Core share by sector]].
 
 **Most used topics:** [[generative AI]], [[AI agents]], [[machine learning]]
 
 ## Topics in this sector's core AI sentences
 
-4,106 core AI sentences (202 before, 3,904 after). A sentence can match several topics or none.
+4,106 core AI sentences (202 before, 3,904 after). A sentence can match several topics or none. Topic counts cover 51,864 of the 51,980 core AI sentences: the transcripts of 18 calls recovered on 2026-11-10 (CMI 2021 Q4, VMRK 2023 Q1 to 2026 Q1, VST 2025 Q4, WST 2023 Q3, ZBRA 2025 Q2 and Q4) are not on the machine that counted them.
 
 | Topic | Pre sentences | Pre % of core | Post sentences | Post % of core | All sentences | All % of core |
 |---|---:|---:|---:|---:|---:|---:|

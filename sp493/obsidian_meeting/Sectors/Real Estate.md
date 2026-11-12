@@ -1,12 +1,12 @@
 # Real Estate
 
-30 firms, 210 calls before and 435 after ChatGPT. Core AI share 0.042% to 0.748% (17.84x; change 0.706 points, 95% CI 0.340 to 1.163). See [[Fig 4 - Core share by sector]].
+30 firms, 210 calls before and 448 after ChatGPT. Core AI share 0.042% to 0.756% (18.04x; change 0.714 points, 95% CI 0.363 to 1.161). See [[Fig 4 - Core share by sector]].
 
 **Most used topics:** [[training & inference compute]], [[machine learning]], [[OpenAI and ChatGPT]]
 
 ## Topics in this sector's core AI sentences
 
-1,707 core AI sentences (45 before, 1,662 after). A sentence can match several topics or none.
+1,707 core AI sentences (45 before, 1,662 after). A sentence can match several topics or none. 
 
 | Topic | Pre sentences | Pre % of core | Post sentences | Post % of core | All sentences | All % of core |
 |---|---:|---:|---:|---:|---:|---:|

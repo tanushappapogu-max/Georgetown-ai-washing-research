@@ -1,25 +1,25 @@
 # Information Technology
 
-72 firms, 483 calls before and 1,063 after ChatGPT. Core AI share 0.471% to 5.281% (11.21x; change 4.810 points, 95% CI 4.082 to 5.625). See [[Fig 4 - Core share by sector]].
+72 firms, 483 calls before and 1,066 after ChatGPT. Core AI share 0.471% to 5.278% (11.2x; change 4.807 points, 95% CI 4.082 to 5.615). See [[Fig 4 - Core share by sector]].
 
 **Most used topics:** [[generative AI]], [[AI agents]], [[training & inference compute]]
 
 ## Topics in this sector's core AI sentences
 
-29,784 core AI sentences (1,152 before, 28,632 after). A sentence can match several topics or none.
+29,838 core AI sentences (1,152 before, 28,686 after). A sentence can match several topics or none. Topic counts cover 51,864 of the 51,980 core AI sentences: the transcripts of 18 calls recovered on 2026-11-10 (CMI 2021 Q4, VMRK 2023 Q1 to 2026 Q1, VST 2025 Q4, WST 2023 Q3, ZBRA 2025 Q2 and Q4) are not on the machine that counted them.
 
 | Topic | Pre sentences | Pre % of core | Post sentences | Post % of core | All sentences | All % of core |
 |---|---:|---:|---:|---:|---:|---:|
-| [[generative AI]] | 42 | 3.65 | 2490 | 8.7 | 2532 | 8.5 |
-| [[AI agents]] | 3 | 0.26 | 2062 | 7.2 | 2065 | 6.93 |
-| [[training & inference compute]] | 73 | 6.34 | 1175 | 4.1 | 1248 | 4.19 |
-| LLMs / foundation models | 0 | 0.0 | 1194 | 4.17 | 1194 | 4.01 |
-| NVIDIA stack (Blackwell, Hopper, CUDA...) | 33 | 2.86 | 569 | 1.99 | 602 | 2.02 |
-| machine learning | 146 | 12.67 | 267 | 0.93 | 413 | 1.39 |
+| [[generative AI]] | 42 | 3.65 | 2496 | 8.7 | 2538 | 8.51 |
+| [[AI agents]] | 3 | 0.26 | 2062 | 7.19 | 2065 | 6.92 |
+| [[training & inference compute]] | 73 | 6.34 | 1175 | 4.1 | 1248 | 4.18 |
+| LLMs / foundation models | 0 | 0.0 | 1198 | 4.18 | 1198 | 4.02 |
+| NVIDIA stack (Blackwell, Hopper, CUDA...) | 33 | 2.86 | 569 | 1.98 | 602 | 2.02 |
+| machine learning | 146 | 12.67 | 268 | 0.93 | 414 | 1.39 |
 | OpenAI / ChatGPT | 1 | 0.09 | 398 | 1.39 | 399 | 1.34 |
 | Anthropic / Claude | 0 | 0.0 | 279 | 0.97 | 279 | 0.94 |
 | AI chatbots / assistants | 5 | 0.43 | 254 | 0.89 | 259 | 0.87 |
-| Copilot | 0 | 0.0 | 219 | 0.76 | 219 | 0.74 |
+| Copilot | 0 | 0.0 | 219 | 0.76 | 219 | 0.73 |
 | DeepSeek | 0 | 0.0 | 77 | 0.27 | 77 | 0.26 |
 | Gemini | 1 | 0.09 | 58 | 0.2 | 59 | 0.2 |
 | Llama / Meta AI | 1 | 0.09 | 40 | 0.14 | 41 | 0.14 |

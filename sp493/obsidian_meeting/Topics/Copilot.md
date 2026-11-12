@@ -8,9 +8,9 @@ Named product or stack. Pattern (case-insensitive): `copilot`
 |---|---:|---:|---:|---:|
 | Financials | 2 | 93 | 95 | 1.25 |
 | Consumer Discretionary | 0 | 30 | 30 | 1.15 |
-| Health Care | 1 | 28 | 29 | 1.13 |
-| Information Technology | 0 | 219 | 219 | 0.74 |
+| Health Care | 1 | 28 | 29 | 1.12 |
 | Industrials | 0 | 30 | 30 | 0.73 |
+| Information Technology | 0 | 219 | 219 | 0.73 |
 | Real Estate | 0 | 3 | 3 | 0.18 |
 | Communication Services | 0 | 0 | 0 | 0.0 |
 | Consumer Staples | 0 | 0 | 0 | 0.0 |

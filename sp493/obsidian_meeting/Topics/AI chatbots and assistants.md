@@ -11,7 +11,7 @@ AI concept. Pattern (case-insensitive): `chatbots?|AI assistants?|virtual assist
 | Financials | 2 | 61 | 63 | 0.83 |
 | Communication Services | 0 | 10 | 10 | 0.65 |
 | Industrials | 7 | 19 | 26 | 0.63 |
-| Health Care | 0 | 13 | 13 | 0.51 |
+| Health Care | 0 | 13 | 13 | 0.5 |
 | Consumer Staples | 0 | 2 | 2 | 0.29 |
 | Real Estate | 2 | 2 | 4 | 0.23 |
 | Energy | 0 | 1 | 1 | 0.2 |

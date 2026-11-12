@@ -16,7 +16,9 @@ call_measures.csv and not committed (sentences.csv.gz is local-only and absent).
 in this file (TOPIC_BY_QUARTER, SECTOR_TOPIC below). They were produced by `--recount-topics`, which re-reads
 every transcript through run_measure.measure() (the unchanged filter), keeps core AI units (kind "ai", not
 weak-only) and applies the topic patterns of analysis_calls/04_network.py, case-insensitive. It writes nothing
-to the repo; it prints the two tables and checks them against the stored ones.
+to the repo; it prints the two tables and checks them against the stored ones. Transcripts that are not on this
+machine are skipped and listed, so the stored counts can cover fewer calls than call_measures.csv; the figure
+footer and fig_c csv state how many core AI units are covered.
 
 Usage: python sp493/analysis_full/meeting_figures.py [--recount-topics]
 """
@@ -73,11 +75,11 @@ TOPIC_BY_QUARTER = {
     "2022Q4": {"tech": [448, 44, 0], "nontech": [262, 14, 0]},
     "2023Q1": {"tech": [1161, 204, 2], "nontech": [569, 66, 3]},
     "2023Q2": {"tech": [1843, 373, 3], "nontech": [899, 172, 3]},
-    "2023Q3": {"tech": [1378, 279, 4], "nontech": [668, 160, 4]},
+    "2023Q3": {"tech": [1432, 285, 4], "nontech": [668, 160, 4]},
     "2023Q4": {"tech": [1490, 249, 3], "nontech": [904, 191, 3]},
     "2024Q1": {"tech": [1877, 253, 4], "nontech": [1007, 162, 2]},
     "2024Q2": {"tech": [1802, 256, 6], "nontech": [957, 160, 5]},
-    "2024Q3": {"tech": [1665, 198, 50], "nontech": [904, 140, 7]},
+    "2024Q3": {"tech": [1665, 198, 50], "nontech": [911, 140, 7]},
     "2024Q4": {"tech": [1798, 150, 152], "nontech": [1205, 167, 31]},
     "2025Q1": {"tech": [1759, 118, 185], "nontech": [848, 84, 51]},
     "2025Q2": {"tech": [2227, 97, 291], "nontech": [1487, 146, 110]},
@@ -99,11 +101,11 @@ SECTOR_TOPIC = {
     "Financials": {"pre": [480, 6, 0, 0, 45, 0, 2, 2, 2, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
         "post": [7103, 647, 617, 224, 136, 6, 30, 61, 93, 14, 74, 1, 1, 11, 5, 1, 5, 99, 16, 0]},
     "Health Care": {"pre": [206, 14, 1, 0, 40, 0, 2, 0, 1, 1, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0],
-        "post": [2368, 106, 113, 47, 68, 0, 17, 13, 28, 5, 27, 0, 0, 55, 2, 0, 0, 20, 1, 0]},
+        "post": [2375, 106, 113, 47, 68, 0, 17, 13, 28, 5, 27, 0, 0, 55, 2, 0, 0, 20, 1, 0]},
     "Industrials": {"pre": [202, 5, 0, 0, 41, 0, 2, 7, 0, 1, 1, 0, 0, 0, 0, 0, 0, 15, 0, 0],
         "post": [3904, 352, 209, 67, 105, 0, 50, 19, 30, 3, 25, 0, 0, 1, 19, 2, 0, 31, 13, 0]},
     "Information Technology": {"pre": [1152, 42, 3, 0, 146, 0, 73, 5, 0, 1, 1, 1, 0, 3, 33, 2, 0, 0, 0, 0],
-        "post": [28632, 2490, 2062, 1194, 267, 17, 1175, 254, 219, 58, 398, 40, 3, 38, 569, 3, 31, 279, 77, 6]},
+        "post": [28686, 2496, 2062, 1198, 268, 17, 1175, 254, 219, 58, 398, 40, 3, 38, 569, 3, 31, 279, 77, 6]},
     "Materials": {"pre": [14, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
         "post": [292, 21, 12, 0, 8, 0, 2, 0, 0, 0, 1, 0, 0, 12, 1, 0, 0, 0, 1, 0]},
     "Real Estate": {"pre": [45, 0, 0, 0, 17, 0, 2, 2, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0],
@@ -112,6 +114,8 @@ SECTOR_TOPIC = {
         "post": [413, 25, 2, 0, 8, 1, 9, 0, 0, 0, 14, 1, 0, 0, 0, 0, 0, 0, 11, 0]},
 }
 # ---- end stored counts ---------------------------------------------------------------------------------------
+
+META = {}                                   # counts filled in by main() for figure footers
 
 INK, MUTED, GRID, SURFACE = "#0b0b0b", "#52514e", "#e4e3df", "#fcfcfb"
 C_TECH, C_NONTECH = "#2a78d6", "#eb6834"
@@ -210,6 +214,11 @@ def numbers(rows):
             row.update({f"{g}_core_units": core, f"{g}_generative": gen, f"{g}_agents": ag,
                         f"{g}_generative_pct": round(100 * gen / core, 2), f"{g}_agents_pct": round(100 * ag / core, 2)})
         c.append(row)
+    core_q = collections.Counter()
+    for r in rows:
+        core_q[r["q"]] += r["ai_core"]
+    for row in c:
+        row["all_core_units_in_call_measures"] = core_q[row["quarter"]]
     st = []
     for sec in sorted(SECTOR_TOPIC):
         pre, post = SECTOR_TOPIC[sec]["pre"], SECTOR_TOPIC[sec]["post"]
@@ -288,7 +297,7 @@ def fig_a(plt, rows):
     ax.legend(loc="lower right", bbox_to_anchor=(0.9, 0.02), fontsize=9.5)
     titles(fig, ax, "Core AI talk rose about tenfold in both tech and non-tech firms",
            "Mean over calls of the share of sentences with a core AI term. S&P 493, calendar 2021 Q1 to 2026 Q2.",
-           "Source: sp493/analysis_full/call_measures.csv (10,470 calls, 487 firms). Unweighted mean of call-level ai_core_share.")
+           f"Source: sp493/analysis_full/call_measures.csv ({META['calls']:,} calls, {META['firms']} firms). Unweighted mean of call-level ai_core_share.")
     fig.tight_layout(rect=(0, 0.035, 1, 0.915))
     fig.savefig(ASSETS / "fig_a_core_share_by_quarter.png")
     plt.close(fig)
@@ -311,7 +320,7 @@ def fig_b(plt, rows):
     ax.legend(loc="lower right", bbox_to_anchor=(0.9, 0.02), fontsize=9.5)
     titles(fig, ax, "Two in three non-tech firms now say a core AI term on the call",
            "Share of firms whose call that quarter has at least one core AI sentence (one call per firm per quarter).",
-           "Source: sp493/analysis_full/call_measures.csv, ai_core > 0. Firms with a measured call that quarter: 468 to 483.")
+           f"Source: sp493/analysis_full/call_measures.csv, ai_core > 0. Firms with a measured call that quarter: {META['firms_lo']} to {META['firms_hi']}.")
     fig.tight_layout(rect=(0, 0.035, 1, 0.915))
     fig.savefig(ASSETS / "fig_b_firms_with_core_ai.png")
     plt.close(fig)
@@ -335,8 +344,8 @@ def fig_c(plt, rows):
     ax.legend(loc="upper left", bbox_to_anchor=(0.0, 0.9), fontsize=9.5)
     titles(fig, ax, "Generative-AI wording peaked in 2023; agent wording passed it in 2025",
            "Share of core AI sentences that contain a generative term (generative, gen AI) or an agent term (agentic, AI agents, agents).",
-           "Source: core AI units from run_measure.measure() over all transcripts; patterns from analysis_calls/04_network.py. "
-           "A sentence can match both.")
+           f"Source: {META['topic_core']:,} of {META['core']:,} core AI units (transcripts on this machine), read with run_measure.measure(); "
+           "patterns from analysis_calls/04_network.py.")
     fig.tight_layout(rect=(0, 0.035, 1, 0.915))
     fig.savefig(ASSETS / "fig_c_generative_vs_agents.png")
     plt.close(fig)
@@ -394,7 +403,7 @@ def fig_e(plt, rows):
     ax.legend(loc="center left", bbox_to_anchor=(1.0, 0.5), fontsize=9.5, reverse=True)
     titles(fig, ax, "The transcript source changes over the period",
            "Motley Fool supplies most early calls and stops in 2025 Q1; ROIC and MarketBeat supply most later calls.",
-           "Source: call_measures.csv, source_tier and secondary_site. 10,470 measured calls. "
+           f"Source: call_measures.csv, source_tier and secondary_site. {META['calls']:,} measured calls. "
            "Other secondary = stockanalysis.com and other open sites.")
     fig.tight_layout(rect=(0, 0.035, 1, 0.915))
     fig.savefig(ASSETS / "fig_e_source_mix.png")
@@ -425,7 +434,7 @@ def recount():
     sector = {r["ticker"]: r["gics_sector"] for r in csv.DictReader(open(ROOT / "sp493" / "universe.csv", encoding="utf-8"))}
     committed = {(r["ticker"], qkey(r["calendar_year"], r["calendar_quarter"])): r
                  for r in csv.DictReader(open(HERE / "call_measures.csv", encoding="utf-8"))}
-    jobs, keys = [], []
+    jobs, keys, skipped = [], [], []
     for r in csv.DictReader(open(rm.LEDGER, encoding="utf-8")):
         if r["eligibility_status"] != "eligible" or r["coverage_status"] not in rm.COMPLETE:
             continue
@@ -433,6 +442,9 @@ def recount():
         use = (r.get("encoding_repaired_file") or "").replace("\\", "/") or canon
         if not (ROOT / use).exists():
             use = canon
+        if not (ROOT / use).exists():
+            skipped.append(f"{r['ticker']} {qkey(r['calendar_year'], r['calendar_quarter'])}")
+            continue
         jobs.append((use, Path(canon).parent.name))
         keys.append((r["ticker"], qkey(r["calendar_year"], r["calendar_quarter"])))
     with ProcessPoolExecutor() as ex:
@@ -451,6 +463,7 @@ def recount():
         for i, v in enumerate(c):
             s[i] += v
     print(f"# {len(jobs)} calls re-read; {bad} differ from call_measures.csv on ai_core", file=sys.stderr)
+    print(f"# {len(skipped)} complete calls skipped, transcript not on this machine: {', '.join(skipped)}", file=sys.stderr)
     byq, bys = {k: byq[k] for k in sorted(byq)}, {k: bys[k] for k in sorted(bys)}
     print("TOPIC_BY_QUARTER = {")
     for k, v in byq.items():
@@ -476,9 +489,16 @@ def main():
         core_q[(r["q"], r["group"])] += r["ai_core"]
     for q, v in TOPIC_BY_QUARTER.items():
         for g in ("tech", "nontech"):
-            if v[g][0] != core_q[(q, g)]:
+            if v[g][0] > core_q[(q, g)]:
                 sys.exit(f"stored topic counts are stale: {q} {g} has {v[g][0]} core units, call_measures.csv has "
                          f"{core_q[(q, g)]}. Run --recount-topics and paste its output into this file.")
+    firms_q = collections.Counter(r["q"] for r in rows)
+    META.update(calls=len(rows), firms=len({r["ticker"] for r in rows}), core=sum(core_q.values()),
+                topic_core=sum(v[g][0] for v in TOPIC_BY_QUARTER.values() for g in v),
+                firms_lo=min(firms_q.values()), firms_hi=max(firms_q.values()))
+    if META["topic_core"] < META["core"]:
+        print(f"note: stored topic counts cover {META['topic_core']:,} of {META['core']:,} core AI units "
+              "(some transcripts were not on the machine that ran --recount-topics)")
     ASSETS.mkdir(parents=True, exist_ok=True)
     num = numbers(rows)
     for name, table in num.items():

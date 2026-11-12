@@ -9,7 +9,7 @@ Named product or stack. Pattern (case-insensitive): `anthropic|\bclaude\b`
 | Financials | 0 | 99 | 99 | 1.31 |
 | Industrials | 15 | 31 | 46 | 1.12 |
 | Information Technology | 0 | 279 | 279 | 0.94 |
-| Health Care | 0 | 20 | 20 | 0.78 |
+| Health Care | 0 | 20 | 20 | 0.77 |
 | Communication Services | 0 | 10 | 10 | 0.65 |
 | Real Estate | 0 | 8 | 8 | 0.47 |
 | Consumer Discretionary | 0 | 12 | 12 | 0.46 |
