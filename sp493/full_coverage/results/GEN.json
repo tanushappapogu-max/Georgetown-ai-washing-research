@@ -152,7 +152,7 @@
   "calendar_quarter": 3,
   "fiscal_period_label": "FY24_Q2",
   "call_date": "2023-11-07",
-  "outcome": "requires_review",
+  "outcome": "new_complete",
   "transcript_quality": "official_verbatim",
   "file": "sp493/full_coverage/raw/official_text/gen/GEN_FY24_Q2_official_text.md",
   "source_publisher": "Gen Digital IR",
@@ -161,7 +161,18 @@
   "tos_note": "company IR site; robots.txt allows, crawl-delay respected",
   "searches": [
    "investor.gendigital.com Event.svc GetEventList: transcript attached to event"
-  ]
+  ],
+  "history": [
+   {
+    "date": "2026-11-10",
+    "phase": "recovery-5",
+    "previous_outcome": "requires_review",
+    "previous_transcript_quality": "official_verbatim",
+    "previous_file": "sp493/full_coverage/raw/official_text/gen/GEN_FY24_Q2_official_text.md",
+    "reason": "accepted as the quarter's call text: Gen Digital held no separate Q2 FY24 earnings call; it presented Q2 FY24 results with analyst Q&A at its '1st Anniversary Investor Update' on the results day (2023-11-07). The file is the official transcript of that event from Gen's IR site (Refinitiv StreetEvents PDF)"
+   }
+  ],
+  "text_scope": "investor_event_with_results"
  },
  {
   "calendar_year": 2023,

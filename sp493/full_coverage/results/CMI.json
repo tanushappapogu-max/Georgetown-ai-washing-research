@@ -8,11 +8,11 @@
   "calendar_quarter": 4,
   "fiscal_period_label": "2021_Q4",
   "call_date": "2022-02-03",
-  "outcome": "unavailable_online",
-  "transcript_quality": "none",
-  "file": "",
-  "source_publisher": "ROIC AI (roic.ai)",
-  "source_url": "https://www.roic.ai/quote/CMI/transcripts/2021-year/4-quarter",
+  "outcome": "new_complete",
+  "transcript_quality": "secondary_verbatim",
+  "file": "sp493/full_coverage/raw/secondary_verbatim/cmi/CMI_2021_Q4_secondary_verbatim.md",
+  "source_publisher": "StockAnalysis.com (Quartr data)",
+  "source_url": "https://stockanalysis.com/stocks/cmi/transcripts/13835-q4-2021/",
   "audio_url": "",
   "tos_note": "MarketBeat terms prohibit copying/non-interface access; Seeking Alpha bars automated access; official IR unreachable",
   "searches": [
@@ -22,7 +22,8 @@
    "Seeking Alpha: transcripts exist, ToS prohibits scraping/automated access; not used",
    "GuruFocus: pages partial (opening remarks + boilerplate); roic.ai HTTP 403; stocktitan: press releases only",
    "2026-11-04 sweep: https://www.roic.ai/quote/CMI/transcripts/2021-year/4-quarter accepted (5643 words)",
-   "https://www.roic.ai/quote/CMI/transcripts/2021-year/4-quarter: rejected 2026-11-04, ROIC page carries the Meritor Inc. Q1 FY2022 call, not Cummins"
+   "https://www.roic.ai/quote/CMI/transcripts/2021-year/4-quarter: rejected 2026-11-04, ROIC page carries the Meritor Inc. Q1 FY2022 call, not Cummins",
+   "2026-11-04 sweep: https://stockanalysis.com/stocks/cmi/transcripts/13835-q4-2021/ accepted (9774 words)"
   ],
   "history": [
    {
@@ -40,6 +41,14 @@
     "previous_transcript_quality": "secondary_verbatim",
     "previous_file": "sp493/full_coverage/raw/secondary_verbatim/cmi/CMI_2021_Q4_secondary_verbatim.md",
     "reason": "wrong company: ROIC page carries the Meritor Inc. Q1 FY2022 call, not Cummins; file quarantined, status restored"
+   },
+   {
+    "date": "2026-11-10",
+    "phase": "recovery-5",
+    "previous_outcome": "unavailable_online",
+    "previous_transcript_quality": "none",
+    "previous_file": "",
+    "reason": "sweep found a complete transcript at StockAnalysis.com (Quartr data) (9774 words, opening and Q&A present, call date 2022-02-03 maps to 2021 Q4); previous status quarantined"
    }
   ],
   "quarantined_file": "sp493/full_coverage/quarantine/CMI_2021_Q4_secondary_verbatim.md"

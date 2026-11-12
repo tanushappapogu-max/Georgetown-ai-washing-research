@@ -166,6 +166,23 @@ def weak_terms(sector):
     return out
 
 
+def gap_desc(gaps):
+    """'CRH (7), AES (3), Kraft Heinz (2) and 8 single quarters' from transcripts_needed_for_jason.csv."""
+    short = {"CRH": "CRH", "AES": "AES", "KHC": "Kraft Heinz"}
+    n = collections.Counter(r["Ticker"] for r in gaps)
+    name = {r["Ticker"]: short.get(r["Ticker"], r["Company"]) for r in gaps}
+    multi = [f"{name[t]} ({c})" for t, c in n.most_common() if c > 1]
+    singles = sum(1 for c in n.values() if c == 1)
+    return ", ".join(multi) + (f" and {singles} single quarters" if singles else "")
+
+
+def coverage_fill():
+    rows = [r for r in csv.DictReader(open(ROOT / "sp493" / "coverage" / "full_transcript_coverage.csv", encoding="utf-8"))
+            if r["eligibility_status"] == "eligible"]
+    done = sum(r["coverage_status"] in ("new_complete", "existing_complete") for r in rows)
+    return {"COV_DONE": f"{done:,}", "COV_ELIG": f"{len(rows):,}", "COV_PCT": f"{100 * done / len(rows):.1f}"}
+
+
 def sector_fill(res):
     """Numbers quoted in the sector section's text."""
     bs = {(r["subset"], r["measure"]): r for r in res["by_sector"]}
@@ -244,6 +261,8 @@ def write_brief(res):
         "SAMPLE_N": str(res.get("sample", {}).get("units", "n/a")),
         "SAMPLE_FIRMS": str(res.get("sample", {}).get("firms", "n/a")),
         "GAP_N": str(len(gaps)),
+        "GAP_DESC": gap_desc(gaps),
+        **coverage_fill(),
         **sector_fill(res),
     }
     html = tpl.read_text(encoding="utf-8")

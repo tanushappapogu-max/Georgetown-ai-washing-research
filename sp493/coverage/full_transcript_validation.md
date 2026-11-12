@@ -4,19 +4,19 @@ Built 2026-11-04 by `sp493/full_coverage/build_final_ledger.py` (after `reconcil
 
 ## Verdict
 
-Unclassified eligible slots: 0. Every eligible slot is classified: 10,488 have a canonical complete transcript and 81 carry a documented unresolved status with search evidence. **The corpus is not complete**: those 81 slots still need manual obtainment, transcription, the missing part, or review (see `transcripts_missing_by_quarter.md` and the queue at its end).
+Unclassified eligible slots: 0. Every eligible slot is classified: 10,509 have a canonical complete transcript and 27 carry a documented unresolved status with search evidence. **The corpus is not complete**: those 27 slots still need manual obtainment, transcription, the missing part, or review (see `transcripts_missing_by_quarter.md` and the queue at its end).
 
 ## Panel
 
 | | Slots |
 |---|---|
 | Expected (493 firms x 22 quarters) | 10,846 |
-| Eligible | 10,569 |
+| Eligible | 10,536 |
 | Pre-IPO | 185 |
 | Not yet public (VYLR, listed after the window) | 22 |
-| Not applicable (no earnings call held) | 70 |
+| Not applicable (no earnings call held) | 103 |
 
-The agent logs marked 207 slots `pre_ipo`. Reconciled against listing evidence: 206 kept as ineligible (185 `pre_ipo` + 22 `not_yet_public` for VYLR) and 1 reclassified as eligible (GEHC 2022 Q4: first standalone call held 2023-01-30, after the 2023-01-04 listing). CEG 2021 Q4 was checked and stays `pre_ipo` (no standalone call found; reported under Exelon). Reorganised successor registrants whose predecessor was already listed (APA, APO, BG, FERG, XOM, VMRK) stay eligible for the whole window. 70 slots are `not_applicable`: BRK.B, NVR and EXPD (22 each) hold no earnings calls, and VMRK 2026 Q2 held none (merger quarter).
+The agent logs marked 207 slots `pre_ipo`. Reconciled against listing evidence: 206 kept as ineligible (185 `pre_ipo` + 22 `not_yet_public` for VYLR) and 1 reclassified as eligible (GEHC 2022 Q4: first standalone call held 2023-01-30, after the 2023-01-04 listing). CEG 2021 Q4 was checked and stays `pre_ipo` (no standalone call found; reported under Exelon). Reorganised successor registrants whose predecessor was already listed (APA, APO, BG, FERG, XOM, VMRK) stay eligible for the whole window. 103 slots are `not_applicable`: BRK.B, NVR and EXPD (22 each) hold no earnings calls, and VMRK 2026 Q2 held none (merger quarter).
 
 ## Complete transcripts by quality tier
 
@@ -24,11 +24,11 @@ The agent logs marked 207 slots `pre_ipo`. Reconciled against listing evidence: 
 |---|---|---|
 | existing_complete | secondary_verbatim | 3,658 |
 | new_complete | official_machine_transcript | 45 |
-| new_complete | official_verbatim | 1,192 |
-| new_complete | secondary_verbatim | 5,593 |
-| **all complete** | | **10,488** |
+| new_complete | official_verbatim | 1,193 |
+| new_complete | secondary_verbatim | 5,613 |
+| **all complete** | | **10,509** |
 
-Official text: 1,192; secondary verbatim: 9,251; official captions: 0; official machine transcripts: 45 (faster-whisper small.en on openly served official recordings; reported separately, never called verbatim).
+Official text: 1,193; secondary verbatim: 9,271; official captions: 0; official machine transcripts: 45 (faster-whisper small.en on openly served official recordings; reported separately, never called verbatim).
 
 Machine-transcribed calls counted as complete:
 
@@ -82,80 +82,68 @@ Machine-transcribed calls counted as complete:
 
 | Status | Slots |
 |---|---|
-| unavailable_online | 51 |
+| unavailable_online | 18 |
 | needs_manual_obtainment | 0 |
 | partial_only | 7 |
-| audio_available | 15 |
-| requires_review | 4 |
-| quarantined | 4 |
-| **all unresolved** | **81** |
+| audio_available | 0 |
+| requires_review | 1 |
+| quarantined | 1 |
+| **all unresolved** | **27** |
 
-Of the unresolved slots, 2 have only a Fool Tier B (LLM-layout) page and 7 have partial material on disk. Across all eligible slots, 1,802 Fool Tier B pages exist; none is counted as complete (where a slot also has a complete transcript, the Tier B page is listed as an alternate).
+Of the unresolved slots, 0 have only a Fool Tier B (LLM-layout) page and 6 have partial material on disk. Across all eligible slots, 1,802 Fool Tier B pages exist; none is counted as complete (where a slot also has a complete transcript, the Tier B page is listed as an alternate).
 
 ## Coverage by quarter
 
 | Quarter | Eligible | Complete | % | Official | Secondary | Unresolved |
 |---|---|---|---|---|---|---|
-| 2021 Q1 | 474 | 470 | 99.2 | 17 | 453 | 4 |
-| 2021 Q2 | 475 | 473 | 99.6 | 12 | 461 | 2 |
-| 2021 Q3 | 475 | 472 | 99.4 | 13 | 459 | 3 |
-| 2021 Q4 | 475 | 469 | 98.7 | 29 | 438 | 6 |
-| 2022 Q1 | 476 | 473 | 99.4 | 34 | 435 | 3 |
-| 2022 Q2 | 476 | 472 | 99.2 | 29 | 441 | 4 |
-| 2022 Q3 | 476 | 472 | 99.2 | 38 | 431 | 4 |
-| 2022 Q4 | 477 | 473 | 99.2 | 41 | 430 | 4 |
-| 2023 Q1 | 477 | 474 | 99.4 | 59 | 413 | 3 |
-| 2023 Q2 | 478 | 474 | 99.2 | 49 | 422 | 4 |
-| 2023 Q3 | 480 | 474 | 98.8 | 47 | 425 | 6 |
-| 2023 Q4 | 480 | 478 | 99.6 | 47 | 429 | 2 |
-| 2024 Q1 | 483 | 480 | 99.4 | 51 | 427 | 3 |
-| 2024 Q2 | 484 | 482 | 99.6 | 51 | 428 | 2 |
-| 2024 Q3 | 484 | 481 | 99.4 | 45 | 434 | 3 |
-| 2024 Q4 | 484 | 481 | 99.4 | 47 | 432 | 3 |
-| 2025 Q1 | 485 | 483 | 99.6 | 97 | 383 | 2 |
-| 2025 Q2 | 485 | 481 | 99.2 | 97 | 383 | 4 |
-| 2025 Q3 | 487 | 484 | 99.4 | 100 | 382 | 3 |
-| 2025 Q4 | 486 | 479 | 98.6 | 94 | 384 | 7 |
-| 2026 Q1 | 486 | 481 | 99.0 | 99 | 379 | 5 |
-| 2026 Q2 | 486 | 482 | 99.2 | 96 | 382 | 4 |
+| 2021 Q1 | 472 | 470 | 99.6 | 17 | 453 | 2 |
+| 2021 Q2 | 473 | 473 | 100.0 | 12 | 461 | 0 |
+| 2021 Q3 | 473 | 472 | 99.8 | 13 | 459 | 1 |
+| 2021 Q4 | 473 | 470 | 99.4 | 29 | 439 | 3 |
+| 2022 Q1 | 474 | 473 | 99.8 | 34 | 435 | 1 |
+| 2022 Q2 | 474 | 473 | 99.8 | 29 | 442 | 1 |
+| 2022 Q3 | 474 | 472 | 99.6 | 38 | 431 | 2 |
+| 2022 Q4 | 475 | 473 | 99.6 | 41 | 430 | 2 |
+| 2023 Q1 | 476 | 475 | 99.8 | 59 | 414 | 1 |
+| 2023 Q2 | 477 | 475 | 99.6 | 49 | 423 | 2 |
+| 2023 Q3 | 479 | 477 | 99.6 | 48 | 427 | 2 |
+| 2023 Q4 | 479 | 479 | 100.0 | 47 | 430 | 0 |
+| 2024 Q1 | 481 | 481 | 100.0 | 51 | 428 | 0 |
+| 2024 Q2 | 483 | 483 | 100.0 | 51 | 429 | 0 |
+| 2024 Q3 | 483 | 483 | 100.0 | 45 | 436 | 0 |
+| 2024 Q4 | 483 | 482 | 99.8 | 47 | 433 | 1 |
+| 2025 Q1 | 484 | 484 | 100.0 | 97 | 384 | 0 |
+| 2025 Q2 | 483 | 483 | 100.0 | 97 | 385 | 0 |
+| 2025 Q3 | 486 | 485 | 99.8 | 100 | 383 | 1 |
+| 2025 Q4 | 485 | 482 | 99.4 | 94 | 387 | 3 |
+| 2026 Q1 | 485 | 482 | 99.4 | 99 | 380 | 3 |
+| 2026 Q2 | 484 | 482 | 99.6 | 96 | 382 | 2 |
 
-## Companies with zero complete transcripts (1)
+## Companies with zero complete transcripts (0)
 
-ED (Consolidated Edison, 22 eligible)
+None.
 
-Firms with no eligible slot at all: BRK.B, EXPD, FDXF, NVR, VYLR.
+Firms with no eligible slot at all: BRK.B, ED, EXPD, FDXF, NVR, VYLR.
 
-## Companies with incomplete coverage (27)
+## Companies with incomplete coverage (15)
 
 | Ticker | Company | Eligible | Complete | Unresolved |
 |---|---|---|---|---|
-| ED | Consolidated Edison | 22 | 0 | 22 |
-| VMRK | Vivmark Residential | 21 | 8 | 13 |
-| TROW | T. Rowe Price | 22 | 14 | 8 |
 | CRH | CRH plc | 22 | 15 | 7 |
 | AES | AES Corporation | 22 | 19 | 3 |
 | WMB | Williams Companies | 22 | 19 | 3 |
 | HSY | Hershey Company (The) | 22 | 20 | 2 |
 | KHC | Kraft Heinz | 22 | 20 | 2 |
-| VST | Vistra Corp . | 22 | 20 | 2 |
-| ZBRA | Zebra Technologies | 22 | 20 | 2 |
 | AWK | American Water Works | 22 | 21 | 1 |
 | BSX | Boston Scientific | 22 | 21 | 1 |
 | CBOE | Cboe Global Markets | 22 | 21 | 1 |
 | CEG | Constellation Energy | 18 | 17 | 1 |
-| CMI | Cummins | 22 | 21 | 1 |
 | DOC | Healthpeak Properties | 22 | 21 | 1 |
 | ECHO | EchoStar | 22 | 21 | 1 |
 | ERIE | Erie Indemnity | 22 | 21 | 1 |
 | EXC | Exelon | 22 | 21 | 1 |
-| GEN | Gen Digital | 22 | 21 | 1 |
 | MCHP | Microchip Technology | 22 | 21 | 1 |
-| NSC | Norfolk Southern | 22 | 21 | 1 |
-| PEG | Public Service Enterprise Group | 22 | 21 | 1 |
-| RVTY | Revvity | 22 | 21 | 1 |
-| SOLV | Solventum | 10 | 9 | 1 |
-| TECH | Bio-Techne | 22 | 21 | 1 |
-| WST | West Pharmaceutical Services | 22 | 21 | 1 |
+| VST | Vistra Corp . | 22 | 21 | 1 |
 
 ## Coverage by company (all 493)
 
@@ -257,7 +245,7 @@ Firms with no eligible slot at all: BRK.B, EXPD, FDXF, NVR, VYLR.
 | CMCSA | 22 | 22 | 0 | 22 | 0 | 0 | 0 |
 | CME | 22 | 22 | 0 | 22 | 0 | 0 | 0 |
 | CMG | 22 | 22 | 0 | 22 | 0 | 0 | 0 |
-| CMI | 22 | 21 | 0 | 21 | 1 | 0 | 0 |
+| CMI | 22 | 22 | 0 | 22 | 0 | 0 | 0 |
 | CMS | 22 | 22 | 19 | 3 | 0 | 0 | 0 |
 | CNC | 22 | 22 | 0 | 22 | 0 | 0 | 0 |
 | CNP | 22 | 22 | 0 | 22 | 0 | 0 | 0 |
@@ -311,7 +299,7 @@ Firms with no eligible slot at all: BRK.B, EXPD, FDXF, NVR, VYLR.
 | EBAY | 22 | 22 | 0 | 22 | 0 | 0 | 0 |
 | ECHO | 22 | 21 | 0 | 21 | 1 | 0 | 0 |
 | ECL | 22 | 22 | 0 | 22 | 0 | 0 | 0 |
-| ED | 22 | 0 | 0 | 0 | 22 | 0 | 0 |
+| ED | 0 | 0 | 0 | 0 | 0 | 0 | 22 |
 | EFX | 22 | 22 | 0 | 22 | 0 | 0 | 0 |
 | EG | 22 | 22 | 0 | 22 | 0 | 0 | 0 |
 | EIX | 22 | 22 | 0 | 22 | 0 | 0 | 0 |
@@ -359,7 +347,7 @@ Firms with no eligible slot at all: BRK.B, EXPD, FDXF, NVR, VYLR.
 | GDDY | 22 | 22 | 0 | 22 | 0 | 0 | 0 |
 | GE | 22 | 22 | 7 | 15 | 0 | 0 | 0 |
 | GEHC | 15 | 15 | 0 | 15 | 0 | 7 | 0 |
-| GEN | 22 | 21 | 20 | 1 | 1 | 0 | 0 |
+| GEN | 22 | 22 | 21 | 1 | 0 | 0 | 0 |
 | GEV | 10 | 10 | 10 | 0 | 0 | 12 | 0 |
 | GILD | 22 | 22 | 0 | 22 | 0 | 0 | 0 |
 | GIS | 22 | 22 | 0 | 22 | 0 | 0 | 0 |
@@ -489,7 +477,7 @@ Firms with no eligible slot at all: BRK.B, EXPD, FDXF, NVR, VYLR.
 | NOC | 22 | 22 | 0 | 22 | 0 | 0 | 0 |
 | NOW | 22 | 22 | 0 | 22 | 0 | 0 | 0 |
 | NRG | 22 | 22 | 0 | 22 | 0 | 0 | 0 |
-| NSC | 22 | 21 | 7 | 7 | 1 | 0 | 0 |
+| NSC | 21 | 21 | 7 | 7 | 0 | 0 | 1 |
 | NTAP | 22 | 22 | 20 | 2 | 0 | 0 | 0 |
 | NTRS | 22 | 22 | 0 | 22 | 0 | 0 | 0 |
 | NUE | 22 | 22 | 0 | 22 | 0 | 0 | 0 |
@@ -510,7 +498,7 @@ Firms with no eligible slot at all: BRK.B, EXPD, FDXF, NVR, VYLR.
 | PAYX | 22 | 22 | 0 | 22 | 0 | 0 | 0 |
 | PCAR | 22 | 22 | 0 | 22 | 0 | 0 | 0 |
 | PCG | 22 | 22 | 5 | 17 | 0 | 0 | 0 |
-| PEG | 22 | 21 | 0 | 21 | 1 | 0 | 0 |
+| PEG | 22 | 22 | 0 | 22 | 0 | 0 | 0 |
 | PEP | 22 | 22 | 0 | 22 | 0 | 0 | 0 |
 | PFE | 22 | 22 | 0 | 22 | 0 | 0 | 0 |
 | PFG | 22 | 22 | 0 | 22 | 0 | 0 | 0 |
@@ -550,7 +538,7 @@ Firms with no eligible slot at all: BRK.B, EXPD, FDXF, NVR, VYLR.
 | ROST | 22 | 22 | 0 | 22 | 0 | 0 | 0 |
 | RSG | 22 | 22 | 0 | 22 | 0 | 0 | 0 |
 | RTX | 22 | 22 | 0 | 22 | 0 | 0 | 0 |
-| RVTY | 22 | 21 | 0 | 21 | 1 | 0 | 0 |
+| RVTY | 22 | 22 | 0 | 22 | 0 | 0 | 0 |
 | SBAC | 22 | 22 | 0 | 22 | 0 | 0 | 0 |
 | SBUX | 22 | 22 | 6 | 16 | 0 | 0 | 0 |
 | SCHW | 22 | 22 | 0 | 22 | 0 | 0 | 0 |
@@ -563,7 +551,7 @@ Firms with no eligible slot at all: BRK.B, EXPD, FDXF, NVR, VYLR.
 | SNDK | 6 | 6 | 0 | 6 | 0 | 16 | 0 |
 | SNPS | 22 | 22 | 0 | 22 | 0 | 0 | 0 |
 | SO | 22 | 22 | 0 | 22 | 0 | 0 | 0 |
-| SOLV | 10 | 9 | 9 | 0 | 1 | 12 | 0 |
+| SOLV | 9 | 9 | 9 | 0 | 0 | 12 | 1 |
 | SPG | 22 | 22 | 0 | 22 | 0 | 0 | 0 |
 | SPGI | 22 | 22 | 0 | 22 | 0 | 0 | 0 |
 | SRE | 22 | 22 | 0 | 22 | 0 | 0 | 0 |
@@ -581,7 +569,7 @@ Firms with no eligible slot at all: BRK.B, EXPD, FDXF, NVR, VYLR.
 | T | 22 | 22 | 0 | 22 | 0 | 0 | 0 |
 | TDG | 22 | 22 | 0 | 22 | 0 | 0 | 0 |
 | TDY | 22 | 22 | 0 | 22 | 0 | 0 | 0 |
-| TECH | 22 | 21 | 0 | 21 | 1 | 0 | 0 |
+| TECH | 21 | 21 | 0 | 21 | 0 | 0 | 1 |
 | TEL | 22 | 22 | 0 | 22 | 0 | 0 | 0 |
 | TER | 22 | 22 | 0 | 22 | 0 | 0 | 0 |
 | TFC | 22 | 22 | 0 | 22 | 0 | 0 | 0 |
@@ -594,7 +582,7 @@ Firms with no eligible slot at all: BRK.B, EXPD, FDXF, NVR, VYLR.
 | TPR | 22 | 22 | 0 | 22 | 0 | 0 | 0 |
 | TRGP | 22 | 22 | 0 | 22 | 0 | 0 | 0 |
 | TRMB | 22 | 22 | 0 | 22 | 0 | 0 | 0 |
-| TROW | 22 | 14 | 0 | 14 | 8 | 0 | 0 |
+| TROW | 14 | 14 | 0 | 14 | 0 | 0 | 8 |
 | TRV | 22 | 22 | 5 | 17 | 0 | 0 | 0 |
 | TSCO | 22 | 22 | 0 | 22 | 0 | 0 | 0 |
 | TSN | 22 | 22 | 1 | 21 | 0 | 0 | 0 |
@@ -620,12 +608,12 @@ Firms with no eligible slot at all: BRK.B, EXPD, FDXF, NVR, VYLR.
 | VLO | 22 | 22 | 0 | 22 | 0 | 0 | 0 |
 | VLTO | 12 | 12 | 0 | 12 | 0 | 10 | 0 |
 | VMC | 22 | 22 | 0 | 22 | 0 | 0 | 0 |
-| VMRK | 21 | 8 | 0 | 8 | 13 | 0 | 1 |
+| VMRK | 21 | 21 | 0 | 21 | 0 | 0 | 1 |
 | VRSK | 22 | 22 | 19 | 3 | 0 | 0 | 0 |
 | VRSN | 22 | 22 | 0 | 22 | 0 | 0 | 0 |
 | VRT | 22 | 22 | 0 | 22 | 0 | 0 | 0 |
 | VRTX | 22 | 22 | 0 | 22 | 0 | 0 | 0 |
-| VST | 22 | 20 | 0 | 20 | 2 | 0 | 0 |
+| VST | 22 | 21 | 0 | 21 | 1 | 0 | 0 |
 | VTR | 22 | 22 | 0 | 22 | 0 | 0 | 0 |
 | VTRS | 22 | 22 | 0 | 22 | 0 | 0 | 0 |
 | VYLR | 0 | 0 | 0 | 0 | 0 | 22 | 0 |
@@ -642,7 +630,7 @@ Firms with no eligible slot at all: BRK.B, EXPD, FDXF, NVR, VYLR.
 | WMT | 22 | 22 | 6 | 16 | 0 | 0 | 0 |
 | WRB | 22 | 22 | 19 | 3 | 0 | 0 | 0 |
 | WSM | 22 | 22 | 0 | 22 | 0 | 0 | 0 |
-| WST | 22 | 21 | 0 | 21 | 1 | 0 | 0 |
+| WST | 22 | 22 | 0 | 22 | 0 | 0 | 0 |
 | WTW | 22 | 22 | 0 | 22 | 0 | 0 | 0 |
 | WY | 22 | 22 | 0 | 22 | 0 | 0 | 0 |
 | WYNN | 22 | 22 | 0 | 22 | 0 | 0 | 0 |
@@ -652,7 +640,7 @@ Firms with no eligible slot at all: BRK.B, EXPD, FDXF, NVR, VYLR.
 | XYZ | 22 | 22 | 0 | 22 | 0 | 0 | 0 |
 | YUM | 22 | 22 | 0 | 22 | 0 | 0 | 0 |
 | ZBH | 22 | 22 | 0 | 22 | 0 | 0 | 0 |
-| ZBRA | 22 | 20 | 0 | 15 | 2 | 0 | 0 |
+| ZBRA | 22 | 22 | 0 | 17 | 0 | 0 | 0 |
 | ZTS | 22 | 22 | 6 | 16 | 0 | 0 | 0 |
 
 ## Quarantined files (67)
@@ -663,7 +651,7 @@ All in `sp493/full_coverage/quarantine/` (kept locally, not committed); none is 
 |---|---|---|---|
 | BDX_FY25_Q1_secondary_verbatim.md | 2024 Q4 | text is another company (cross-agent temp-file collision): Boston Scientific call | sp493/full_coverage/raw/secondary_verbatim/bdx/BDX_FY25_Q1_secondary_verbatim.md |
 | CBOE_Q2-2023_secondary_verbatim.md | 2023 Q2 | LLM-processed text: ROIC text contains a language model's transcription instructions ('Rules: - Identify speakers: begin each speaking turn ...') inside the first speaker turn: publisher LLM output, not verbatim | not replaced |
-| CMI_2021_Q4_secondary_verbatim.md | 2021 Q4 | text is another company: ROIC page carries the Meritor Inc. Q1 FY2022 call, not Cummins | not replaced |
+| CMI_2021_Q4_secondary_verbatim.md | 2021 Q4 | text is another company: ROIC page carries the Meritor Inc. Q1 FY2022 call, not Cummins | sp493/full_coverage/raw/secondary_verbatim/cmi/CMI_2021_Q4_secondary_verbatim.md |
 | CMS_2021_Q4_official_text.md | 2021 Q4 | text is another company (cross-agent temp-file collision): Ameren/Best Buy call | sp493/full_coverage/raw/official_text/cms/CMS_2021_Q4_official_text.md |
 | CMS_2022_Q1_official_text.md | 2022 Q1 | text is another company (cross-agent temp-file collision): Ameren/Best Buy call | sp493/full_coverage/raw/official_text/cms/CMS_2022_Q1_official_text.md |
 | CMS_2022_Q2_official_text.md | 2022 Q2 | text is another company (cross-agent temp-file collision): Ameren/Best Buy call | sp493/full_coverage/raw/official_text/cms/CMS_2022_Q2_official_text.md |
@@ -704,8 +692,8 @@ All in `sp493/full_coverage/quarantine/` (kept locally, not committed); none is 
 | MS_2025_Q4_secondary_verbatim_roic.md | 2025 Q4 | exact duplicate of sp493/full_coverage/raw/secondary_verbatim/ms/MS_2025_Q4_secondary_verbatim.md (same body; written by a repeated sweep run) | not replaced |
 | MS_2026_Q1_secondary_verbatim_roic.md | 2026 Q1 | exact duplicate of sp493/full_coverage/raw/secondary_verbatim/ms/MS_2026_Q1_secondary_verbatim.md (same body; written by a repeated sweep run) | not replaced |
 | MS_2026_Q2_secondary_verbatim_roic.md | 2026 Q2 | exact duplicate of sp493/full_coverage/raw/secondary_verbatim/ms/MS_2026_Q2_secondary_verbatim.md (same body; written by a repeated sweep run) | not replaced |
-| VST_2025_Q4_secondary_verbatim.md | 2025 Q4 | LLM-processed text: ROIC text contains a language model's reasoning and instructions ('{thought Let's double-check all details ...') inside the operator turn: publisher LLM output, not verbatim | not replaced |
-| WST_2023_Q3_secondary_verbatim.md | 2023 Q3 | text is another company: ROIC page carries the Westrock Coffee Q3 2023 call, not West Pharmaceutical Services | not replaced |
+| VST_2025_Q4_secondary_verbatim.md | 2025 Q4 | LLM-processed text: ROIC text contains a language model's reasoning and instructions ('{thought Let's double-check all details ...') inside the operator turn: publisher LLM output, not verbatim | sp493/full_coverage/raw/secondary_verbatim/vst/VST_2025_Q4_secondary_verbatim.md |
+| WST_2023_Q3_secondary_verbatim.md | 2023 Q3 | text is another company: ROIC page carries the Westrock Coffee Q3 2023 call, not West Pharmaceutical Services | sp493/full_coverage/raw/secondary_verbatim/wst/WST_2023_Q3_secondary_verbatim.md |
 | WTW_2021_Q1_secondary_verbatim_roic.md | 2021 Q1 | exact duplicate of sp493/full_coverage/raw/secondary_verbatim/wtw/WTW_2021_Q1_secondary_verbatim.md (same body; written by a repeated sweep run) | not replaced |
 | WTW_2021_Q2_secondary_verbatim_roic.md | 2021 Q2 | exact duplicate of sp493/full_coverage/raw/secondary_verbatim/wtw/WTW_2021_Q2_secondary_verbatim.md (same body; written by a repeated sweep run) | not replaced |
 | WTW_2021_Q3_secondary_verbatim_roic.md | 2021 Q3 | exact duplicate of sp493/full_coverage/raw/secondary_verbatim/wtw/WTW_2021_Q3_secondary_verbatim.md (same body; written by a repeated sweep run) | not replaced |
@@ -731,7 +719,7 @@ All in `sp493/full_coverage/quarantine/` (kept locally, not committed); none is 
 
 The 18 CMS files were re-fetched (batch 3 commit 6843c595): the raw files now hold CMS Energy text and differ in hash from the quarantined copies. BDX FY25 Q1 was re-fetched from its MarketBeat URL by `recover_phase1.py` (new file, different hash).
 
-## Integrity exceptions and dispositions (137 rows in `sp493/full_coverage/integrity_dispositions.csv`)
+## Integrity exceptions and dispositions (139 rows in `sp493/full_coverage/integrity_dispositions.csv`)
 
 The baseline `integrity_check.py` run flagged 35 files. Each was opened and checked by hand:
 
@@ -791,6 +779,8 @@ The baseline `integrity_check.py` run flagged 35 files. Each was opened and chec
 | IRM_2025_Q1_secondary_verbatim.md | no call opening in first 1,500 characters | truncated_start | partial material; slot partial_only (fix_screen_defects.py) |
 | BSX_2025_Q4_secondary_verbatim.md | no call opening in first 1,500 characters | truncated_start | partial material; slot partial_only (as logged) |
 | LDOS_2025_Q2_secondary_verbatim.md | no call opening in first 1,500 characters | false_positive_opening_check | valid transcript; no change |
+| PEG_2022_Q2_secondary_verbatim.md | encoding markers remain after repair | accepted_with_encoding_note | canonical; encoding_status stays requires_review in the ledger as a visible note |
+| RVTY_2024_Q3_secondary_verbatim.md | encoding markers remain after repair | accepted_with_encoding_note | canonical; encoding_status stays requires_review in the ledger as a visible note |
 
 Summary: 32 of 35 flags are false positives of the name check (COR x7, CCL, COST x2, MDLZ x13, SKYD x2, SMCI x6, SNA). SNA 2025 Q1 is the right company but its source begins at the Q&A and was already logged `partial_only`. The other 3 (AMGN 2025 Q1, 2025 Q3, 2026 Q1) are invalid: empty or truncated bodies logged as complete; the logs were corrected, and the slots were then re-fetched (see Recovery changes). Aliases for COR, SMCI and SKYD were added to the checker. The VRSN orphan rows (16) and the 19 quarantine rows are in the CSV, not repeated here.
 
@@ -817,6 +807,7 @@ Every source checked and every status change since the reconciliation is a row i
 | recovery-3-fix | 46 | 46 |
 | recovery-4-decisions | 34 | 27 |
 | recovery-4-screen | 11 | 6 |
+| recovery-5 | 130 | 19 |
 | recovery-audit | 3010 | 54 |
 
 | Slot | Phase | Was | Now | Reason |
@@ -1180,8 +1171,9 @@ Every source checked and every status change since the reconciliation is a row i
 | CMG 2025 Q4 | recovery-3 | audio_available | new_complete | sweep found a complete transcript at ROIC AI (roic.ai) (9936 words, opening and Q&A present, call date 2026-02-03 maps to 2025 Q4); previous status audio_available |
 | CMG 2026 Q1 | recovery-3 | audio_available | new_complete | sweep found a complete transcript at ROIC AI (roic.ai) (10091 words, opening and Q&A present, call date 2026-04-29 maps to 2026 Q1); previous status audio_available |
 | CMG 2026 Q2 | recovery-3 | audio_available | new_complete | sweep found a complete transcript at ROIC AI (roic.ai) (10164 words, opening and Q&A present, call date 2026-07-29 maps to 2026 Q2); previous status audio_available |
-| CMI 2021 Q4 | recovery-3 | unavailable_online | unavailable_online | sweep found a complete transcript at ROIC AI (roic.ai) (5643 words, opening and Q&A present, call date 2022-02-03 maps to 2021 Q4); previous status unavailable_online |
-| CMI 2021 Q4 | recovery-3-fix | new_complete | unavailable_online | wrong company: ROIC page carries the Meritor Inc. Q1 FY2022 call, not Cummins; file quarantined, status restored |
+| CMI 2021 Q4 | recovery-3 | unavailable_online | new_complete | sweep found a complete transcript at ROIC AI (roic.ai) (5643 words, opening and Q&A present, call date 2022-02-03 maps to 2021 Q4); previous status unavailable_online |
+| CMI 2021 Q4 | recovery-3-fix | new_complete | new_complete | wrong company: ROIC page carries the Meritor Inc. Q1 FY2022 call, not Cummins; file quarantined, status restored |
+| CMI 2021 Q4 | recovery-5 | unavailable_online | new_complete | sweep found a complete transcript at StockAnalysis.com (Quartr data) (9774 words, opening and Q&A present, call date 2022-02-03 maps to 2021 Q4); previous status quarantined |
 | CMI 2022 Q1 | recovery-3 | unavailable_online | new_complete | sweep found a complete transcript at StockAnalysis.com (Quartr data) (9755 words, opening and Q&A present, call date 2022-05-03 maps to 2022 Q1); previous status unavailable_online |
 | CMI 2022 Q2 | recovery-3 | unavailable_online | new_complete | sweep found a complete transcript at ROIC AI (roic.ai) (8443 words, opening and Q&A present, call date 2022-08-02 maps to 2022 Q2); previous status unavailable_online |
 | CMI 2022 Q3 | recovery-3 | unavailable_online | new_complete | sweep found a complete transcript at ROIC AI (roic.ai) (8772 words, opening and Q&A present, call date 2022-11-03 maps to 2022 Q3); previous status unavailable_online |
@@ -1220,8 +1212,7 @@ Every source checked and every status change since the reconciliation is a row i
 | CNP 2026 Q1 | recovery-3 | unavailable_online | new_complete | sweep found a complete transcript at ROIC AI (roic.ai) (7097 words, opening and Q&A present, call date 2026-04-23 maps to 2026 Q1); previous status unavailable_online |
 | CNP 2026 Q2 | recovery-3 | unavailable_online | new_complete | sweep found a complete transcript at ROIC AI (roic.ai) (7774 words, opening and Q&A present, call date 2026-07-28 maps to 2026 Q2); previous status unavailable_online |
 | COHR 2021 Q1 | recovery-3 | unavailable_online | new_complete | sweep found a complete transcript at ROIC AI (roic.ai) (7377 words, opening and Q&A present, call date 2021-05-06 maps to 2021 Q1); previous status unavailable_online |
-| COHR 2021 Q2 | recovery-3 | unavailable_online | new_complete | sweep found a complete transcript at ROIC AI (roic.ai) (7493 words, opening and Q&A present, call date 2021-08-10 maps to 2021 Q2); previous status unavailable_online |
-| ... | | | | 1451 more rows in the results logs |
+| ... | | | | 1470 more rows in the results logs |
 
 Out-of-window log rows ignored: CAT 2026Q3 (plus ARES and LYB rows without a quarter, which are site notes).
 
@@ -1251,7 +1242,7 @@ Evidence: the cached MarketBeat pages for ALL 2024 Q2 and 2025 Q1 (`cache/tmp_al
 - tmus_2026_Q1_secondary_verbatim.md: 1 marker(s) remain after deterministic decoding (U+FFFD in body: 0): a byte of the original sequence is missing (e.g. 'â€' + 'â€' for a dash) or a no-break space was saved as a plain space ('vis-Ã -vis'), so the original character cannot be recovered with certainty
 - TWLO_2025_Q1_secondary_verbatim.md: 1 marker(s) remain after deterministic decoding (U+FFFD in body: 0): a byte of the original sequence is missing (e.g. 'â€' + 'â€' for a dash) or a no-break space was saved as a plain space ('vis-Ã -vis'), so the original character cannot be recovered with certainty
 
-Among canonical complete transcripts: 984 have a repaired copy (still canonical; the ledger column `encoding_repaired_file` points to it). Encoding-`requires_review` files are never canonical.
+Among canonical complete transcripts: 984 have a repaired copy (still canonical; the ledger column `encoding_repaired_file` points to it). Encoding-`requires_review` files are never canonical, except 2 read by hand and accepted because only punctuation or accented letters are affected (PEG_2022_Q2_secondary_verbatim.md: 2 encoding markers left (curly apostrophes, ellipses and 'Ørsted' shown as mojibake); words intact; RVTY_2024_Q3_secondary_verbatim.md: 1 encoding marker left ('vis-à-vis' shown as mojibake); words intact).
 
 Judgment call to confirm: only the 2 ALL files could be compared with cached source bytes. For the other repaired files, the evidence is that the decoding is unambiguous and leaves the ASCII text unchanged. They stay counted as complete. If source-byte confirmation is required for every file, the affected slots are the complete rows with `encoding_status = repaired_copy`, and they would move to `requires_review` until the source pages are re-downloaded.
 
@@ -1260,7 +1251,7 @@ Judgment call to confirm: only the 2 ALL files could be compared with cached sou
 - Ledger rows: 10,846, one per (ticker, year, quarter); every eligible row has a coverage status.
 - Every complete row's canonical file exists, is outside `quarantine/`, does not match any quarantined file's hash, and is not a rejected file. No file is canonical for two slots.
 - Same call date on two complete slots of one firm: 0 (none).
-- Raw files on disk: 7,098. Files no results row names: 23 before this reconciliation (VRSN x16, AMCR x6, TEL FY23 Q2 partial script); 167 after it (GIS_FY23_Q3_official_text.md, GIS_FY25_Q4_official_text.md, GIS_FY26_Q1_official_text.md, GIS_FY26_Q2_official_text.md, GIS_FY26_Q3_official_text.md, GIS_FY26_Q4_official_text.md, INTU_FY22_Q2_official_text.md, INTU_FY22_Q3_official_text.md, INTU_FY22_Q4_official_text.md, INTU_FY25_Q3_official_text.md, INTU_FY25_Q4_official_text.md, INTU_FY26_Q1_official_text.md, INTU_FY26_Q2_official_text.md, INTU_FY26_Q3_official_text.md, INTU_FY26_Q4_official_text.md, MAA_2021_Q4_4Q21_official_text.md, MAA_2022_Q1_1Q22_official_text.md, MAA_2022_Q2_2Q22_official_text.md, MAA_2022_Q3_3Q22_official_text.md, MAA_2022_Q4_4Q22_official_text.md, MAA_2023_Q1_1Q23_official_text.md, MAA_2023_Q2_2Q23_official_text.md, MAA_2023_Q3_3Q23_official_text.md, MAA_2023_Q4_4Q23_official_text.md, MAA_2024_Q2_2Q24_official_text.md, MAA_2024_Q3_3Q24_official_text.md, MAA_2024_Q4_4Q24_official_text.md, MAA_2025_Q1_1Q25_official_text.md, MAA_2025_Q2_2Q25_official_text.md, MAA_2025_Q3_3Q25_official_text.md, MAA_2025_Q4_4Q25_official_text.md, MAA_2026_Q1_1Q26_official_text.md, MAA_2026_Q2_2Q26_official_text.md, Q_2025_Q3_business_update_official_text.md, Q_2025_Q4_official_text.md, Q_2026_Q1_official_text.md, Q_2026_Q2_official_text.md, SJM_FY23_Q2_official_text.md, SJM_FY23_Q3_official_text.md, SJM_FY23_Q4_official_text.md, SJM_FY24_Q1_official_text.md, SJM_FY24_Q2_official_text.md, SJM_FY24_Q3_official_text.md, SJM_FY24_Q4_official_text.md, SJM_FY25_Q1_official_text.md, SJM_FY25_Q2_official_text.md, SJM_FY25_Q3_official_text.md, SJM_FY25_Q4_official_text.md, SJM_FY26_Q1_official_text.md, SJM_FY26_Q2_official_text.md, SJM_FY26_Q3_official_text.md, SJM_FY26_Q4_official_text.md, SJM_FY27_Q1_official_text.md, TEL_FY23_Q2_official_text.md, TRMB_2022_Q3_official_text.md, TRMB_2022_Q4_official_text.md, TRMB_2023_Q1_official_text.md, TRMB_2023_Q2_official_text.md, TRMB_2024_Q1_official_text.md, TRMB_2024_Q2_official_text.md, TRMB_2024_Q3_official_text.md, TRMB_2024_Q4_official_text.md, TRMB_2025_Q2_official_text.md, TRMB_2025_Q4_official_text.md, TRMB_2026_Q1_official_text.md, TRMB_2026_Q2_official_text.md, AMCR_FY25_Q2_secondary_verbatim.md, AMCR_FY25_Q3_secondary_verbatim.md, AMCR_FY26_Q1_secondary_verbatim.md, AMCR_FY26_Q3_secondary_verbatim.md, AMGN_2025_Q1_secondary_verbatim.md, AMGN_2025_Q3_secondary_verbatim.md, AMGN_2025_Q4_secondary_verbatim.md, AMGN_2026_Q1_secondary_verbatim.md, AMGN_2026_Q2_secondary_verbatim.md, AWK_2022_Q3_secondary_verbatim.md, BAX_2024_Q4_secondary_verbatim.md, BMY_2023_Q1_secondary_verbatim.md, BMY_2025_Q1_secondary_verbatim.md, BMY_2025_Q2_secondary_verbatim.md, BMY_2025_Q3_secondary_verbatim.md, BMY_2025_Q4_secondary_verbatim.md, BMY_2026_Q1_secondary_verbatim.md, BMY_2026_Q2_secondary_verbatim.md, CPRT_FY26_Q4_secondary_verbatim.md, DHR_2021_Q4_secondary_verbatim.md, DHR_2022_Q1_secondary_verbatim.md, DHR_2022_Q2_secondary_verbatim.md, DHR_2022_Q3_secondary_verbatim.md, DHR_2022_Q4_secondary_verbatim.md, DHR_2023_Q1_secondary_verbatim.md, DHR_2023_Q2_secondary_verbatim.md, DHR_2023_Q3_secondary_verbatim.md, DHR_2023_Q4_secondary_verbatim.md, DHR_2024_Q1_secondary_verbatim.md, DHR_2024_Q2_secondary_verbatim.md, DHR_2024_Q3_secondary_verbatim.md, DHR_2024_Q4_secondary_verbatim.md, DHR_2025_Q1_secondary_verbatim.md, DHR_2025_Q2_secondary_verbatim.md, DHR_2025_Q3_secondary_verbatim.md, DHR_2025_Q4_secondary_verbatim.md, DHR_2026_Q1_secondary_verbatim.md, DHR_2026_Q2_secondary_verbatim.md, FSLR_2025_Q1_secondary_verbatim.md, FSLR_2025_Q4_secondary_verbatim.md, GS_2026_Q2_secondary_verbatim.md, HAL_2025_Q2_secondary_verbatim.md, HAL_2026_Q1_secondary_verbatim.md, HAS_2025_Q2_secondary_verbatim.md, HSY_2021_Q4_prepared_secondary_verbatim.md, HSY_2022_Q1_prepared_secondary_verbatim.md, HSY_2022_Q2_prepared_secondary_verbatim.md, HSY_2022_Q3_prepared_secondary_verbatim.md, HSY_2022_Q4_prepared_secondary_verbatim.md, HSY_2023_Q1_prepared_secondary_verbatim.md, HSY_2023_Q2_prepared_secondary_verbatim.md, HSY_2023_Q3_prepared_secondary_verbatim.md, HSY_2023_Q4_prepared_secondary_verbatim.md, HSY_2024_Q1_prepared_secondary_verbatim.md, HSY_2024_Q2_prepared_secondary_verbatim.md, HSY_2024_Q3_prepared_secondary_verbatim.md, HSY_2024_Q4_prepared_secondary_verbatim.md, HSY_2025_Q1_qa_secondary_verbatim.md, HSY_2025_Q2_prepared_secondary_verbatim.md, HSY_2025_Q3_prepared_secondary_verbatim.md, HSY_2025_Q4_prepared_secondary_verbatim.md, IRM_2025_Q1_secondary_verbatim.md, MKC_FY22_Q1_secondary_verbatim.md, MKC_FY23_Q1_secondary_verbatim.md, MKC_FY24_Q1_secondary_verbatim.md, MKC_FY25_Q1_secondary_verbatim.md, MKC_FY25_Q2_secondary_verbatim.md, MKC_FY25_Q3_secondary_verbatim.md, MKC_FY25_Q4_secondary_verbatim.md, MKC_FY26_Q1_secondary_verbatim.md, MKC_FY26_Q2_secondary_verbatim.md, NCLH_2026_Q1_secondary_verbatim.md, NRG_2023_Q4_secondary_verbatim.md, ntrs_2025_Q1_secondary_verbatim.md, SLB_2025_Q3_secondary_verbatim.md, SNA_2025_Q1_secondary_verbatim.md, SNA_2025_Q1_secondary_verbatim_roic.md, STT_2024_Q4_secondary_verbatim.md, STZ_FY25_Q4_secondary_verbatim.md, SYK_2021_Q4_secondary_verbatim.md, SYK_2022_Q1_secondary_verbatim.md, SYK_2022_Q2_secondary_verbatim.md, SYK_2022_Q3_secondary_verbatim.md, SYK_2022_Q4_secondary_verbatim.md, SYK_2023_Q1_secondary_verbatim.md, SYK_2023_Q2_secondary_verbatim.md, SYK_2023_Q3_secondary_verbatim.md, SYK_2023_Q4_secondary_verbatim.md, SYK_2024_Q1_secondary_verbatim.md, SYK_2024_Q2_secondary_verbatim.md, SYK_2024_Q3_secondary_verbatim.md, SYK_2024_Q4_secondary_verbatim.md, SYK_2025_Q1_secondary_verbatim.md, SYK_2025_Q2_secondary_verbatim.md, SYK_2025_Q3_secondary_verbatim.md, SYK_2025_Q4_secondary_verbatim.md, SYK_2026_Q1_secondary_verbatim.md, SYK_2026_Q2_secondary_verbatim.md, tmus_2026_Q1_secondary_verbatim.md, TWLO_2025_Q1_secondary_verbatim.md, ULTA_FY26_Q1_secondary_verbatim.md), all alternates. Each is classified in `integrity_dispositions.csv`.
+- Raw files on disk: 7,116. Files no results row names: 23 before this reconciliation (VRSN x16, AMCR x6, TEL FY23 Q2 partial script); 167 after it (GIS_FY23_Q3_official_text.md, GIS_FY25_Q4_official_text.md, GIS_FY26_Q1_official_text.md, GIS_FY26_Q2_official_text.md, GIS_FY26_Q3_official_text.md, GIS_FY26_Q4_official_text.md, INTU_FY22_Q2_official_text.md, INTU_FY22_Q3_official_text.md, INTU_FY22_Q4_official_text.md, INTU_FY25_Q3_official_text.md, INTU_FY25_Q4_official_text.md, INTU_FY26_Q1_official_text.md, INTU_FY26_Q2_official_text.md, INTU_FY26_Q3_official_text.md, INTU_FY26_Q4_official_text.md, MAA_2021_Q4_4Q21_official_text.md, MAA_2022_Q1_1Q22_official_text.md, MAA_2022_Q2_2Q22_official_text.md, MAA_2022_Q3_3Q22_official_text.md, MAA_2022_Q4_4Q22_official_text.md, MAA_2023_Q1_1Q23_official_text.md, MAA_2023_Q2_2Q23_official_text.md, MAA_2023_Q3_3Q23_official_text.md, MAA_2023_Q4_4Q23_official_text.md, MAA_2024_Q2_2Q24_official_text.md, MAA_2024_Q3_3Q24_official_text.md, MAA_2024_Q4_4Q24_official_text.md, MAA_2025_Q1_1Q25_official_text.md, MAA_2025_Q2_2Q25_official_text.md, MAA_2025_Q3_3Q25_official_text.md, MAA_2025_Q4_4Q25_official_text.md, MAA_2026_Q1_1Q26_official_text.md, MAA_2026_Q2_2Q26_official_text.md, Q_2025_Q3_business_update_official_text.md, Q_2025_Q4_official_text.md, Q_2026_Q1_official_text.md, Q_2026_Q2_official_text.md, SJM_FY23_Q2_official_text.md, SJM_FY23_Q3_official_text.md, SJM_FY23_Q4_official_text.md, SJM_FY24_Q1_official_text.md, SJM_FY24_Q2_official_text.md, SJM_FY24_Q3_official_text.md, SJM_FY24_Q4_official_text.md, SJM_FY25_Q1_official_text.md, SJM_FY25_Q2_official_text.md, SJM_FY25_Q3_official_text.md, SJM_FY25_Q4_official_text.md, SJM_FY26_Q1_official_text.md, SJM_FY26_Q2_official_text.md, SJM_FY26_Q3_official_text.md, SJM_FY26_Q4_official_text.md, SJM_FY27_Q1_official_text.md, TEL_FY23_Q2_official_text.md, TRMB_2022_Q3_official_text.md, TRMB_2022_Q4_official_text.md, TRMB_2023_Q1_official_text.md, TRMB_2023_Q2_official_text.md, TRMB_2024_Q1_official_text.md, TRMB_2024_Q2_official_text.md, TRMB_2024_Q3_official_text.md, TRMB_2024_Q4_official_text.md, TRMB_2025_Q2_official_text.md, TRMB_2025_Q4_official_text.md, TRMB_2026_Q1_official_text.md, TRMB_2026_Q2_official_text.md, AMCR_FY25_Q2_secondary_verbatim.md, AMCR_FY25_Q3_secondary_verbatim.md, AMCR_FY26_Q1_secondary_verbatim.md, AMCR_FY26_Q3_secondary_verbatim.md, AMGN_2025_Q1_secondary_verbatim.md, AMGN_2025_Q3_secondary_verbatim.md, AMGN_2025_Q4_secondary_verbatim.md, AMGN_2026_Q1_secondary_verbatim.md, AMGN_2026_Q2_secondary_verbatim.md, AWK_2022_Q3_secondary_verbatim.md, BAX_2024_Q4_secondary_verbatim.md, BMY_2023_Q1_secondary_verbatim.md, BMY_2025_Q1_secondary_verbatim.md, BMY_2025_Q2_secondary_verbatim.md, BMY_2025_Q3_secondary_verbatim.md, BMY_2025_Q4_secondary_verbatim.md, BMY_2026_Q1_secondary_verbatim.md, BMY_2026_Q2_secondary_verbatim.md, CPRT_FY26_Q4_secondary_verbatim.md, DHR_2021_Q4_secondary_verbatim.md, DHR_2022_Q1_secondary_verbatim.md, DHR_2022_Q2_secondary_verbatim.md, DHR_2022_Q3_secondary_verbatim.md, DHR_2022_Q4_secondary_verbatim.md, DHR_2023_Q1_secondary_verbatim.md, DHR_2023_Q2_secondary_verbatim.md, DHR_2023_Q3_secondary_verbatim.md, DHR_2023_Q4_secondary_verbatim.md, DHR_2024_Q1_secondary_verbatim.md, DHR_2024_Q2_secondary_verbatim.md, DHR_2024_Q3_secondary_verbatim.md, DHR_2024_Q4_secondary_verbatim.md, DHR_2025_Q1_secondary_verbatim.md, DHR_2025_Q2_secondary_verbatim.md, DHR_2025_Q3_secondary_verbatim.md, DHR_2025_Q4_secondary_verbatim.md, DHR_2026_Q1_secondary_verbatim.md, DHR_2026_Q2_secondary_verbatim.md, FSLR_2025_Q1_secondary_verbatim.md, FSLR_2025_Q4_secondary_verbatim.md, GS_2026_Q2_secondary_verbatim.md, HAL_2025_Q2_secondary_verbatim.md, HAL_2026_Q1_secondary_verbatim.md, HAS_2025_Q2_secondary_verbatim.md, HSY_2021_Q4_prepared_secondary_verbatim.md, HSY_2022_Q1_prepared_secondary_verbatim.md, HSY_2022_Q2_prepared_secondary_verbatim.md, HSY_2022_Q3_prepared_secondary_verbatim.md, HSY_2022_Q4_prepared_secondary_verbatim.md, HSY_2023_Q1_prepared_secondary_verbatim.md, HSY_2023_Q2_prepared_secondary_verbatim.md, HSY_2023_Q3_prepared_secondary_verbatim.md, HSY_2023_Q4_prepared_secondary_verbatim.md, HSY_2024_Q1_prepared_secondary_verbatim.md, HSY_2024_Q2_prepared_secondary_verbatim.md, HSY_2024_Q3_prepared_secondary_verbatim.md, HSY_2024_Q4_prepared_secondary_verbatim.md, HSY_2025_Q1_qa_secondary_verbatim.md, HSY_2025_Q2_prepared_secondary_verbatim.md, HSY_2025_Q3_prepared_secondary_verbatim.md, HSY_2025_Q4_prepared_secondary_verbatim.md, IRM_2025_Q1_secondary_verbatim.md, MKC_FY22_Q1_secondary_verbatim.md, MKC_FY23_Q1_secondary_verbatim.md, MKC_FY24_Q1_secondary_verbatim.md, MKC_FY25_Q1_secondary_verbatim.md, MKC_FY25_Q2_secondary_verbatim.md, MKC_FY25_Q3_secondary_verbatim.md, MKC_FY25_Q4_secondary_verbatim.md, MKC_FY26_Q1_secondary_verbatim.md, MKC_FY26_Q2_secondary_verbatim.md, NCLH_2026_Q1_secondary_verbatim.md, NRG_2023_Q4_secondary_verbatim.md, ntrs_2025_Q1_secondary_verbatim.md, SLB_2025_Q3_secondary_verbatim.md, SNA_2025_Q1_secondary_verbatim.md, SNA_2025_Q1_secondary_verbatim_roic.md, STT_2024_Q4_secondary_verbatim.md, STZ_FY25_Q4_secondary_verbatim.md, SYK_2021_Q4_secondary_verbatim.md, SYK_2022_Q1_secondary_verbatim.md, SYK_2022_Q2_secondary_verbatim.md, SYK_2022_Q3_secondary_verbatim.md, SYK_2022_Q4_secondary_verbatim.md, SYK_2023_Q1_secondary_verbatim.md, SYK_2023_Q2_secondary_verbatim.md, SYK_2023_Q3_secondary_verbatim.md, SYK_2023_Q4_secondary_verbatim.md, SYK_2024_Q1_secondary_verbatim.md, SYK_2024_Q2_secondary_verbatim.md, SYK_2024_Q3_secondary_verbatim.md, SYK_2024_Q4_secondary_verbatim.md, SYK_2025_Q1_secondary_verbatim.md, SYK_2025_Q2_secondary_verbatim.md, SYK_2025_Q3_secondary_verbatim.md, SYK_2025_Q4_secondary_verbatim.md, SYK_2026_Q1_secondary_verbatim.md, SYK_2026_Q2_secondary_verbatim.md, tmus_2026_Q1_secondary_verbatim.md, TWLO_2025_Q1_secondary_verbatim.md, ULTA_FY26_Q1_secondary_verbatim.md), all alternates. Each is classified in `integrity_dispositions.csv`.
 - Fool Tier A files whose own header names a different call than their slot: 3 (BEN 2021 Q2, JCI 2021 Q2, PH 2021 Q3). The 2021 Q1-Q3 pull named files by Fool's fiscal label, and Fool mislabelled these pages, so each was overwritten by the 2021 Q1 call with the same label. The slots are `requires_review` with the Fool URL to re-download.
 - Results logs: 493 for 493 firms (VRSN now included).
 
@@ -1270,14 +1261,14 @@ Judgment call to confirm: only the 2 ALL files could be compared with cached sou
 
 ```
 $ python sp493/full_coverage/verify_claims.py  (exit 0)
-6915 new_complete rows; 0 with a missing file; 0 pointing into quarantine
+6934 new_complete rows; 0 with a missing file; 0 pointing into quarantine
 493 results logs for 493 firms; firms without a log: []
 ```
 
 ### integrity_check
 
 ```
-rbatim.md', 'company name absent from first 6,000 characters') -> false_positive_name_check (valid transcript; no change)
+ondary_verbatim/ccl/CCL_FY26_Q2_secondary_verbatim.md', 'company name absent from first 6,000 characters') -> false_positive_name_check (valid transcript; no change)
    ('sp493/full_coverage/raw/secondary_verbatim/cohr/COHR_FY22_Q2_secondary_verbatim.md', 'company name absent from first 6,000 characters') -> false_positive_name_check (valid transcript; no change)
    ('sp493/full_coverage/raw/secondary_verbatim/cohr/COHR_FY22_Q3_secondary_verbatim.md', 'company name absent from first 6,000 characters') -> false_positive_name_check (valid transcript; no change)
    ('sp493/full_coverage/raw/secondary_verbatim/cohr/COHR_FY22_Q4_secondary_verbatim.md', 'company name absent from first 6,000 characters') -> false_positive_name_check (valid transcript; no change)
@@ -1307,15 +1298,14 @@ rbatim.md', 'company name absent from first 6,000 characters') -> false_positive
 unreviewed suspects 0
 duplicate bodies []
 credential hits in raw files []
-5678 ('new_complete', 'secondary_verbatim')
-1192 ('new_complete', 'official_verbatim')
+5696 ('new_complete', 'secondary_verbatim')
+1193 ('new_complete', 'official_verbatim')
 207 ('pre_ipo', 'none')
-165 ('unavailable_online', 'none')
+164 ('unavailable_online', 'none')
 45 ('new_complete', 'official_machine_transcript')
-19 ('audio_available', 'none')
-12 ('requires_review', 'none')
+10 ('requires_review', 'none')
 7 ('partial_only', 'partial')
-1 ('requires_review', 'official_verbatim')
+4 ('audio_available', 'none')
 ```
 
 ### mojibake_scan
@@ -1323,7 +1313,7 @@ credential hits in raw files []
 ```
 $ python sp493/full_coverage/mojibake_scan.py  (exit 0)
 files with mojibake (>=3 hits): 454 {'secondary_verbatim': 454}
-firms: {'afl': 19, 'nem': 18, 'ffiv': 16, 'incy': 15, 'mdlz': 15, 'mco': 11, 'efx': 9, 'kdp': 9, 'chd': 8, 'so': 7, 'sw': 7, 'ups': 7, 'ldos': 6, 'lulu': 6, 'mcd': 6, 'ndaq': 6, 'ntrs': 6, 'sbac': 6, 'tmus': 6, 'bxp': 5, 'es': 5, 'nxpi': 5, 'p': 5, 'payx': 5, 'phm': 5}
+firms: {'afl': 19, 'nem': 18, 'ffiv': 16, 'incy': 15, 'mdlz': 15, 'mco': 11, 'efx': 9, 'kdp': 9, 'chd': 8, 'sw': 7, 'ups': 7, 'so': 7, 'tmus': 6, 'sbac': 6, 'mcd': 6, 'ntrs': 6, 'ndaq': 6, 'ldos': 6, 'lulu': 6, 'nxpi': 5, 'ulta': 5, 'stld': 5, 'phm': 5, 'bxp': 5, 'payx': 5}
 139 sp493/full_coverage/raw/secondary_verbatim/kdp/KDP_2023_Q1_secondary_verbatim.md
 132 sp493/full_coverage/raw/secondary_verbatim/tdg/TDG_FY25_Q2_secondary_verbatim.md
 94 sp493/full_coverage/raw/secondary_verbatim/mdlz/MDLZ_2022_Q1_secondary_verbatim.md
@@ -1336,11 +1326,17 @@ flagged files with a decision in sp493/coverage/encoding_repair_log.csv 454 of 4
 
 ```
 $ python -m unittest discover -s tests  (exit 0)
-..........s.
+............/Users/tanush_appapogu/ai-washing-research/sp493/validation/score.py:47: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/bn/317gtnxs5zxb0zjlv1r10_v00000gn/T/tmp6go0kr30/labels.csv' mode='r' encoding='utf-8'>
+  for r in csv.DictReader(open(p, encoding="utf-8")):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/tanush_appapogu/ai-washing-research/tests/test_validation_score.py:44: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/bn/317gtnxs5zxb0zjlv1r10_v00000gn/T/tmp6go0kr30/key.csv' mode='r' encoding='UTF-8'>
+  rows = score.score(list(csv.DictReader(open(self.key))), gold)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+..
 ----------------------------------------------------------------------
-Ran 12 tests in 0.665s
+Ran 14 tests in 1.066s
 
-OK (skipped=1)
+OK
 ```
 
 ## Limitations

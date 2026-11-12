@@ -1,23 +1,21 @@
-﻿Company,Ticker,Calendar quarter,Company's fiscal quarter,Call date,What we need,Why we can't get it ourselves
-AES Corporation,AES,2025 Q4,Q4 2025,,Full transcript,"Calls were held (Q4 2025 call moved to Mar 3, 2026); no free full transcript found (not on ROIC, Fool, Investing.com)."
-AES Corporation,AES,2026 Q1,Q1 2026,,Full transcript,"Calls were held (Q4 2025 call moved to Mar 3, 2026); no free full transcript found (not on ROIC, Fool, Investing.com)."
-AES Corporation,AES,2026 Q2,Q2 2026,,Full transcript,"Calls were held (Q4 2025 call moved to Mar 3, 2026); no free full transcript found (not on ROIC, Fool, Investing.com)."
-American Water Works,AWK,2025 Q3,Q3 2025,2025-10-30,Full transcript,"Call held Oct 30, 2025. Investing.com's page titled Q3 2025 actually carries the Q2 call; not on ROIC."
-Boston Scientific,BSX,2025 Q4,Q4 2025,2026-02-04,Opening / prepared remarks only (we have the Q&A),Opening remarks missing: both MarketBeat and ROIC start mid-CFO remarks.
-CRH plc,CRH,2021 Q3,Q3 2021,2021-11-23,Full transcript,"Calls were held (CRH analyst calls for trading updates and results), but the only transcripts online are on GuruFocus (paywalled). ROIC's 2023 Q3 page is actually the FY2023 call."
-CRH plc,CRH,2022 Q2,Q2 2022,2022-08-25,Full transcript,"Calls were held (CRH analyst calls for trading updates and results), but the only transcripts online are on GuruFocus (paywalled). ROIC's 2023 Q3 page is actually the FY2023 call."
-CRH plc,CRH,2022 Q3,Q3 2022,,Full transcript,"Calls were held (CRH analyst calls for trading updates and results), but the only transcripts online are on GuruFocus (paywalled). ROIC's 2023 Q3 page is actually the FY2023 call."
-CRH plc,CRH,2022 Q4,Q4 2022,,Full transcript,"Calls were held (CRH analyst calls for trading updates and results), but the only transcripts online are on GuruFocus (paywalled). ROIC's 2023 Q3 page is actually the FY2023 call."
-CRH plc,CRH,2023 Q1,Q1 2023,,Full transcript,"Calls were held (CRH analyst calls for trading updates and results), but the only transcripts online are on GuruFocus (paywalled). ROIC's 2023 Q3 page is actually the FY2023 call."
-CRH plc,CRH,2023 Q2,Q2 2023,2023-08-24,Full transcript,"Calls were held (CRH analyst calls for trading updates and results), but the only transcripts online are on GuruFocus (paywalled). ROIC's 2023 Q3 page is actually the FY2023 call."
-CRH plc,CRH,2023 Q3,Q3 2023,2023-11-21,Full transcript,"Calls were held (CRH analyst calls for trading updates and results), but the only transcripts online are on GuruFocus (paywalled). ROIC's 2023 Q3 page is actually the FY2023 call."
-Cboe Global Markets,CBOE,2023 Q2,Q2 2023,2023-08-04,Full transcript,ROIC's text contains LLM instructions (not verbatim); company IR posts only the prepared-remarks script.
-Constellation Energy,CEG,2024 Q4,Q4 2024,,Full transcript,"No Q4 2024 transcript on ROIC, GuruFocus index or Seeking Alpha index; company IR blocks scripts."
-Cummins,CMI,2021 Q4,Q4 2021,2022-02-03,Full transcript,ROIC's Cummins page for this quarter carries Meritor's call (wrong company).
-Erie Indemnity,ERIE,2021 Q1,Q1 2021,2021-04-30,Opening / prepared remarks only (we have the Q&A),Opening remarks missing: ROIC text starts '[Call Starts Abruptly]'.
-Exelon,EXC,2021 Q4,Q4 2021,,Full transcript,"No Q4 2021 transcript on ROIC, GuruFocus or Seeking Alpha indexes (quarter of the Constellation spin-off); confirm a call was held when pulling."
-Kraft Heinz,KHC,2021 Q4,Q4 2021,2022-02-16,Q&A section only (we have the prepared remarks),Prepared remarks are on Kraft Heinz IR; the live Q&A transcript was never published there and is not on ROIC.
-Kraft Heinz,KHC,2022 Q1,Q1 2022,2022-04-27,Q&A section only (we have the prepared remarks),Prepared remarks are on Kraft Heinz IR; the live Q&A transcript was never published there and is not on ROIC.
-Microchip Technology,MCHP,2022 Q3,FY23 Q2,2022-11-03,Opening / prepared remarks only (we have the Q&A),Opening remarks missing: MarketBeat and ROIC both start mid-CFO remarks.
-Vistra Corp,VST,2025 Q4,Q4 2025,2026-02-26,Full transcript,"Call held Feb 26, 2026; ROIC's text contains an LLM's reasoning (not verbatim); Fool page is an LLM summary."
-West Pharmaceutical Services,WST,2023 Q3,Q3 2023,2023-11-10,Full transcript,ROIC's page for this quarter carries Westrock Coffee's call (wrong company); company IR blocks scripts.
+﻿Company,Ticker,Calendar quarter,Company's fiscal quarter,Call date,What we're missing,What we found when we looked
+AES Corporation,AES,2025 Q4,Q4 2025,,The full transcript,"AES held these calls, but we couldn't find a free full transcript on ROIC, the Motley Fool or Investing.com. (Its Q4 2025 call moved to March 3, 2026.)"
+AES Corporation,AES,2026 Q1,Q1 2026,,The full transcript,"AES held these calls, but we couldn't find a free full transcript on ROIC, the Motley Fool or Investing.com. (Its Q4 2025 call moved to March 3, 2026.)"
+AES Corporation,AES,2026 Q2,Q2 2026,,The full transcript,"AES held these calls, but we couldn't find a free full transcript on ROIC, the Motley Fool or Investing.com. (Its Q4 2025 call moved to March 3, 2026.)"
+American Water Works,AWK,2025 Q3,Q3 2025,2025-10-30,The full transcript,"The call was held on October 30, 2025. It isn't on ROIC, and Investing.com's page labeled Q3 2025 turned out to carry the Q2 call."
+Boston Scientific,BSX,2025 Q4,Q4 2025,2026-02-04,The opening remarks (we have the Q&A),"We have the Q&A, but both MarketBeat and ROIC begin partway through the CFO's remarks, so the opening is missing."
+CRH plc,CRH,2021 Q3,Q3 2021,2021-11-23,The full transcript,"CRH held these calls, but the only transcripts we found online are on GuruFocus, which is paywalled. (ROIC's page labeled 2023 Q3 turned out to be the full-year 2023 call.)"
+CRH plc,CRH,2022 Q2,Q2 2022,2022-08-25,The full transcript,"CRH held these calls, but the only transcripts we found online are on GuruFocus, which is paywalled. (ROIC's page labeled 2023 Q3 turned out to be the full-year 2023 call.)"
+CRH plc,CRH,2022 Q3,Q3 2022,,The full transcript,"CRH held these calls, but the only transcripts we found online are on GuruFocus, which is paywalled. (ROIC's page labeled 2023 Q3 turned out to be the full-year 2023 call.)"
+CRH plc,CRH,2022 Q4,Q4 2022,,The full transcript,"CRH held these calls, but the only transcripts we found online are on GuruFocus, which is paywalled. (ROIC's page labeled 2023 Q3 turned out to be the full-year 2023 call.)"
+CRH plc,CRH,2023 Q1,Q1 2023,,The full transcript,"CRH held these calls, but the only transcripts we found online are on GuruFocus, which is paywalled. (ROIC's page labeled 2023 Q3 turned out to be the full-year 2023 call.)"
+CRH plc,CRH,2023 Q2,Q2 2023,2023-08-24,The full transcript,"CRH held these calls, but the only transcripts we found online are on GuruFocus, which is paywalled. (ROIC's page labeled 2023 Q3 turned out to be the full-year 2023 call.)"
+CRH plc,CRH,2023 Q3,Q3 2023,2023-11-21,The full transcript,"CRH held these calls, but the only transcripts we found online are on GuruFocus, which is paywalled. (ROIC's page labeled 2023 Q3 turned out to be the full-year 2023 call.)"
+Cboe Global Markets,CBOE,2023 Q2,Q2 2023,2023-08-04,The full transcript,"The only free version we found (ROIC) includes text from an AI tool rather than the verbatim call, and Cboe's own site posts only the prepared remarks."
+Constellation Energy,CEG,2024 Q4,Q4 2024,,The full transcript,"We couldn't find this transcript on ROIC, GuruFocus or Seeking Alpha, and the company's investor-relations site doesn't allow automated downloads."
+Erie Indemnity,ERIE,2021 Q1,Q1 2021,2021-04-30,The opening remarks (we have the Q&A),"We have the Q&A, but the only version we found (ROIC) starts partway into the call, so the opening remarks are missing."
+Exelon,EXC,2021 Q4,Q4 2021,,The full transcript,"We couldn't find a transcript on ROIC, GuruFocus or Seeking Alpha. This was the quarter of the Constellation spin-off, so we aren't completely sure a regular call was held."
+Kraft Heinz,KHC,2021 Q4,Q4 2021,2022-02-16,The Q&A (we have the prepared remarks),"Kraft Heinz posted its prepared remarks, which we have, but the live Q&A transcript doesn't appear on its site or on ROIC."
+Kraft Heinz,KHC,2022 Q1,Q1 2022,2022-04-27,The Q&A (we have the prepared remarks),"Kraft Heinz posted its prepared remarks, which we have, but the live Q&A transcript doesn't appear on its site or on ROIC."
+Microchip Technology,MCHP,2022 Q3,FY23 Q2,2022-11-03,The opening remarks (we have the Q&A),"We have the Q&A, but both MarketBeat and ROIC begin partway through the CFO's remarks, so the opening is missing."
+Vistra Corp,VST,2021 Q1,Q1 2021,2021-04-26,The full transcript,"Vistra replaced its Q1 2021 call with a business-update call on April 26, 2021 (after Winter Storm Uri). The only transcript we found is on GuruFocus, which is paywalled."

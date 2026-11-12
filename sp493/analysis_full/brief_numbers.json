@@ -1,13 +1,13 @@
 {
  "coverage": {
-  "sp493_calls": 10470,
+  "sp493_calls": 10491,
   "sp493_firms": 487,
   "sp493_tech_firms": 72,
   "mag7_calls": 106,
   "by_tier": {
    "fool": 3661,
-   "secondary": 5572,
-   "official": 1192,
+   "secondary": 5592,
+   "official": 1193,
    "machine": 45
   }
  },
@@ -218,9 +218,9 @@
   {
    "group": "S&P 493 tech",
    "quarter": "2023Q3",
-   "calls": 69,
-   "ai_share": 4.9225,
-   "ai_core_share": 3.9666
+   "calls": 70,
+   "ai_share": 4.9396,
+   "ai_core_share": 3.9849
   },
   {
    "group": "S&P 493 tech",
@@ -267,9 +267,9 @@
   {
    "group": "S&P 493 tech",
    "quarter": "2025Q2",
-   "calls": 70,
-   "ai_share": 7.6964,
-   "ai_core_share": 6.4178
+   "calls": 71,
+   "ai_share": 7.6051,
+   "ai_core_share": 6.3416
   },
   {
    "group": "S&P 493 tech",
@@ -281,9 +281,9 @@
   {
    "group": "S&P 493 tech",
    "quarter": "2025Q4",
-   "calls": 71,
-   "ai_share": 9.1396,
-   "ai_core_share": 7.2378
+   "calls": 72,
+   "ai_share": 9.111,
+   "ai_core_share": 7.2267
   },
   {
    "group": "S&P 493 tech",
@@ -323,9 +323,9 @@
   {
    "group": "S&P 493 non-tech",
    "quarter": "2021Q4",
-   "calls": 398,
-   "ai_share": 0.6898,
-   "ai_core_share": 0.0808
+   "calls": 399,
+   "ai_share": 0.6881,
+   "ai_core_share": 0.0806
   },
   {
    "group": "S&P 493 non-tech",
@@ -337,9 +337,9 @@
   {
    "group": "S&P 493 non-tech",
    "quarter": "2022Q2",
-   "calls": 401,
-   "ai_share": 0.5049,
-   "ai_core_share": 0.0579
+   "calls": 402,
+   "ai_share": 0.5042,
+   "ai_core_share": 0.0578
   },
   {
    "group": "S&P 493 non-tech",
@@ -358,93 +358,93 @@
   {
    "group": "S&P 493 non-tech",
    "quarter": "2023Q1",
-   "calls": 403,
-   "ai_share": 0.9954,
-   "ai_core_share": 0.2609
+   "calls": 404,
+   "ai_share": 0.993,
+   "ai_core_share": 0.2603
   },
   {
    "group": "S&P 493 non-tech",
    "quarter": "2023Q2",
-   "calls": 403,
-   "ai_share": 1.1805,
-   "ai_core_share": 0.4278
+   "calls": 404,
+   "ai_share": 1.178,
+   "ai_core_share": 0.4272
   },
   {
    "group": "S&P 493 non-tech",
    "quarter": "2023Q3",
-   "calls": 404,
-   "ai_share": 0.812,
-   "ai_core_share": 0.3163
+   "calls": 406,
+   "ai_share": 0.8113,
+   "ai_core_share": 0.316
   },
   {
    "group": "S&P 493 non-tech",
    "quarter": "2023Q4",
-   "calls": 407,
-   "ai_share": 1.2162,
-   "ai_core_share": 0.4206
+   "calls": 408,
+   "ai_share": 1.2138,
+   "ai_core_share": 0.4196
   },
   {
    "group": "S&P 493 non-tech",
    "quarter": "2024Q1",
-   "calls": 409,
+   "calls": 410,
    "ai_share": 1.2643,
-   "ai_core_share": 0.4762
+   "ai_core_share": 0.4781
   },
   {
    "group": "S&P 493 non-tech",
    "quarter": "2024Q2",
-   "calls": 411,
-   "ai_share": 1.2078,
-   "ai_core_share": 0.4426
+   "calls": 412,
+   "ai_share": 1.2057,
+   "ai_core_share": 0.442
   },
   {
    "group": "S&P 493 non-tech",
    "quarter": "2024Q3",
-   "calls": 410,
-   "ai_share": 0.9972,
-   "ai_core_share": 0.4365
+   "calls": 412,
+   "ai_share": 0.998,
+   "ai_core_share": 0.44
   },
   {
    "group": "S&P 493 non-tech",
    "quarter": "2024Q4",
-   "calls": 410,
-   "ai_share": 1.3481,
-   "ai_core_share": 0.5448
+   "calls": 411,
+   "ai_share": 1.3464,
+   "ai_core_share": 0.5435
   },
   {
    "group": "S&P 493 non-tech",
    "quarter": "2025Q1",
-   "calls": 411,
-   "ai_share": 0.9381,
-   "ai_core_share": 0.3843
+   "calls": 412,
+   "ai_share": 0.9363,
+   "ai_core_share": 0.3837
   },
   {
    "group": "S&P 493 non-tech",
    "quarter": "2025Q2",
-   "calls": 410,
-   "ai_share": 1.2925,
-   "ai_core_share": 0.6892
+   "calls": 411,
+   "ai_share": 1.2984,
+   "ai_core_share": 0.6941
   },
   {
    "group": "S&P 493 non-tech",
    "quarter": "2025Q3",
-   "calls": 411,
-   "ai_share": 1.8681,
-   "ai_core_share": 0.9959
+   "calls": 412,
+   "ai_share": 1.8704,
+   "ai_core_share": 0.9996
   },
   {
    "group": "S&P 493 non-tech",
    "quarter": "2025Q4",
-   "calls": 407,
-   "ai_share": 1.9415,
-   "ai_core_share": 1.2575
+   "calls": 409,
+   "ai_share": 1.9404,
+   "ai_core_share": 1.2582
   },
   {
    "group": "S&P 493 non-tech",
    "quarter": "2026Q1",
-   "calls": 408,
-   "ai_share": 2.2304,
-   "ai_core_share": 1.5389
+   "calls": 409,
+   "ai_share": 2.2314,
+   "ai_core_share": 1.5409
   },
   {
    "group": "S&P 493 non-tech",
@@ -518,8 +518,8 @@
   {
    "group": "official",
    "quarter": "2023Q3",
-   "calls": 47,
-   "ai_share": 1.969
+   "calls": 48,
+   "ai_share": 2.0555
   },
   {
    "group": "official",
@@ -710,8 +710,8 @@
   {
    "group": "secondary",
    "quarter": "2021Q4",
-   "calls": 196,
-   "ai_share": 0.8476
+   "calls": 197,
+   "ai_share": 0.8433
   },
   {
    "group": "secondary",
@@ -722,8 +722,8 @@
   {
    "group": "secondary",
    "quarter": "2022Q2",
-   "calls": 201,
-   "ai_share": 0.6114
+   "calls": 202,
+   "ai_share": 0.6096
   },
   {
    "group": "secondary",
@@ -740,80 +740,80 @@
   {
    "group": "secondary",
    "quarter": "2023Q1",
-   "calls": 302,
-   "ai_share": 1.1811
+   "calls": 303,
+   "ai_share": 1.1772
   },
   {
    "group": "secondary",
    "quarter": "2023Q2",
-   "calls": 252,
-   "ai_share": 1.7642
+   "calls": 253,
+   "ai_share": 1.7579
   },
   {
    "group": "secondary",
    "quarter": "2023Q3",
-   "calls": 254,
-   "ai_share": 1.104
+   "calls": 256,
+   "ai_share": 1.1007
   },
   {
    "group": "secondary",
    "quarter": "2023Q4",
-   "calls": 257,
-   "ai_share": 1.6807
+   "calls": 258,
+   "ai_share": 1.675
   },
   {
    "group": "secondary",
    "quarter": "2024Q1",
-   "calls": 259,
-   "ai_share": 1.8035
+   "calls": 260,
+   "ai_share": 1.8015
   },
   {
    "group": "secondary",
    "quarter": "2024Q2",
-   "calls": 259,
-   "ai_share": 1.7832
+   "calls": 260,
+   "ai_share": 1.7776
   },
   {
    "group": "secondary",
    "quarter": "2024Q3",
-   "calls": 246,
-   "ai_share": 1.3993
+   "calls": 248,
+   "ai_share": 1.3972
   },
   {
    "group": "secondary",
    "quarter": "2024Q4",
-   "calls": 243,
-   "ai_share": 1.8242
+   "calls": 244,
+   "ai_share": 1.8193
   },
   {
    "group": "secondary",
    "quarter": "2025Q1",
-   "calls": 373,
-   "ai_share": 1.5896
+   "calls": 374,
+   "ai_share": 1.5858
   },
   {
    "group": "secondary",
    "quarter": "2025Q2",
-   "calls": 382,
-   "ai_share": 2.1403
+   "calls": 384,
+   "ai_share": 2.1419
   },
   {
    "group": "secondary",
    "quarter": "2025Q3",
-   "calls": 381,
-   "ai_share": 2.8925
+   "calls": 382,
+   "ai_share": 2.8923
   },
   {
    "group": "secondary",
    "quarter": "2025Q4",
-   "calls": 383,
-   "ai_share": 2.9934
+   "calls": 386,
+   "ai_share": 2.9974
   },
   {
    "group": "secondary",
    "quarter": "2026Q1",
-   "calls": 378,
-   "ai_share": 3.3545
+   "calls": 379,
+   "ai_share": 3.3527
   },
   {
    "group": "secondary",
@@ -980,46 +980,46 @@
    "subset": "S&P 493 tech",
    "measure": "ai_share",
    "calls_pre": 483,
-   "calls_post": 1063,
+   "calls_post": 1066,
    "firms": 72,
    "pre_pct": 1.293,
-   "post_pct": 6.561,
-   "diff_pp": 5.269,
+   "post_pct": 6.557,
+   "diff_pp": 5.264,
    "ci_lo_pp": 4.438,
-   "ci_hi_pp": 6.21,
+   "ci_hi_pp": 6.197,
    "ratio": 5.07
   },
   {
    "subset": "S&P 493 tech",
    "measure": "ai_core_share",
    "calls_pre": 483,
-   "calls_post": 1063,
+   "calls_post": 1066,
    "firms": 72,
    "pre_pct": 0.471,
-   "post_pct": 5.281,
-   "diff_pp": 4.81,
+   "post_pct": 5.278,
+   "diff_pp": 4.807,
    "ci_lo_pp": 4.082,
-   "ci_hi_pp": 5.625,
-   "ratio": 11.21
+   "ci_hi_pp": 5.615,
+   "ratio": 11.2
   },
   {
    "subset": "S&P 493 tech",
    "measure": "ai_word_share",
    "calls_pre": 483,
-   "calls_post": 1063,
+   "calls_post": 1066,
    "firms": 72,
    "pre_pct": 0.039,
    "post_pct": 0.424,
    "diff_pp": 0.385,
    "ci_lo_pp": 0.325,
-   "ci_hi_pp": 0.451,
-   "ratio": 10.82
+   "ci_hi_pp": 0.45,
+   "ratio": 10.81
   },
   {
    "subset": "S&P 493 non-tech",
    "measure": "ai_share",
-   "calls_pre": 2798,
-   "calls_post": 6126,
+   "calls_pre": 2800,
+   "calls_post": 6142,
    "firms": 415,
    "pre_pct": 0.646,
    "post_pct": 1.352,
@@ -1031,60 +1031,60 @@
   {
    "subset": "S&P 493 non-tech",
    "measure": "ai_core_share",
-   "calls_pre": 2798,
-   "calls_post": 6126,
+   "calls_pre": 2800,
+   "calls_post": 6142,
    "firms": 415,
    "pre_pct": 0.076,
    "post_pct": 0.647,
    "diff_pp": 0.571,
-   "ci_lo_pp": 0.484,
-   "ci_hi_pp": 0.658,
-   "ratio": 8.51
+   "ci_lo_pp": 0.486,
+   "ci_hi_pp": 0.66,
+   "ratio": 8.53
   },
   {
    "subset": "S&P 493 non-tech",
    "measure": "ai_word_share",
-   "calls_pre": 2798,
-   "calls_post": 6126,
+   "calls_pre": 2800,
+   "calls_post": 6142,
    "firms": 415,
    "pre_pct": 0.007,
    "post_pct": 0.049,
    "diff_pp": 0.042,
    "ci_lo_pp": 0.035,
    "ci_hi_pp": 0.049,
-   "ratio": 7.36
+   "ratio": 7.37
   },
   {
    "subset": "S&P 493 all",
    "measure": "ai_share",
-   "calls_pre": 3281,
-   "calls_post": 7189,
+   "calls_pre": 3283,
+   "calls_post": 7208,
    "firms": 487,
-   "pre_pct": 0.742,
-   "post_pct": 2.123,
-   "diff_pp": 1.381,
-   "ci_lo_pp": 1.168,
-   "ci_hi_pp": 1.619,
+   "pre_pct": 0.741,
+   "post_pct": 2.122,
+   "diff_pp": 1.38,
+   "ci_lo_pp": 1.17,
+   "ci_hi_pp": 1.616,
    "ratio": 2.86
   },
   {
    "subset": "S&P 493 all",
    "measure": "ai_core_share",
-   "calls_pre": 3281,
-   "calls_post": 7189,
+   "calls_pre": 3283,
+   "calls_post": 7208,
    "firms": 487,
    "pre_pct": 0.134,
    "post_pct": 1.332,
    "diff_pp": 1.198,
    "ci_lo_pp": 1.019,
-   "ci_hi_pp": 1.387,
-   "ratio": 9.93
+   "ci_hi_pp": 1.386,
+   "ratio": 9.94
   },
   {
    "subset": "S&P 493 all",
    "measure": "ai_word_share",
-   "calls_pre": 3281,
-   "calls_post": 7189,
+   "calls_pre": 3283,
+   "calls_post": 7208,
    "firms": 487,
    "pre_pct": 0.011,
    "post_pct": 0.104,
@@ -1096,14 +1096,14 @@
   {
    "subset": "S&P 493 excl. prepared-remarks-only",
    "measure": "ai_share",
-   "calls_pre": 3281,
-   "calls_post": 7173,
+   "calls_pre": 3283,
+   "calls_post": 7192,
    "firms": 487,
-   "pre_pct": 0.742,
-   "post_pct": 2.126,
+   "pre_pct": 0.741,
+   "post_pct": 2.125,
    "diff_pp": 1.384,
    "ci_lo_pp": 1.173,
-   "ci_hi_pp": 1.622,
+   "ci_hi_pp": 1.621,
    "ratio": 2.87
   }
  ],
@@ -1112,27 +1112,27 @@
    "subset": "official",
    "measure": "ai_share",
    "calls_pre": 171,
-   "calls_post": 1021,
+   "calls_post": 1022,
    "firms": 111,
    "pre_pct": 0.794,
-   "post_pct": 2.481,
-   "diff_pp": 1.687,
+   "post_pct": 2.485,
+   "diff_pp": 1.691,
    "ci_lo_pp": 1.091,
-   "ci_hi_pp": 2.319,
+   "ci_hi_pp": 2.326,
    "ratio": 3.13
   },
   {
    "subset": "official",
    "measure": "ai_core_share",
    "calls_pre": 171,
-   "calls_post": 1021,
+   "calls_post": 1022,
    "firms": 111,
    "pre_pct": 0.092,
-   "post_pct": 1.667,
-   "diff_pp": 1.575,
-   "ci_lo_pp": 1.076,
-   "ci_hi_pp": 2.136,
-   "ratio": 18.2
+   "post_pct": 1.67,
+   "diff_pp": 1.579,
+   "ci_lo_pp": 1.08,
+   "ci_hi_pp": 2.138,
+   "ratio": 18.24
   },
   {
    "subset": "fool",
@@ -1163,28 +1163,28 @@
   {
    "subset": "secondary",
    "measure": "ai_share",
-   "calls_pre": 954,
-   "calls_post": 4618,
-   "firms": 413,
-   "pre_pct": 0.858,
-   "post_pct": 2.099,
-   "diff_pp": 1.241,
-   "ci_lo_pp": 0.912,
-   "ci_hi_pp": 1.534,
+   "calls_pre": 956,
+   "calls_post": 4636,
+   "firms": 414,
+   "pre_pct": 0.856,
+   "post_pct": 2.097,
+   "diff_pp": 1.24,
+   "ci_lo_pp": 0.91,
+   "ci_hi_pp": 1.543,
    "ratio": 2.45
   },
   {
    "subset": "secondary",
    "measure": "ai_core_share",
-   "calls_pre": 954,
-   "calls_post": 4618,
-   "firms": 413,
+   "calls_pre": 956,
+   "calls_post": 4636,
+   "firms": 414,
    "pre_pct": 0.125,
    "post_pct": 1.285,
-   "diff_pp": 1.159,
-   "ci_lo_pp": 0.944,
-   "ci_hi_pp": 1.374,
-   "ratio": 10.25
+   "diff_pp": 1.16,
+   "ci_lo_pp": 0.949,
+   "ci_hi_pp": 1.378,
+   "ratio": 10.27
   },
   {
    "subset": "machine",
@@ -1220,21 +1220,21 @@
     "share_up": 0.986,
     "share_down": 0.014,
     "median_change_pp": 4.129,
-    "mean_change_pp": 5.266
+    "mean_change_pp": 5.27
    },
    "same_source_tier": {
     "firms": 67,
     "share_up": 0.97,
     "share_down": 0.03,
     "median_change_pp": 3.928,
-    "mean_change_pp": 4.724
+    "mean_change_pp": 4.725
    },
    "core_only_all_sources": {
     "firms": 70,
     "share_up": 0.986,
     "share_down": 0.014,
     "median_change_pp": 3.782,
-    "mean_change_pp": 4.808
+    "mean_change_pp": 4.812
    }
   },
   "S&P 493 non-tech": {
@@ -1242,22 +1242,22 @@
     "firms": 403,
     "share_up": 0.792,
     "share_down": 0.208,
-    "median_change_pp": 0.343,
-    "mean_change_pp": 0.692
+    "median_change_pp": 0.345,
+    "mean_change_pp": 0.693
    },
    "same_source_tier": {
     "firms": 400,
     "share_up": 0.752,
     "share_down": 0.242,
     "median_change_pp": 0.249,
-    "mean_change_pp": 0.509
+    "mean_change_pp": 0.51
    },
    "core_only_all_sources": {
     "firms": 403,
     "share_up": 0.896,
     "share_down": 0.069,
-    "median_change_pp": 0.226,
-    "mean_change_pp": 0.562
+    "median_change_pp": 0.229,
+    "mean_change_pp": 0.564
    }
   }
  },
@@ -1396,79 +1396,79 @@
    "subset": "Health Care",
    "measure": "ai_share",
    "calls_pre": 400,
-   "calls_post": 878,
+   "calls_post": 880,
    "firms": 60,
    "pre_pct": 0.661,
-   "post_pct": 1.173,
-   "diff_pp": 0.512,
+   "post_pct": 1.172,
+   "diff_pp": 0.511,
    "ci_lo_pp": 0.283,
-   "ci_hi_pp": 0.787,
-   "ratio": 1.78
+   "ci_hi_pp": 0.786,
+   "ratio": 1.77
   },
   {
    "subset": "Health Care",
    "measure": "ai_core_share",
    "calls_pre": 400,
-   "calls_post": 878,
+   "calls_post": 880,
    "firms": 60,
    "pre_pct": 0.09,
    "post_pct": 0.513,
-   "diff_pp": 0.423,
-   "ci_lo_pp": 0.261,
+   "diff_pp": 0.424,
+   "ci_lo_pp": 0.262,
    "ci_hi_pp": 0.63,
    "ratio": 5.73
   },
   {
    "subset": "Industrials",
    "measure": "ai_share",
-   "calls_pre": 544,
+   "calls_pre": 545,
    "calls_post": 1193,
    "firms": 81,
-   "pre_pct": 0.455,
+   "pre_pct": 0.454,
    "post_pct": 1.059,
-   "diff_pp": 0.605,
-   "ci_lo_pp": 0.381,
+   "diff_pp": 0.606,
+   "ci_lo_pp": 0.383,
    "ci_hi_pp": 0.865,
    "ratio": 2.33
   },
   {
    "subset": "Industrials",
    "measure": "ai_core_share",
-   "calls_pre": 544,
+   "calls_pre": 545,
    "calls_post": 1193,
    "firms": 81,
    "pre_pct": 0.065,
    "post_pct": 0.603,
    "diff_pp": 0.538,
    "ci_lo_pp": 0.35,
-   "ci_hi_pp": 0.746,
-   "ratio": 9.27
+   "ci_hi_pp": 0.747,
+   "ratio": 9.28
   },
   {
    "subset": "Information Technology",
    "measure": "ai_share",
    "calls_pre": 483,
-   "calls_post": 1063,
+   "calls_post": 1066,
    "firms": 72,
    "pre_pct": 1.293,
-   "post_pct": 6.561,
-   "diff_pp": 5.269,
+   "post_pct": 6.557,
+   "diff_pp": 5.264,
    "ci_lo_pp": 4.438,
-   "ci_hi_pp": 6.21,
+   "ci_hi_pp": 6.197,
    "ratio": 5.07
   },
   {
    "subset": "Information Technology",
    "measure": "ai_core_share",
    "calls_pre": 483,
-   "calls_post": 1063,
+   "calls_post": 1066,
    "firms": 72,
    "pre_pct": 0.471,
-   "post_pct": 5.281,
-   "diff_pp": 4.81,
+   "post_pct": 5.278,
+   "diff_pp": 4.807,
    "ci_lo_pp": 4.082,
-   "ci_hi_pp": 5.625,
-   "ratio": 11.21
+   "ci_hi_pp": 5.615,
+   "ratio": 11.2
   },
   {
    "subset": "Materials",
@@ -1500,33 +1500,33 @@
    "subset": "Real Estate",
    "measure": "ai_share",
    "calls_pre": 210,
-   "calls_post": 435,
+   "calls_post": 448,
    "firms": 30,
    "pre_pct": 0.372,
-   "post_pct": 1.164,
-   "diff_pp": 0.793,
-   "ci_lo_pp": 0.338,
-   "ci_hi_pp": 1.344,
-   "ratio": 3.13
+   "post_pct": 1.167,
+   "diff_pp": 0.796,
+   "ci_lo_pp": 0.345,
+   "ci_hi_pp": 1.33,
+   "ratio": 3.14
   },
   {
    "subset": "Real Estate",
    "measure": "ai_core_share",
    "calls_pre": 210,
-   "calls_post": 435,
+   "calls_post": 448,
    "firms": 30,
    "pre_pct": 0.042,
-   "post_pct": 0.748,
-   "diff_pp": 0.706,
-   "ci_lo_pp": 0.34,
-   "ci_hi_pp": 1.163,
-   "ratio": 17.84
+   "post_pct": 0.756,
+   "diff_pp": 0.714,
+   "ci_lo_pp": 0.363,
+   "ci_hi_pp": 1.161,
+   "ratio": 18.04
   },
   {
    "subset": "Utilities",
    "measure": "ai_share",
-   "calls_pre": 203,
-   "calls_post": 444,
+   "calls_pre": 204,
+   "calls_post": 445,
    "firms": 30,
    "pre_pct": 0.179,
    "post_pct": 0.476,
@@ -1538,15 +1538,15 @@
   {
    "subset": "Utilities",
    "measure": "ai_core_share",
-   "calls_pre": 203,
-   "calls_post": 444,
+   "calls_pre": 204,
+   "calls_post": 445,
    "firms": 30,
    "pre_pct": 0.013,
    "post_pct": 0.201,
    "diff_pp": 0.188,
    "ci_lo_pp": 0.133,
    "ci_hi_pp": 0.252,
-   "ratio": 15.0
+   "ratio": 15.07
   }
  ],
  "by_quarter_sector": [
@@ -2393,9 +2393,9 @@
   {
    "group": "Health Care",
    "quarter": "2023Q3",
-   "calls": 57,
-   "ai_share": 0.9561,
-   "ai_core_share": 0.2005
+   "calls": 58,
+   "ai_share": 0.949,
+   "ai_core_share": 0.197
   },
   {
    "group": "Health Care",
@@ -2421,9 +2421,9 @@
   {
    "group": "Health Care",
    "quarter": "2024Q3",
-   "calls": 58,
-   "ai_share": 0.8611,
-   "ai_core_share": 0.3517
+   "calls": 59,
+   "ai_share": 0.8683,
+   "ai_core_share": 0.3674
   },
   {
    "group": "Health Care",
@@ -2498,9 +2498,9 @@
   {
    "group": "Industrials",
    "quarter": "2021Q4",
-   "calls": 77,
-   "ai_share": 0.4191,
-   "ai_core_share": 0.0807
+   "calls": 78,
+   "ai_share": 0.4138,
+   "ai_core_share": 0.0796
   },
   {
    "group": "Industrials",
@@ -2701,9 +2701,9 @@
   {
    "group": "Information Technology",
    "quarter": "2023Q3",
-   "calls": 69,
-   "ai_share": 4.9225,
-   "ai_core_share": 3.9666
+   "calls": 70,
+   "ai_share": 4.9396,
+   "ai_core_share": 3.9849
   },
   {
    "group": "Information Technology",
@@ -2750,9 +2750,9 @@
   {
    "group": "Information Technology",
    "quarter": "2025Q2",
-   "calls": 70,
-   "ai_share": 7.6964,
-   "ai_core_share": 6.4178
+   "calls": 71,
+   "ai_share": 7.6051,
+   "ai_core_share": 6.3416
   },
   {
    "group": "Information Technology",
@@ -2764,9 +2764,9 @@
   {
    "group": "Information Technology",
    "quarter": "2025Q4",
-   "calls": 71,
-   "ai_share": 9.1396,
-   "ai_core_share": 7.2378
+   "calls": 72,
+   "ai_share": 9.111,
+   "ai_core_share": 7.2267
   },
   {
    "group": "Information Technology",
@@ -2995,93 +2995,93 @@
   {
    "group": "Real Estate",
    "quarter": "2023Q1",
-   "calls": 29,
-   "ai_share": 0.4418,
-   "ai_core_share": 0.2657
+   "calls": 30,
+   "ai_share": 0.4271,
+   "ai_core_share": 0.2569
   },
   {
    "group": "Real Estate",
    "quarter": "2023Q2",
-   "calls": 29,
-   "ai_share": 0.7035,
-   "ai_core_share": 0.4577
+   "calls": 30,
+   "ai_share": 0.6856,
+   "ai_core_share": 0.4479
   },
   {
    "group": "Real Estate",
    "quarter": "2023Q3",
-   "calls": 28,
-   "ai_share": 1.0236,
-   "ai_core_share": 0.5725
+   "calls": 29,
+   "ai_share": 1.0162,
+   "ai_core_share": 0.5695
   },
   {
    "group": "Real Estate",
    "quarter": "2023Q4",
-   "calls": 29,
-   "ai_share": 1.1641,
-   "ai_core_share": 0.5657
+   "calls": 30,
+   "ai_share": 1.1328,
+   "ai_core_share": 0.5469
   },
   {
    "group": "Real Estate",
    "quarter": "2024Q1",
-   "calls": 29,
-   "ai_share": 1.1756,
-   "ai_core_share": 0.6375
+   "calls": 30,
+   "ai_share": 1.1788,
+   "ai_core_share": 0.6587
   },
   {
    "group": "Real Estate",
    "quarter": "2024Q2",
-   "calls": 29,
-   "ai_share": 1.0664,
-   "ai_core_share": 0.5397
+   "calls": 30,
+   "ai_share": 1.0417,
+   "ai_core_share": 0.5272
   },
   {
    "group": "Real Estate",
    "quarter": "2024Q3",
-   "calls": 29,
-   "ai_share": 1.0864,
-   "ai_core_share": 0.5319
+   "calls": 30,
+   "ai_share": 1.0837,
+   "ai_core_share": 0.5477
   },
   {
    "group": "Real Estate",
    "quarter": "2024Q4",
-   "calls": 29,
-   "ai_share": 1.0623,
-   "ai_core_share": 0.7846
+   "calls": 30,
+   "ai_share": 1.0485,
+   "ai_core_share": 0.7584
   },
   {
    "group": "Real Estate",
    "quarter": "2025Q1",
-   "calls": 29,
-   "ai_share": 0.8417,
-   "ai_core_share": 0.4438
+   "calls": 30,
+   "ai_share": 0.8192,
+   "ai_core_share": 0.4345
   },
   {
    "group": "Real Estate",
    "quarter": "2025Q2",
-   "calls": 29,
-   "ai_share": 1.3062,
-   "ai_core_share": 0.8954
+   "calls": 30,
+   "ai_share": 1.3861,
+   "ai_core_share": 0.9554
   },
   {
    "group": "Real Estate",
    "quarter": "2025Q3",
-   "calls": 29,
-   "ai_share": 1.6738,
-   "ai_core_share": 1.0819
+   "calls": 30,
+   "ai_share": 1.7117,
+   "ai_core_share": 1.1301
   },
   {
    "group": "Real Estate",
    "quarter": "2025Q4",
-   "calls": 29,
-   "ai_share": 1.9408,
-   "ai_core_share": 1.5677
+   "calls": 30,
+   "ai_share": 1.97,
+   "ai_core_share": 1.6016
   },
   {
    "group": "Real Estate",
    "quarter": "2026Q1",
-   "calls": 29,
-   "ai_share": 1.7779,
-   "ai_core_share": 1.37
+   "calls": 30,
+   "ai_share": 1.8072,
+   "ai_core_share": 1.4024
   },
   {
    "group": "Real Estate",
@@ -3128,9 +3128,9 @@
   {
    "group": "Utilities",
    "quarter": "2022Q2",
-   "calls": 29,
-   "ai_share": 0.1808,
-   "ai_core_share": 0.0147
+   "calls": 30,
+   "ai_share": 0.1828,
+   "ai_core_share": 0.0142
   },
   {
    "group": "Utilities",
@@ -3226,9 +3226,9 @@
   {
    "group": "Utilities",
    "quarter": "2025Q4",
-   "calls": 28,
-   "ai_share": 0.5747,
-   "ai_core_share": 0.2415
+   "calls": 29,
+   "ai_share": 0.5765,
+   "ai_core_share": 0.2403
   },
   {
    "group": "Utilities",
@@ -3248,12 +3248,12 @@
  "weak_terms": {
   "weak_only_share_pre_tech": 0.633,
   "weak_only_share_pre_non-tech": 0.856,
-  "weak_only_share_pre": 0.793,
+  "weak_only_share_pre": 0.794,
   "top_weak_terms_pre": [
    {
     "term": "model (bare)",
     "sentences": 5869,
-    "share_of_weak": 0.66
+    "share_of_weak": 0.659
    },
    {
     "term": "agent",
@@ -3277,7 +3277,7 @@
    },
    {
     "term": "tokens",
-    "sentences": 70,
+    "sentences": 71,
     "share_of_weak": 0.008
    },
    {
@@ -3292,23 +3292,23 @@
    }
   ],
   "weak_only_share_post_tech": 0.197,
-  "weak_only_share_post_non-tech": 0.464,
+  "weak_only_share_post_non-tech": 0.463,
   "weak_only_share_post": 0.336,
   "top_weak_terms_post": [
    {
     "term": "model (bare)",
-    "sentences": 14674,
+    "sentences": 14702,
     "share_of_weak": 0.585
    },
    {
     "term": "agent",
-    "sentences": 4395,
+    "sentences": 4399,
     "share_of_weak": 0.175
    },
    {
     "term": "algorithm",
-    "sentences": 2219,
-    "share_of_weak": 0.088
+    "sentences": 2226,
+    "share_of_weak": 0.089
    },
    {
     "term": "autonomous driving",
@@ -3317,7 +3317,7 @@
    },
    {
     "term": "inference",
-    "sentences": 673,
+    "sentences": 674,
     "share_of_weak": 0.027
    },
    {

@@ -93,7 +93,7 @@ ol.qs li::marker { font: 500 13px var(--mono); color: var(--muted); }
 <header>
   <div class="eyebrow">Meeting brief &middot; Fri Nov 13, 4:15 pm ET &middot; Prof. Jason Schloetzer &middot; Tanush Appapogu, Advik Kashyap</div>
   <h1>AI talk on S&amp;P 493 earnings calls: first full results</h1>
-  <p class="lede">{{N_CALLS}} calls from {{N_FIRMS}} firms, 2021 Q1 to 2026 Q2, measured with the same unchanged keyword filter as the Mag 7 study. All results are descriptive. Numbers as of {{RUN_DATE}}; every figure on this page is computed by <span class="num">sp493/analysis_full/brief_numbers.py</span>.</p>
+  <p class="lede">{{N_CALLS}} calls from {{N_FIRMS}} firms, 2021 Q1 to 2026 Q2, measured with the same unchanged keyword filter as the Mag 7 study. Transcript coverage: {{COV_DONE}} of {{COV_ELIG}} eligible company-quarters ({{COV_PCT}}%). All results are descriptive. Numbers as of {{RUN_DATE}}; every figure on this page is computed by <span class="num">sp493/analysis_full/brief_numbers.py</span>.</p>
 </header>
 
 <section>
@@ -198,7 +198,7 @@ ol.qs li::marker { font: 500 13px var(--mono); color: var(--muted); }
 <section>
   <h2><span class="n">7</span>Questions for Professor Schloetzer</h2>
   <ol class="qs">
-    <li><b>Library databases.</b> {{GAP_N}} quarters have no free full transcript anywhere we can reach: CRH (7), AES (3), Kraft Heinz (2) and ten single quarters. Can Georgetown's library pull these from a licensed source? The list is attached to the email. (Our Nov 9 recheck found that Con Edison and T. Rowe Price's pre-2023 quarters had no calls, and that Vivmark's 13 are on ROIC under its old ticker EQR.)</li>
+    <li><b>Library databases.</b> {{GAP_N}} quarters have no free full transcript anywhere we can reach: {{GAP_DESC}}. Can Georgetown's library pull these from a licensed source? The list is attached to the email. (This week we found 33 quarters with no call at all, including every Con Edison quarter and T. Rowe Price's before 2023, and recovered 21 more, including Vivmark's 13 under its old ticker EQR.)</li>
     <li><b>Coding plan.</b> Should both coders do all {{SAMPLE_N}}, or should the undergraduate do all of them and you double-code a stratified subset for agreement? Keep the optional tone column?</li>
     <li><b>Paper and media timing.</b> Should the corrected numbers from the coded sample be in the posted paper before the media team pitches? What date does the media team have in mind?</li>
     <li><b>Claims.</b> We plan descriptive statements only ("AI talk on S&amp;P 500 calls rose about N-fold after ChatGPT"), with no claims that any firm is "AI washing". Is that the right line for the paper and the press?</li>

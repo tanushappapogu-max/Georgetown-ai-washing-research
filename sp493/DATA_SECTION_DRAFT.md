@@ -16,10 +16,12 @@ excludes:
 
 - 185 quarters before a firm's IPO or listing;
 - 22 quarters before a spin-off began trading;
-- 70 quarters in which no call took place (for example Berkshire Hathaway, NVR and Expeditors,
-  which hold no calls).
+- 103 quarters in which no call took place: every quarter of the firms that hold no calls
+  (Berkshire Hathaway, NVR, Expeditors and Consolidated Edison), T. Rowe Price before its first
+  call in 2023, and single quarters skipped around mergers or spin-offs (for example Norfolk
+  Southern in Q2 2025).
 
-That leaves 10,569 eligible company-quarters.
+That leaves 10,536 eligible company-quarters.
 
 Fiscal quarters are mapped to calendar quarters by the calendar quarter that holds most of the
 fiscal quarter's months, using each firm's fiscal year end. Calls on or after 2022-11-30 are
@@ -30,15 +32,15 @@ counted as post-ChatGPT.
 For each eligible quarter we take the main quarterly earnings call only. Investor days,
 conference appearances and follow-up calls are excluded. Sources are used in this order:
 
-1. **The company's own transcript** (investor-relations PDF, HTML or DOCX): 1,192 quarters.
+1. **The company's own transcript** (investor-relations PDF, HTML or DOCX): 1,193 quarters.
 2. **A machine transcript of the company's own call recording**, made locally with an open-source
    speech-to-text model (faster-whisper `small.en`): 45 quarters. These are reported separately
    and never counted as verbatim.
 3. **A verbatim transcript from an open transcript site:**
    - the Motley Fool: 3,661
-   - ROIC: 2,825
-   - MarketBeat: 2,515
-   - stockanalysis.com and others: 250
+   - ROIC: 2,841
+   - MarketBeat: 2,516
+   - stockanalysis.com and others: 253
 
 Most non-Fool secondary text traces back to a single provider, Quartr. We use no paywalled, login
 or registration-gated source, and no site that blocks automated access.
@@ -48,26 +50,26 @@ Fool's 2025 "LLM layout" pages (1,802) and secondary pages that show traces of A
 
 Two firms published written prepared remarks instead of holding a live call: Loews from 2022 Q4,
 and Kenvue in 2025 Q3. We count those remarks as the quarter's call text and flag the 16 rows, so
-they can be dropped in a robustness check.
+they can be dropped in a robustness check. Likewise, when a firm presented the quarter's results
+with analyst Q&A at an investor event held instead of an earnings call (Gen Digital, Q2 FY2024),
+that event's transcript is the quarter's call text, flagged the same way.
 
 The source mix shifts over time. The Motley Fool supplies about 80% of 2021 transcripts and almost
 none after 2024 (Table X, Figure X). Every result is therefore also reported within source tiers.
 
 ## Coverage
 
-10,488 of 10,569 eligible quarters (99.2%) have a complete transcript. Each of the 81 open quarters
+10,509 of 10,536 eligible quarters (99.7%) have a complete transcript. Each of the 27 open quarters
 has a documented search:
 
 | Reason open | Quarters |
 |---|---|
-| No public transcript found in any source searched | 51 |
-| Official audio exists but is not yet transcribed | 15 |
+| No public transcript found in any source searched | 18 |
 | Only a partial transcript exists | 7 |
-| Only candidate quarantined | 4 |
-| Awaiting a human decision | 4 |
+| Only candidate quarantined | 1 |
+| Awaiting a human decision | 1 |
 
-Gaps are concentrated in a few firms: Consolidated Edison (22), Vivmark Residential (13), T. Rowe
-Price (8) and CRH (7).
+Gaps are concentrated in a few firms: CRH (7), AES (3) and Williams (3).
 
 ## Quality checks
 

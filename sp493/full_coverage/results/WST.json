@@ -132,12 +132,12 @@
   "calendar_year": 2023,
   "calendar_quarter": 3,
   "fiscal_period_label": "2023_Q3",
-  "call_date": "2023-11-10",
-  "outcome": "requires_review",
-  "transcript_quality": "none",
-  "file": "",
-  "source_publisher": "ROIC AI (roic.ai)",
-  "source_url": "https://www.roic.ai/quote/WST/transcripts/2023-year/3-quarter",
+  "call_date": "2023-10-26",
+  "outcome": "new_complete",
+  "transcript_quality": "secondary_verbatim",
+  "file": "sp493/full_coverage/raw/secondary_verbatim/wst/WST_2023_Q3_secondary_verbatim.md",
+  "source_publisher": "StockAnalysis.com (Quartr data)",
+  "source_url": "https://stockanalysis.com/stocks/wst/transcripts/85494-q3-2023/",
   "audio_url": "",
   "tos_note": "roic.ai: robots.txt Allow /; /tos s.8 bars scraping/crawling 'beyond the access granted by your plan' and redistribution, no explicit ban on automated access to free pages (ambiguous) -> candidate only, text not saved. stockanalysis.com terms-of-use 'Automated access' forbids bots/scripts/scrapers: not used. marketbeat.com terms: 'not to access the Services by any means other than through the interface provided': not used. insidermonkey.com terms forbid any robot/spider/retrieval device: not used. seekingalpha.com: subscription-gated transcripts, not fetched.",
   "searches": [
@@ -148,7 +148,8 @@
    "roic.ai https://www.roic.ai/quote/WST/transcripts/2023-year/3-quarter: HTTP 200, full call text openly in HTML (~5912 words of page text, 8 'Operator' turns, Q&A present); page title 'West Pharmaceutical Services, Inc. (WST) Q3 FY2023 Earnings Call Transcript - November 10, 2023'",
    "roic.ai title date (November 10, 2023) conflicts with the SEC release: 8-K EX-99.1 dated October 26, 2023 says 'Conference Call Scheduled for 9 a.m. EDT Today'; call date taken from the SEC release",
    "2026-11-04 sweep: https://www.roic.ai/quote/WST/transcripts/2023-year/3-quarter accepted (5367 words)",
-   "https://www.roic.ai/quote/WST/transcripts/2023-year/3-quarter: rejected 2026-11-04, ROIC page carries the Westrock Coffee Q3 2023 call, not West Pharmaceutical Services"
+   "https://www.roic.ai/quote/WST/transcripts/2023-year/3-quarter: rejected 2026-11-04, ROIC page carries the Westrock Coffee Q3 2023 call, not West Pharmaceutical Services",
+   "2026-11-04 sweep: https://stockanalysis.com/stocks/wst/transcripts/85494-q3-2023/ accepted (9066 words)"
   ],
   "history": [
    {
@@ -166,6 +167,14 @@
     "previous_transcript_quality": "secondary_verbatim",
     "previous_file": "sp493/full_coverage/raw/secondary_verbatim/wst/WST_2023_Q3_secondary_verbatim.md",
     "reason": "wrong company: ROIC page carries the Westrock Coffee Q3 2023 call, not West Pharmaceutical Services; file quarantined, status restored"
+   },
+   {
+    "date": "2026-11-10",
+    "phase": "recovery-5",
+    "previous_outcome": "requires_review",
+    "previous_transcript_quality": "none",
+    "previous_file": "",
+    "reason": "sweep found a complete transcript at StockAnalysis.com (Quartr data) (9066 words, opening and Q&A present, call date 2023-10-26 maps to 2023 Q3); previous status quarantined"
    }
   ],
   "quarantined_file": "sp493/full_coverage/quarantine/WST_2023_Q3_secondary_verbatim.md"

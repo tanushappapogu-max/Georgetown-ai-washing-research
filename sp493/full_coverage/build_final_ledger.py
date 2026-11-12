@@ -174,9 +174,30 @@ NO_CALL_FIRMS = {   # firms whose logs state they hold no quarterly earnings cal
     "BRK.B": "Berkshire Hathaway does not hold quarterly earnings calls (annual meeting only); results via 10-Q/press release",
     "NVR": "NVR does not hold earnings calls; results via 8-K press release only",
     "EXPD": "Expeditors does not host earnings calls; answers written investor questions in 8-K filings",
+    # checked 2026-11-10 (recover_phase5.py; recheck 2026-11-09): EDGAR full-text search finds no ED filing of any form
+    # from 2021 to 2026 that mentions a "conference call" or "earnings call" ("webcast" only in proxy statements, i.e.
+    # the annual meeting), while e.g. Exelon has 66 8-Ks mentioning a conference call; its earnings releases (e.g. 8-K,
+    # Q3 2023) announce no call; no transcript for any quarter on the Fool (2021-11..2026-10 sitemaps), ROIC (404)
+    # or Seeking Alpha (special webinars only)
+    "ED": "Consolidated Edison does not hold quarterly earnings calls: no 2021-2026 SEC filing mentions a conference or "
+          "earnings call, its earnings releases announce none, and no transcript exists on the Fool, ROIC or Seeking Alpha",
 }
 NO_CALL_SLOTS = {("VMRK", 2026, 2): "Q2 2026 press release states no conference call was held (AvalonBay merger); "
                                      "management presentation only",
+                 # checked 2026-11-09/10 (transcript_recheck_2026-11-09.csv; recover_phase5.py)
+                 **{("TROW", y, q): f"no earnings call held for {y} Q{q}: T. Rowe Price held its first-ever quarterly "
+                                    "earnings call for Q1 2023 (May 2, 2023; opened by IR as 'our first quarterly earnings "
+                                    "call'); before that it released results without a call"
+                    for y in (2021, 2022) for q in (1, 2, 3, 4)},
+                 ("NSC", 2025, 2): "no Q2 2025 earnings call: Norfolk Southern cancelled it after announcing the Union "
+                                   "Pacific merger and held a joint merger investor call instead (Q2 2025 results release, "
+                                   "SEC 8-K exhibit d17753dex991.htm)",
+                 ("SOLV", 2024, 1): "no Q1 2024 earnings call: Solventum's Apr 23, 2024 notice announced only a carve-out "
+                                    "results release and materials for Q1 2024 (released May 9, 2024, just after the 3M "
+                                    "spin-off); no call or webcast",
+                 ("TECH", 2026, 2): "no Q4 FY2026 earnings call: Bio-Techne's results release (8-K, Aug 12, 2026) says it no "
+                                    "longer holds investor conference calls for quarterly results because of the Merck "
+                                    "KGaA transaction",
                  # checked 2026-11-05: results releases say Kenvue will not host a call (pending Kimberly-Clark deal);
                  # the 8-Ks carry the press release only, no prepared-remarks script
                  **{("KVUE", y, q): f"no earnings call held for {y} Q{q}: the results release states Kenvue will not "
@@ -316,9 +337,21 @@ for f in QUAR:
                         f"{Path(f).name.split('_')[0].lower()}/{Path(f).name}", {})
     disp_rows.append((f, "quarantined before this reconciliation", "wrong_company_quarantined", ex.get("problem", ""),
                       "never counted; see quarantine_manifest.csv"))
+# Encoding requires_review files read by hand (2026-11-10) and accepted: every remaining marker is punctuation or an
+# accented letter inside a name (apostrophes, ellipses, 'Ørsted', 'vis-à-vis'); every word is intact, so the AI
+# measure is unaffected. The file is used as saved.
+ENCODING_ACCEPTED = {
+    "sp493/full_coverage/raw/secondary_verbatim/peg/PEG_2022_Q2_secondary_verbatim.md":
+        "2 encoding markers left (curly apostrophes, ellipses and 'Ørsted' shown as mojibake); words intact",
+    "sp493/full_coverage/raw/secondary_verbatim/rvty/RVTY_2024_Q3_secondary_verbatim.md":
+        "1 encoding marker left ('vis-à-vis' shown as mojibake); words intact",
+}
 for f, r in enc.items():
-    if r["decision"] == "requires_review":
+    if r["decision"] == "requires_review" and f not in ENCODING_ACCEPTED:
         REJECT[f] = "encoding: " + r["reason"]
+for f, why in ENCODING_ACCEPTED.items():
+    disp_rows.append((f, "encoding markers remain after repair", "accepted_with_encoding_note", why,
+                      "canonical; encoding_status stays requires_review in the ledger as a visible note"))
 with open(FC / "integrity_dispositions.csv", "w", newline="", encoding="utf-8") as fh:
     w = csv.writer(fh, lineterminator="\n")
     w.writerow(["file", "flag", "disposition", "evidence", "ledger_effect"])
@@ -957,7 +990,9 @@ for x in enc_rows:
     if x["decision"] == "requires_review":
         v.append(f"- {Path(x['file']).name}: {x['reason']}")
 v += ["", f"Among canonical complete transcripts: {canon_enc['repaired_copy']} have a repaired copy (still canonical; the "
-      "ledger column `encoding_repaired_file` points to it). Encoding-`requires_review` files are never canonical.", "",
+      "ledger column `encoding_repaired_file` points to it). Encoding-`requires_review` files are never canonical, "
+      f"except {len(ENCODING_ACCEPTED)} read by hand and accepted because only punctuation or accented letters are "
+      "affected (" + "; ".join(f"{Path(f).name}: {w}" for f, w in ENCODING_ACCEPTED.items()) + ").", "",
       "Judgment call to confirm: only the 2 ALL files could be compared with cached source bytes. For the other repaired "
       "files, the evidence is that the decoding is unambiguous and leaves the ASCII text unchanged. They stay counted as "
       "complete. If source-byte confirmation is required for every file, the affected slots are the complete rows with "

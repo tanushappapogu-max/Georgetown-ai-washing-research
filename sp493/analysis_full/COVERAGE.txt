@@ -1,1 +1,1 @@
-call_measures.csv covers 10470 complete company-quarters whose transcript is on this machine; 0 more are complete in the ledger but their text is not here ({}). Rerun run_measure.py and this script after copying the private transcript repo into sp493/ to cover all of them.
+call_measures.csv covers 10491 complete company-quarters whose transcript is on this machine; 0 more are complete in the ledger but their text is not here ({}). Rerun run_measure.py and this script after copying the private transcript repo into sp493/ to cover all of them.

@@ -74,11 +74,11 @@
   "calendar_quarter": 2,
   "fiscal_period_label": "2025_Q2",
   "call_date": "2025-08-05",
-  "outcome": "audio_available",
-  "transcript_quality": "none",
-  "file": "",
-  "source_publisher": "Zebra Technologies Investor Relations (investors.zebra.com)",
-  "source_url": "https://investors.zebra.com/news-and-events/events/event-details/2025/2Q-2025-Zebra-Technologies-Earnings-Release-Conference-Call-2025-GGnAdBU6s2/default.aspx",
+  "outcome": "new_complete",
+  "transcript_quality": "secondary_verbatim",
+  "file": "sp493/full_coverage/raw/secondary_verbatim/zbra/ZBRA_2025_Q2_secondary_verbatim.md",
+  "source_publisher": "ROIC AI (roic.ai)",
+  "source_url": "https://www.roic.ai/quote/ZBRA/transcripts/2025-year/2-quarter",
   "audio_url": "https://s23.q4cdn.com/838148541/files/doc_financials/2025/q2/Zebra-2Q25-Earnings-Webcast-Replay.mp4",
   "tos_note": "Official IR site investors.zebra.com: robots.txt Crawl-delay 10, Allow / (honored); replay MP4s are open links on the IR Q4 CDN (HEAD-checked only, not downloaded). Backup secondary: roic.ai robots.txt allows /; roic.ai /tos s.8 bars scraping/crawling 'beyond the access granted by your plan' and redistribution (no explicit ban on viewing free pages) - page read in memory only, not saved, per hold on secondary files. seekingalpha/insidermonkey/investing.com not used (terms forbid automated access or paywalled/Cloudflare).",
   "searches": [
@@ -88,7 +88,18 @@
    "HEAD https://s23.q4cdn.com/838148541/files/doc_financials/2025/q2/Zebra-2Q25-Earnings-Webcast-Replay.mp4: HTTP 200 video/mp4 (990 MB); openly downloadable official replay, not downloaded",
    "SEC EDGAR full-text search (efts) CIK 0000877212, 2021-01-01..2026-11-01, q=transcript and q=\"earnings call\" transcript (8-K): 0 hits; Zebra does not file call transcripts",
    "web search 'Zebra Technologies earnings call transcript Q1 2025': marketbeat, investing.com, seekingalpha, insidermonkey, itiger, reportify.cn, allmind.ai; seekingalpha/insidermonkey terms forbid automated access; investing.com Cloudflare/terms restrict; reportify/allmind summaries",
-   "backup secondary verbatim (not saved): https://www.roic.ai/quote/ZBRA/transcripts/2025-year/2-quarter - HTTP 200, full call (operator intro, prepared remarks, Q&A), dated August 5, 2025; would be requires_review if official audio were not available"
+   "backup secondary verbatim (not saved): https://www.roic.ai/quote/ZBRA/transcripts/2025-year/2-quarter - HTTP 200, full call (operator intro, prepared remarks, Q&A), dated August 5, 2025; would be requires_review if official audio were not available",
+   "2026-11-04 sweep: https://www.roic.ai/quote/ZBRA/transcripts/2025-year/2-quarter accepted (9748 words)"
+  ],
+  "history": [
+   {
+    "date": "2026-11-10",
+    "phase": "recovery-5",
+    "previous_outcome": "audio_available",
+    "previous_transcript_quality": "none",
+    "previous_file": "",
+    "reason": "sweep found a complete transcript at ROIC AI (roic.ai) (9748 words, opening and Q&A present, call date 2025-08-05 maps to 2025 Q2); previous status audio_available"
+   }
   ]
  },
  {
@@ -129,11 +140,11 @@
   "calendar_quarter": 4,
   "fiscal_period_label": "2025_Q4",
   "call_date": "2026-02-12",
-  "outcome": "audio_available",
-  "transcript_quality": "none",
-  "file": "",
-  "source_publisher": "Zebra Technologies Investor Relations (investors.zebra.com)",
-  "source_url": "https://investors.zebra.com/news-and-events/events/event-details/2026/4Q-and-FY2025-Zebra-Technologies-Earnings-Release-Conference-Call-2026-eMrdxr0EyV/default.aspx",
+  "outcome": "new_complete",
+  "transcript_quality": "secondary_verbatim",
+  "file": "sp493/full_coverage/raw/secondary_verbatim/zbra/ZBRA_2025_Q4_secondary_verbatim.md",
+  "source_publisher": "ROIC AI (roic.ai)",
+  "source_url": "https://www.roic.ai/quote/ZBRA/transcripts/2025-year/4-quarter",
   "audio_url": "https://s23.q4cdn.com/838148541/files/doc_financials/2025/q4/Zebra-4Q-and-FY25-earnings-call-replay.mp4",
   "tos_note": "Official IR site investors.zebra.com: robots.txt Crawl-delay 10, Allow / (honored); replay MP4s are open links on the IR Q4 CDN (HEAD-checked only, not downloaded). Backup secondary: roic.ai robots.txt allows /; roic.ai /tos s.8 bars scraping/crawling 'beyond the access granted by your plan' and redistribution (no explicit ban on viewing free pages) - page read in memory only, not saved, per hold on secondary files. seekingalpha/insidermonkey/investing.com not used (terms forbid automated access or paywalled/Cloudflare).",
   "searches": [
@@ -143,7 +154,18 @@
    "HEAD https://s23.q4cdn.com/838148541/files/doc_financials/2025/q4/Zebra-4Q-and-FY25-earnings-call-replay.mp4: HTTP 200 video/mp4 (926 MB); openly downloadable official replay, not downloaded",
    "SEC EDGAR full-text search (efts) CIK 0000877212, 2021-01-01..2026-11-01, q=transcript and q=\"earnings call\" transcript (8-K): 0 hits; Zebra does not file call transcripts",
    "web search 'Zebra Technologies earnings call transcript Q1 2025': marketbeat, investing.com, seekingalpha, insidermonkey, itiger, reportify.cn, allmind.ai; seekingalpha/insidermonkey terms forbid automated access; investing.com Cloudflare/terms restrict; reportify/allmind summaries",
-   "backup secondary verbatim (not saved): https://www.roic.ai/quote/ZBRA/transcripts/2025-year/4-quarter - HTTP 200, full call (operator intro, prepared remarks, Q&A), dated February 12, 2026; would be requires_review if official audio were not available"
+   "backup secondary verbatim (not saved): https://www.roic.ai/quote/ZBRA/transcripts/2025-year/4-quarter - HTTP 200, full call (operator intro, prepared remarks, Q&A), dated February 12, 2026; would be requires_review if official audio were not available",
+   "2026-11-04 sweep: https://www.roic.ai/quote/ZBRA/transcripts/2025-year/4-quarter accepted (8666 words)"
+  ],
+  "history": [
+   {
+    "date": "2026-11-10",
+    "phase": "recovery-5",
+    "previous_outcome": "audio_available",
+    "previous_transcript_quality": "none",
+    "previous_file": "",
+    "reason": "sweep found a complete transcript at ROIC AI (roic.ai) (8666 words, opening and Q&A present, call date 2026-02-12 maps to 2025 Q4); previous status audio_available"
+   }
   ]
  },
  {
