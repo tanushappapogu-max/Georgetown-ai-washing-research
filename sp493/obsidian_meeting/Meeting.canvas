@@ -1,0 +1,202 @@
+{
+ "nodes": [
+  {
+   "id": "title",
+   "type": "text",
+   "x": 0,
+   "y": -200,
+   "width": 4040,
+   "height": 130,
+   "color": "5",
+   "text": "# S&P 493 AI talk on earnings calls\n10,470 calls, 487 firms, 2021 Q1 to 2026 Q2. Core AI share 0.134% to 1.332% (9.93x)."
+  },
+  {
+   "id": "figa",
+   "type": "file",
+   "file": "assets/fig_a_core_share_by_quarter.png",
+   "x": 0,
+   "y": 0,
+   "width": 760,
+   "height": 440
+  },
+  {
+   "id": "notea",
+   "type": "file",
+   "file": "Figures/Fig 1 - Core AI share by quarter.md",
+   "x": 0,
+   "y": 470,
+   "width": 760,
+   "height": 320
+  },
+  {
+   "id": "figb",
+   "type": "file",
+   "file": "assets/fig_b_firms_with_core_ai.png",
+   "x": 820,
+   "y": 0,
+   "width": 760,
+   "height": 440
+  },
+  {
+   "id": "noteb",
+   "type": "file",
+   "file": "Figures/Fig 2 - Firms with a core AI sentence.md",
+   "x": 820,
+   "y": 470,
+   "width": 760,
+   "height": 320
+  },
+  {
+   "id": "figc",
+   "type": "file",
+   "file": "assets/fig_c_generative_vs_agents.png",
+   "x": 1640,
+   "y": 0,
+   "width": 760,
+   "height": 440
+  },
+  {
+   "id": "notec",
+   "type": "file",
+   "file": "Figures/Fig 3 - Generative vs agent vocabulary.md",
+   "x": 1640,
+   "y": 470,
+   "width": 760,
+   "height": 320
+  },
+  {
+   "id": "figd",
+   "type": "file",
+   "file": "assets/fig_d_core_share_by_sector.png",
+   "x": 2460,
+   "y": 0,
+   "width": 760,
+   "height": 440
+  },
+  {
+   "id": "noted",
+   "type": "file",
+   "file": "Figures/Fig 4 - Core share by sector.md",
+   "x": 2460,
+   "y": 470,
+   "width": 760,
+   "height": 320
+  },
+  {
+   "id": "fige",
+   "type": "file",
+   "file": "assets/fig_e_source_mix.png",
+   "x": 3280,
+   "y": 0,
+   "width": 760,
+   "height": 440
+  },
+  {
+   "id": "notee",
+   "type": "file",
+   "file": "Figures/Fig 5 - Source mix by quarter.md",
+   "x": 3280,
+   "y": 470,
+   "width": 760,
+   "height": 320
+  },
+  {
+   "id": "q_core",
+   "type": "text",
+   "x": 0,
+   "y": 850,
+   "width": 760,
+   "height": 400,
+   "color": "3",
+   "text": "## Open question 1: core or all-terms as the headline?\n- All terms: 0.7415% to 2.1225% (2.86x). Core only: 0.1341% to 1.3319% (9.93x).\n- 79.3% of pre-ChatGPT AI sentences are weak-only matches (85.6% in non-tech), and 66% of those are bare \"model\".\n- Every figure on this board uses core only.\n\n**Ask:** lead with core and report all-terms as the secondary measure, or the reverse?"
+  },
+  {
+   "id": "q_mag7",
+   "type": "text",
+   "x": 820,
+   "y": 850,
+   "width": 760,
+   "height": 400,
+   "color": "3",
+   "text": "## Open question 3: Mag 7 scope\n- Mag 7 all-terms share 6.05% to 20.79%, but on 106 calls from 6 firms, a quarter-based cutoff, a 2021 Q4 start and different parsers.\n- Not like-for-like with the S&P 493 rows until the Mag 7 transcripts go through the same run_measure code.\n\n**Ask:** include the Mag 7 as a comparison group, a footnote, or leave them out of this paper?"
+  },
+  {
+   "id": "q_fix",
+   "type": "text",
+   "x": 2460,
+   "y": 850,
+   "width": 760,
+   "height": 400,
+   "color": "3",
+   "text": "## Open question 2: fix the parser and NIM before writing?\n- 251 MarketBeat files go through the caption parser; 94 lose more than half their text. 18 Bio-Techne files parse to zero units.\n- \"NIM\" (net interest margin) counts as a core AI term: 358 of 2,316 pre-ChatGPT core sentences, 1,083 post, mostly banks.\n- The filter is frozen; the parser fix is routing in run_measure.py, and NIM would be a dictionary change.\n\n**Ask:** fix and re-run now, or keep the frozen measure as primary and report fixed versions as sensitivity?"
+  },
+  {
+   "id": "q_ssrn",
+   "type": "text",
+   "x": 3280,
+   "y": 850,
+   "width": 760,
+   "height": 400,
+   "color": "3",
+   "text": "## Open question 4: SSRN length\n- What exists: descriptive results (trend, diffusion, sectors, vocabulary shift) and source checks.\n- What does not: hand-coded validation (900 sentences drawn, none coded), tone, regressions, outcome data.\n\n**Ask:** a short descriptive note now, or wait for validation and write the full paper?"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "fromNode": "figa",
+   "fromSide": "right",
+   "toNode": "figb",
+   "toSide": "left"
+  },
+  {
+   "id": "e2",
+   "fromNode": "figb",
+   "fromSide": "right",
+   "toNode": "figc",
+   "toSide": "left"
+  },
+  {
+   "id": "e3",
+   "fromNode": "figc",
+   "fromSide": "right",
+   "toNode": "figd",
+   "toSide": "left"
+  },
+  {
+   "id": "e4",
+   "fromNode": "figd",
+   "fromSide": "right",
+   "toNode": "fige",
+   "toSide": "left"
+  },
+  {
+   "id": "q0",
+   "fromNode": "q_core",
+   "fromSide": "top",
+   "toNode": "notea",
+   "toSide": "bottom"
+  },
+  {
+   "id": "q1",
+   "fromNode": "q_mag7",
+   "fromSide": "top",
+   "toNode": "noteb",
+   "toSide": "bottom"
+  },
+  {
+   "id": "q2",
+   "fromNode": "q_fix",
+   "fromSide": "top",
+   "toNode": "noted",
+   "toSide": "bottom"
+  },
+  {
+   "id": "q3",
+   "fromNode": "q_ssrn",
+   "fromSide": "top",
+   "toNode": "notee",
+   "toSide": "bottom"
+  }
+ ]
+}

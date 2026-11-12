@@ -1,0 +1,210 @@
+sector,topic,kind,core_units_pre,topic_units_pre,core_units_post,topic_units_post,pct_of_core_pre,pct_of_core_post,pct_of_core_all
+Communication Services,generative AI,concept,53,2,1478,207,3.77,14.01,13.65
+Communication Services,AI agents,concept,53,0,1478,67,0.0,4.53,4.38
+Communication Services,LLMs / foundation models,concept,53,0,1478,76,0.0,5.14,4.96
+Communication Services,machine learning,concept,53,46,1478,62,86.79,4.19,7.05
+Communication Services,AGI / superintelligence,concept,53,0,1478,1,0.0,0.07,0.07
+Communication Services,training & inference compute,concept,53,0,1478,34,0.0,2.3,2.22
+Communication Services,AI chatbots / assistants,concept,53,0,1478,10,0.0,0.68,0.65
+Communication Services,Copilot,product,53,0,1478,0,0.0,0.0,0.0
+Communication Services,Gemini,product,53,0,1478,4,0.0,0.27,0.26
+Communication Services,OpenAI / ChatGPT,product,53,0,1478,94,0.0,6.36,6.14
+Communication Services,Llama / Meta AI,product,53,0,1478,0,0.0,0.0,0.0
+Communication Services,Apple Intelligence / Siri,product,53,0,1478,0,0.0,0.0,0.0
+Communication Services,"AWS AI stack (Bedrock, Trainium, Nova...)",product,53,0,1478,0,0.0,0.0,0.0
+Communication Services,"NVIDIA stack (Blackwell, Hopper, CUDA...)",product,53,0,1478,0,0.0,0.0,0.0
+Communication Services,"Tesla autonomy (FSD, Optimus, robotaxi...)",product,53,0,1478,0,0.0,0.0,0.0
+Communication Services,xAI / Grok,product,53,0,1478,4,0.0,0.27,0.26
+Communication Services,Anthropic / Claude,product,53,0,1478,10,0.0,0.68,0.65
+Communication Services,DeepSeek,product,53,0,1478,5,0.0,0.34,0.33
+Communication Services,Google AI Overviews / AI Mode,product,53,0,1478,8,0.0,0.54,0.52
+Consumer Discretionary,generative AI,concept,104,7,2494,285,6.73,11.43,11.24
+Consumer Discretionary,AI agents,concept,104,0,2494,183,0.0,7.34,7.04
+Consumer Discretionary,LLMs / foundation models,concept,104,0,2494,103,0.0,4.13,3.96
+Consumer Discretionary,machine learning,concept,104,30,2494,72,28.85,2.89,3.93
+Consumer Discretionary,AGI / superintelligence,concept,104,0,2494,0,0.0,0.0,0.0
+Consumer Discretionary,training & inference compute,concept,104,4,2494,50,3.85,2.0,2.08
+Consumer Discretionary,AI chatbots / assistants,concept,104,1,2494,56,0.96,2.25,2.19
+Consumer Discretionary,Copilot,product,104,0,2494,30,0.0,1.2,1.15
+Consumer Discretionary,Gemini,product,104,0,2494,13,0.0,0.52,0.5
+Consumer Discretionary,OpenAI / ChatGPT,product,104,0,2494,121,0.0,4.85,4.66
+Consumer Discretionary,Llama / Meta AI,product,104,0,2494,6,0.0,0.24,0.23
+Consumer Discretionary,Apple Intelligence / Siri,product,104,0,2494,4,0.0,0.16,0.15
+Consumer Discretionary,"AWS AI stack (Bedrock, Trainium, Nova...)",product,104,2,2494,18,1.92,0.72,0.77
+Consumer Discretionary,"NVIDIA stack (Blackwell, Hopper, CUDA...)",product,104,0,2494,14,0.0,0.56,0.54
+Consumer Discretionary,"Tesla autonomy (FSD, Optimus, robotaxi...)",product,104,0,2494,1,0.0,0.04,0.04
+Consumer Discretionary,xAI / Grok,product,104,0,2494,0,0.0,0.0,0.0
+Consumer Discretionary,Anthropic / Claude,product,104,0,2494,12,0.0,0.48,0.46
+Consumer Discretionary,DeepSeek,product,104,0,2494,1,0.0,0.04,0.04
+Consumer Discretionary,Google AI Overviews / AI Mode,product,104,0,2494,8,0.0,0.32,0.31
+Consumer Staples,generative AI,concept,29,4,654,89,13.79,13.61,13.62
+Consumer Staples,AI agents,concept,29,0,654,50,0.0,7.65,7.32
+Consumer Staples,LLMs / foundation models,concept,29,0,654,15,0.0,2.29,2.2
+Consumer Staples,machine learning,concept,29,7,654,14,24.14,2.14,3.07
+Consumer Staples,AGI / superintelligence,concept,29,0,654,0,0.0,0.0,0.0
+Consumer Staples,training & inference compute,concept,29,1,654,10,3.45,1.53,1.61
+Consumer Staples,AI chatbots / assistants,concept,29,0,654,2,0.0,0.31,0.29
+Consumer Staples,Copilot,product,29,0,654,0,0.0,0.0,0.0
+Consumer Staples,Gemini,product,29,0,654,1,0.0,0.15,0.15
+Consumer Staples,OpenAI / ChatGPT,product,29,0,654,13,0.0,1.99,1.9
+Consumer Staples,Llama / Meta AI,product,29,0,654,1,0.0,0.15,0.15
+Consumer Staples,Apple Intelligence / Siri,product,29,0,654,0,0.0,0.0,0.0
+Consumer Staples,"AWS AI stack (Bedrock, Trainium, Nova...)",product,29,0,654,0,0.0,0.0,0.0
+Consumer Staples,"NVIDIA stack (Blackwell, Hopper, CUDA...)",product,29,0,654,2,0.0,0.31,0.29
+Consumer Staples,"Tesla autonomy (FSD, Optimus, robotaxi...)",product,29,0,654,0,0.0,0.0,0.0
+Consumer Staples,xAI / Grok,product,29,0,654,0,0.0,0.0,0.0
+Consumer Staples,Anthropic / Claude,product,29,0,654,0,0.0,0.0,0.0
+Consumer Staples,DeepSeek,product,29,0,654,0,0.0,0.0,0.0
+Consumer Staples,Google AI Overviews / AI Mode,product,29,0,654,0,0.0,0.0,0.0
+Energy,generative AI,concept,18,1,487,22,5.56,4.52,4.55
+Energy,AI agents,concept,18,0,487,7,0.0,1.44,1.39
+Energy,LLMs / foundation models,concept,18,0,487,2,0.0,0.41,0.4
+Energy,machine learning,concept,18,2,487,25,11.11,5.13,5.35
+Energy,AGI / superintelligence,concept,18,0,487,8,0.0,1.64,1.58
+Energy,training & inference compute,concept,18,0,487,7,0.0,1.44,1.39
+Energy,AI chatbots / assistants,concept,18,0,487,1,0.0,0.21,0.2
+Energy,Copilot,product,18,0,487,0,0.0,0.0,0.0
+Energy,Gemini,product,18,0,487,0,0.0,0.0,0.0
+Energy,OpenAI / ChatGPT,product,18,0,487,2,0.0,0.41,0.4
+Energy,Llama / Meta AI,product,18,0,487,0,0.0,0.0,0.0
+Energy,Apple Intelligence / Siri,product,18,0,487,0,0.0,0.0,0.0
+Energy,"AWS AI stack (Bedrock, Trainium, Nova...)",product,18,1,487,14,5.56,2.87,2.97
+Energy,"NVIDIA stack (Blackwell, Hopper, CUDA...)",product,18,0,487,0,0.0,0.0,0.0
+Energy,"Tesla autonomy (FSD, Optimus, robotaxi...)",product,18,0,487,0,0.0,0.0,0.0
+Energy,xAI / Grok,product,18,0,487,0,0.0,0.0,0.0
+Energy,Anthropic / Claude,product,18,0,487,0,0.0,0.0,0.0
+Energy,DeepSeek,product,18,0,487,6,0.0,1.23,1.19
+Energy,Google AI Overviews / AI Mode,product,18,0,487,0,0.0,0.0,0.0
+Financials,generative AI,concept,480,6,7103,647,1.25,9.11,8.61
+Financials,AI agents,concept,480,0,7103,617,0.0,8.69,8.14
+Financials,LLMs / foundation models,concept,480,0,7103,224,0.0,3.15,2.95
+Financials,machine learning,concept,480,45,7103,136,9.38,1.91,2.39
+Financials,AGI / superintelligence,concept,480,0,7103,6,0.0,0.08,0.08
+Financials,training & inference compute,concept,480,2,7103,30,0.42,0.42,0.42
+Financials,AI chatbots / assistants,concept,480,2,7103,61,0.42,0.86,0.83
+Financials,Copilot,product,480,2,7103,93,0.42,1.31,1.25
+Financials,Gemini,product,480,3,7103,14,0.62,0.2,0.22
+Financials,OpenAI / ChatGPT,product,480,0,7103,74,0.0,1.04,0.98
+Financials,Llama / Meta AI,product,480,0,7103,1,0.0,0.01,0.01
+Financials,Apple Intelligence / Siri,product,480,0,7103,1,0.0,0.01,0.01
+Financials,"AWS AI stack (Bedrock, Trainium, Nova...)",product,480,0,7103,11,0.0,0.15,0.15
+Financials,"NVIDIA stack (Blackwell, Hopper, CUDA...)",product,480,0,7103,5,0.0,0.07,0.07
+Financials,"Tesla autonomy (FSD, Optimus, robotaxi...)",product,480,0,7103,1,0.0,0.01,0.01
+Financials,xAI / Grok,product,480,0,7103,5,0.0,0.07,0.07
+Financials,Anthropic / Claude,product,480,0,7103,99,0.0,1.39,1.31
+Financials,DeepSeek,product,480,0,7103,16,0.0,0.23,0.21
+Financials,Google AI Overviews / AI Mode,product,480,0,7103,0,0.0,0.0,0.0
+Health Care,generative AI,concept,206,14,2368,106,6.8,4.48,4.66
+Health Care,AI agents,concept,206,1,2368,113,0.49,4.77,4.43
+Health Care,LLMs / foundation models,concept,206,0,2368,47,0.0,1.98,1.83
+Health Care,machine learning,concept,206,40,2368,68,19.42,2.87,4.2
+Health Care,AGI / superintelligence,concept,206,0,2368,0,0.0,0.0,0.0
+Health Care,training & inference compute,concept,206,2,2368,17,0.97,0.72,0.74
+Health Care,AI chatbots / assistants,concept,206,0,2368,13,0.0,0.55,0.51
+Health Care,Copilot,product,206,1,2368,28,0.49,1.18,1.13
+Health Care,Gemini,product,206,1,2368,5,0.49,0.21,0.23
+Health Care,OpenAI / ChatGPT,product,206,0,2368,27,0.0,1.14,1.05
+Health Care,Llama / Meta AI,product,206,0,2368,0,0.0,0.0,0.0
+Health Care,Apple Intelligence / Siri,product,206,0,2368,0,0.0,0.0,0.0
+Health Care,"AWS AI stack (Bedrock, Trainium, Nova...)",product,206,2,2368,55,0.97,2.32,2.21
+Health Care,"NVIDIA stack (Blackwell, Hopper, CUDA...)",product,206,0,2368,2,0.0,0.08,0.08
+Health Care,"Tesla autonomy (FSD, Optimus, robotaxi...)",product,206,0,2368,0,0.0,0.0,0.0
+Health Care,xAI / Grok,product,206,0,2368,0,0.0,0.0,0.0
+Health Care,Anthropic / Claude,product,206,0,2368,20,0.0,0.84,0.78
+Health Care,DeepSeek,product,206,0,2368,1,0.0,0.04,0.04
+Health Care,Google AI Overviews / AI Mode,product,206,0,2368,0,0.0,0.0,0.0
+Industrials,generative AI,concept,202,5,3904,352,2.48,9.02,8.69
+Industrials,AI agents,concept,202,0,3904,209,0.0,5.35,5.09
+Industrials,LLMs / foundation models,concept,202,0,3904,67,0.0,1.72,1.63
+Industrials,machine learning,concept,202,41,3904,105,20.3,2.69,3.56
+Industrials,AGI / superintelligence,concept,202,0,3904,0,0.0,0.0,0.0
+Industrials,training & inference compute,concept,202,2,3904,50,0.99,1.28,1.27
+Industrials,AI chatbots / assistants,concept,202,7,3904,19,3.47,0.49,0.63
+Industrials,Copilot,product,202,0,3904,30,0.0,0.77,0.73
+Industrials,Gemini,product,202,1,3904,3,0.5,0.08,0.1
+Industrials,OpenAI / ChatGPT,product,202,1,3904,25,0.5,0.64,0.63
+Industrials,Llama / Meta AI,product,202,0,3904,0,0.0,0.0,0.0
+Industrials,Apple Intelligence / Siri,product,202,0,3904,0,0.0,0.0,0.0
+Industrials,"AWS AI stack (Bedrock, Trainium, Nova...)",product,202,0,3904,1,0.0,0.03,0.02
+Industrials,"NVIDIA stack (Blackwell, Hopper, CUDA...)",product,202,0,3904,19,0.0,0.49,0.46
+Industrials,"Tesla autonomy (FSD, Optimus, robotaxi...)",product,202,0,3904,2,0.0,0.05,0.05
+Industrials,xAI / Grok,product,202,0,3904,0,0.0,0.0,0.0
+Industrials,Anthropic / Claude,product,202,15,3904,31,7.43,0.79,1.12
+Industrials,DeepSeek,product,202,0,3904,13,0.0,0.33,0.32
+Industrials,Google AI Overviews / AI Mode,product,202,0,3904,0,0.0,0.0,0.0
+Information Technology,generative AI,concept,1152,42,28632,2490,3.65,8.7,8.5
+Information Technology,AI agents,concept,1152,3,28632,2062,0.26,7.2,6.93
+Information Technology,LLMs / foundation models,concept,1152,0,28632,1194,0.0,4.17,4.01
+Information Technology,machine learning,concept,1152,146,28632,267,12.67,0.93,1.39
+Information Technology,AGI / superintelligence,concept,1152,0,28632,17,0.0,0.06,0.06
+Information Technology,training & inference compute,concept,1152,73,28632,1175,6.34,4.1,4.19
+Information Technology,AI chatbots / assistants,concept,1152,5,28632,254,0.43,0.89,0.87
+Information Technology,Copilot,product,1152,0,28632,219,0.0,0.76,0.74
+Information Technology,Gemini,product,1152,1,28632,58,0.09,0.2,0.2
+Information Technology,OpenAI / ChatGPT,product,1152,1,28632,398,0.09,1.39,1.34
+Information Technology,Llama / Meta AI,product,1152,1,28632,40,0.09,0.14,0.14
+Information Technology,Apple Intelligence / Siri,product,1152,0,28632,3,0.0,0.01,0.01
+Information Technology,"AWS AI stack (Bedrock, Trainium, Nova...)",product,1152,3,28632,38,0.26,0.13,0.14
+Information Technology,"NVIDIA stack (Blackwell, Hopper, CUDA...)",product,1152,33,28632,569,2.86,1.99,2.02
+Information Technology,"Tesla autonomy (FSD, Optimus, robotaxi...)",product,1152,2,28632,3,0.17,0.01,0.02
+Information Technology,xAI / Grok,product,1152,0,28632,31,0.0,0.11,0.1
+Information Technology,Anthropic / Claude,product,1152,0,28632,279,0.0,0.97,0.94
+Information Technology,DeepSeek,product,1152,0,28632,77,0.0,0.27,0.26
+Information Technology,Google AI Overviews / AI Mode,product,1152,0,28632,6,0.0,0.02,0.02
+Materials,generative AI,concept,14,5,292,21,35.71,7.19,8.5
+Materials,AI agents,concept,14,0,292,12,0.0,4.11,3.92
+Materials,LLMs / foundation models,concept,14,0,292,0,0.0,0.0,0.0
+Materials,machine learning,concept,14,0,292,8,0.0,2.74,2.61
+Materials,AGI / superintelligence,concept,14,0,292,0,0.0,0.0,0.0
+Materials,training & inference compute,concept,14,0,292,2,0.0,0.68,0.65
+Materials,AI chatbots / assistants,concept,14,0,292,0,0.0,0.0,0.0
+Materials,Copilot,product,14,0,292,0,0.0,0.0,0.0
+Materials,Gemini,product,14,0,292,0,0.0,0.0,0.0
+Materials,OpenAI / ChatGPT,product,14,0,292,1,0.0,0.34,0.33
+Materials,Llama / Meta AI,product,14,0,292,0,0.0,0.0,0.0
+Materials,Apple Intelligence / Siri,product,14,0,292,0,0.0,0.0,0.0
+Materials,"AWS AI stack (Bedrock, Trainium, Nova...)",product,14,0,292,12,0.0,4.11,3.92
+Materials,"NVIDIA stack (Blackwell, Hopper, CUDA...)",product,14,0,292,1,0.0,0.34,0.33
+Materials,"Tesla autonomy (FSD, Optimus, robotaxi...)",product,14,0,292,0,0.0,0.0,0.0
+Materials,xAI / Grok,product,14,0,292,0,0.0,0.0,0.0
+Materials,Anthropic / Claude,product,14,0,292,0,0.0,0.0,0.0
+Materials,DeepSeek,product,14,0,292,1,0.0,0.34,0.33
+Materials,Google AI Overviews / AI Mode,product,14,0,292,0,0.0,0.0,0.0
+Real Estate,generative AI,concept,45,0,1662,42,0.0,2.53,2.46
+Real Estate,AI agents,concept,45,0,1662,36,0.0,2.17,2.11
+Real Estate,LLMs / foundation models,concept,45,0,1662,41,0.0,2.47,2.4
+Real Estate,machine learning,concept,45,17,1662,37,37.78,2.23,3.16
+Real Estate,AGI / superintelligence,concept,45,0,1662,1,0.0,0.06,0.06
+Real Estate,training & inference compute,concept,45,2,1662,123,4.44,7.4,7.32
+Real Estate,AI chatbots / assistants,concept,45,2,1662,2,4.44,0.12,0.23
+Real Estate,Copilot,product,45,0,1662,3,0.0,0.18,0.18
+Real Estate,Gemini,product,45,0,1662,2,0.0,0.12,0.12
+Real Estate,OpenAI / ChatGPT,product,45,0,1662,45,0.0,2.71,2.64
+Real Estate,Llama / Meta AI,product,45,0,1662,0,0.0,0.0,0.0
+Real Estate,Apple Intelligence / Siri,product,45,0,1662,1,0.0,0.06,0.06
+Real Estate,"AWS AI stack (Bedrock, Trainium, Nova...)",product,45,1,1662,5,2.22,0.3,0.35
+Real Estate,"NVIDIA stack (Blackwell, Hopper, CUDA...)",product,45,0,1662,24,0.0,1.44,1.41
+Real Estate,"Tesla autonomy (FSD, Optimus, robotaxi...)",product,45,0,1662,0,0.0,0.0,0.0
+Real Estate,xAI / Grok,product,45,0,1662,7,0.0,0.42,0.41
+Real Estate,Anthropic / Claude,product,45,0,1662,8,0.0,0.48,0.47
+Real Estate,DeepSeek,product,45,0,1662,20,0.0,1.2,1.17
+Real Estate,Google AI Overviews / AI Mode,product,45,0,1662,1,0.0,0.06,0.06
+Utilities,generative AI,concept,13,0,413,25,0.0,6.05,5.87
+Utilities,AI agents,concept,13,0,413,2,0.0,0.48,0.47
+Utilities,LLMs / foundation models,concept,13,0,413,0,0.0,0.0,0.0
+Utilities,machine learning,concept,13,6,413,8,46.15,1.94,3.29
+Utilities,AGI / superintelligence,concept,13,0,413,1,0.0,0.24,0.23
+Utilities,training & inference compute,concept,13,0,413,9,0.0,2.18,2.11
+Utilities,AI chatbots / assistants,concept,13,0,413,0,0.0,0.0,0.0
+Utilities,Copilot,product,13,0,413,0,0.0,0.0,0.0
+Utilities,Gemini,product,13,0,413,0,0.0,0.0,0.0
+Utilities,OpenAI / ChatGPT,product,13,0,413,14,0.0,3.39,3.29
+Utilities,Llama / Meta AI,product,13,0,413,1,0.0,0.24,0.23
+Utilities,Apple Intelligence / Siri,product,13,0,413,0,0.0,0.0,0.0
+Utilities,"AWS AI stack (Bedrock, Trainium, Nova...)",product,13,3,413,0,23.08,0.0,0.7
+Utilities,"NVIDIA stack (Blackwell, Hopper, CUDA...)",product,13,0,413,0,0.0,0.0,0.0
+Utilities,"Tesla autonomy (FSD, Optimus, robotaxi...)",product,13,0,413,0,0.0,0.0,0.0
+Utilities,xAI / Grok,product,13,0,413,0,0.0,0.0,0.0
+Utilities,Anthropic / Claude,product,13,0,413,0,0.0,0.0,0.0
+Utilities,DeepSeek,product,13,0,413,11,0.0,2.66,2.58
+Utilities,Google AI Overviews / AI Mode,product,13,0,413,0,0.0,0.0,0.0
