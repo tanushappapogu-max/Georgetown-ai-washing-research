@@ -1,0 +1,341 @@
+{
+ "fig01": {
+  "sectors": {
+   "Information Technology": {
+    "firms": 72,
+    "pre": 0.471,
+    "recent": 7.63
+   },
+   "Communication Services": {
+    "firms": 17,
+    "pre": 0.129,
+    "recent": 2.275
+   },
+   "Financials": {
+    "firms": 75,
+    "pre": 0.166,
+    "recent": 2.603
+   },
+   "Real Estate": {
+    "firms": 30,
+    "pre": 0.042,
+    "recent": 1.382
+   },
+   "Consumer Discretionary": {
+    "firms": 44,
+    "pre": 0.066,
+    "recent": 1.369
+   },
+   "Industrials": {
+    "firms": 81,
+    "pre": 0.065,
+    "recent": 1.155
+   },
+   "Health Care": {
+    "firms": 60,
+    "pre": 0.09,
+    "recent": 1.077
+   },
+   "Energy": {
+    "firms": 21,
+    "pre": 0.026,
+    "recent": 0.587
+   },
+   "Consumer Staples": {
+    "firms": 33,
+    "pre": 0.026,
+    "recent": 0.492
+   },
+   "Utilities": {
+    "firms": 30,
+    "pre": 0.013,
+    "recent": 0.268
+   },
+   "Materials": {
+    "firms": 24,
+    "pre": 0.014,
+    "recent": 0.288
+   }
+  },
+  "firms": 487,
+  "firms_reaching_1pct_ever": 327,
+  "firms_reaching_1pct_before_chatgpt": 52,
+  "firms_silent_before_chatgpt": 211,
+  "of_those_mention_core_ai_in_last_4q": 176
+ },
+ "fig02": {
+  "S&P 493 tech": {
+   "real_pre": 27.3,
+   "real_2026": 95.8,
+   "any_pre": 54.2,
+   "any_2026": 97.2
+  },
+  "S&P 493 non-tech": {
+   "real_pre": 4.4,
+   "real_2026": 47.7,
+   "any_pre": 18.5,
+   "any_2026": 67.4
+  }
+ },
+ "fig03": {
+  "Information Technology": {
+   "pre": 27.3,
+   "recent": 94.4
+  },
+  "Financials": {
+   "pre": 11.8,
+   "recent": 81.7
+  },
+  "Communication Services": {
+   "pre": 6.1,
+   "recent": 80.6
+  },
+  "Real Estate": {
+   "pre": 1.9,
+   "recent": 47.1
+  },
+  "Industrials": {
+   "pre": 3.3,
+   "recent": 43.3
+  },
+  "Health Care": {
+   "pre": 5.2,
+   "recent": 42.9
+  },
+  "Consumer Discretionary": {
+   "pre": 2.9,
+   "recent": 42.6
+  },
+  "Energy": {
+   "pre": 0.7,
+   "recent": 34.9
+  },
+  "Consumer Staples": {
+   "pre": 0.5,
+   "recent": 27.6
+  },
+  "Materials": {
+   "pre": 0.6,
+   "recent": 16.7
+  },
+  "Utilities": {
+   "pre": 0.0,
+   "recent": 14.7
+  }
+ },
+ "fig04": {
+  "Mag 7": {
+   "pre_core_pct": 3.993,
+   "recent_core_pct": 15.515,
+   "halfway_quarter": "2023Q1"
+  },
+  "S&P 493 tech": {
+   "pre_core_pct": 0.47,
+   "recent_core_pct": 7.63,
+   "halfway_quarter": "2023Q2"
+  },
+  "S&P 493 non-tech": {
+   "pre_core_pct": 0.076,
+   "recent_core_pct": 1.301,
+   "halfway_quarter": "2025Q2"
+  }
+ },
+ "fig05": {
+  "tech": {
+   "Generative AI & LLMs": {
+    "peak_quarter": "2023Q1",
+    "peak": 27.0,
+    "2023": 19.9,
+    "last_4q": 7.2
+   },
+   "AI agents": {
+    "peak_quarter": "2026Q1",
+    "peak": 14.6,
+    "2023": 0.3,
+    "last_4q": 13.0
+   },
+   "Machine learning": {
+    "peak_quarter": "2021Q2",
+    "peak": 20.2,
+    "2023": 3.3,
+    "last_4q": 2.1
+   },
+   "Compute & inference": {
+    "peak_quarter": "2022Q1",
+    "peak": 6.2,
+    "2023": 3.4,
+    "last_4q": 4.1
+   },
+   "core_ai_sentences": 29873
+  },
+  "non-tech": {
+   "Generative AI & LLMs": {
+    "peak_quarter": "2023Q3",
+    "peak": 22.5,
+    "2023": 21.6,
+    "last_4q": 7.5
+   },
+   "AI agents": {
+    "peak_quarter": "2026Q1",
+    "peak": 10.6,
+    "2023": 0.8,
+    "last_4q": 10.1
+   },
+   "Machine learning": {
+    "peak_quarter": "2021Q3",
+    "peak": 28.2,
+    "2023": 8.0,
+    "last_4q": 1.8
+   },
+   "Compute & inference": {
+    "peak_quarter": "2022Q3",
+    "peak": 7.1,
+    "2023": 1.6,
+    "last_4q": 1.5
+   },
+   "core_ai_sentences": 22114
+  },
+  "generic_only_share": {
+   "non-tech_2023": 56.3,
+   "non-tech_last_4q": 72.7,
+   "tech_last_4q": 71.1
+  }
+ },
+ "fig06": {
+  "tech": {
+   "prepared_pre": 0.94,
+   "qa_pre": 0.26,
+   "prepared_recent": 12.61,
+   "qa_recent": 5.2,
+   "ratio_recent": 2.43
+  },
+  "non-tech": {
+   "prepared_pre": 0.12,
+   "qa_pre": 0.06,
+   "prepared_recent": 1.88,
+   "qa_recent": 1.12,
+   "ratio_recent": 1.69
+  }
+ },
+ "fig07": {
+  "firms": 473,
+  "share_up": 90.9,
+  "tech_up": 98.6,
+  "nontech_up": 89.6,
+  "zero_before": 210,
+  "zero_before_now_positive": 196,
+  "median_ratio_nonzero": 7.3,
+  "labelled": {
+   "BKNG": "Booking Holdings",
+   "DLR": "Digital Realty",
+   "FDS": "FactSet",
+   "EQIX": "Equinix",
+   "EBAY": "eBay Inc.",
+   "CTSH": "Cognizant",
+   "HPE": "Hewlett Packard Enterprise",
+   "NOW": "ServiceNow"
+  }
+ },
+ "fig08": {
+  "FDS": {
+   "name": "FactSet",
+   "sector": "Financials",
+   "pre": 0.05,
+   "recent": 10.09
+  },
+  "VRSK": {
+   "name": "Verisk Analytics",
+   "sector": "Industrials",
+   "pre": 0.09,
+   "recent": 9.92
+  },
+  "IQV": {
+   "name": "IQVIA",
+   "sector": "Health Care",
+   "pre": 0.39,
+   "recent": 8.89
+  },
+  "CHRW": {
+   "name": "C.H. Robinson",
+   "sector": "Industrials",
+   "pre": 0.0,
+   "recent": 8.86
+  },
+  "BKNG": {
+   "name": "Booking Holdings",
+   "sector": "Consumer Discretionary",
+   "pre": 0.05,
+   "recent": 8.58
+  },
+  "ABNB": {
+   "name": "Airbnb",
+   "sector": "Consumer Discretionary",
+   "pre": 0.0,
+   "recent": 8.34
+  },
+  "MCO": {
+   "name": "Moody's Corporation",
+   "sector": "Financials",
+   "pre": 0.27,
+   "recent": 7.76
+  },
+  "NWSA": {
+   "name": "News Corp (Class A)",
+   "sector": "Communication Services",
+   "pre": 0.04,
+   "recent": 7.42
+  },
+  "EXPE": {
+   "name": "Expedia Group",
+   "sector": "Consumer Discretionary",
+   "pre": 0.27,
+   "recent": 7.22
+  },
+  "VEEV": {
+   "name": "Veeva Systems",
+   "sector": "Health Care",
+   "pre": 0.0,
+   "recent": 7.22
+  },
+  "FIS": {
+   "name": "Fidelity National Information Services",
+   "sector": "Financials",
+   "pre": 0.12,
+   "recent": 6.89
+  },
+  "EFX": {
+   "name": "Equifax",
+   "sector": "Industrials",
+   "pre": 0.04,
+   "recent": 6.5
+  },
+  "SPGI": {
+   "name": "S&P Global",
+   "sector": "Financials",
+   "pre": 0.25,
+   "recent": 6.45
+  },
+  "EQIX": {
+   "name": "Equinix",
+   "sector": "Real Estate",
+   "pre": 0.06,
+   "recent": 6.39
+  },
+  "WTW": {
+   "name": "Willis Towers Watson",
+   "sector": "Financials",
+   "pre": 0.0,
+   "recent": 6.25
+  }
+ },
+ "fig09": {
+  "non-tech": {
+   "weak_only_share_pre": 85.6,
+   "weak_only_share_post": 46.3
+  },
+  "tech": {
+   "weak_only_share_pre": 63.3,
+   "weak_only_share_post": 19.7
+  }
+ }
+}
