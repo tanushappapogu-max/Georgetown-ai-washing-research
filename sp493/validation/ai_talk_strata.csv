@@ -1,0 +1,13 @@
+period,group,section,population,firms,sampled
+pre,tech,prepared,691,53,33
+pre,tech,qa,392,50,33
+pre,non-tech,prepared,540,145,33
+pre,non-tech,qa,569,139,33
+2023,tech,prepared,2947,63,34
+2023,tech,qa,3336,64,34
+2023,non-tech,prepared,1430,202,34
+2023,non-tech,qa,1808,204,34
+2024-26,tech,prepared,11466,70,33
+2024-26,tech,qa,10333,72,33
+2024-26,non-tech,prepared,7752,334,33
+2024-26,non-tech,qa,9519,367,33

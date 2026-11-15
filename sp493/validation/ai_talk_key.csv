@@ -1,0 +1,401 @@
+item_id,source_unit_id,ticker,calendar_year,calendar_quarter,period,group,section,source_tier,matched_terms,assigned,cell_population,cell_sample,weight
+T001,CRM_2023Q1_57,CRM,2023,1,2023,tech,prepared,fool,AI,A,2947,34,86.676
+T002,ACN_2023Q2_148,ACN,2023,2,2023,tech,prepared,secondary,AI;generative,both,2947,34,86.676
+T003,CTSH_2021Q2_401,CTSH,2021,2,pre,tech,qa,fool,AI,A,392,33,11.879
+T004,HBAN_2023Q3_124,HBAN,2023,3,2023,non-tech,prepared,secondary,named AI product,both,1430,34,42.059
+T005,HD_2023Q3_74,HD,2023,3,2023,non-tech,prepared,fool,computer vision / NLP,B,1430,34,42.059
+T006,AMT_2023Q3_58,AMT,2023,3,2023,non-tech,prepared,fool,AI,B,1430,34,42.059
+T007,HBAN_2023Q2_202,HBAN,2023,2,2023,non-tech,qa,secondary,named AI product,both,1808,34,53.176
+T008,COF_2023Q2_150,COF,2023,2,2023,non-tech,qa,fool,named AI product,both,1808,34,53.176
+T009,INTU_2021Q3_451,INTU,2021,3,pre,tech,qa,fool,AI,both,392,33,11.879
+T010,BAC_2023Q1_609,BAC,2023,1,2023,non-tech,qa,official,named AI product,A,1808,34,53.176
+T011,CVS_2026Q1_301,CVS,2026,1,2024-26,non-tech,qa,official,AI,B,9519,33,288.455
+T012,EBAY_2023Q4_77,EBAY,2023,4,2023,non-tech,prepared,secondary,AI,B,1430,34,42.059
+T013,ACN_2025Q2_133,ACN,2025,2,2024-26,tech,prepared,secondary,AI,both,11466,33,347.455
+T014,TRMB_2026Q1_462,TRMB,2026,1,2024-26,tech,qa,secondary,AI,both,10333,33,313.121
+T015,RF_2022Q4_510,RF,2022,4,2023,non-tech,qa,fool,named AI product,B,1808,34,53.176
+T016,EQIX_2024Q2_48,EQIX,2024,2,2024-26,non-tech,prepared,fool,AI,A,7752,33,234.909
+T017,SPGI_2023Q3_37,SPGI,2023,3,2023,non-tech,prepared,fool,AI,A,1430,34,42.059
+T018,ADBE_2025Q4_257,ADBE,2025,4,2024-26,tech,qa,secondary,LLM,A,10333,33,313.121
+T019,IEX_2021Q1_76,IEX,2021,1,pre,non-tech,prepared,fool,AI,B,540,33,16.364
+T020,ANET_2023Q4_268,ANET,2023,4,2023,tech,qa,fool,AI,B,3336,34,98.118
+T021,AMGN_2021Q4_908,AMGN,2021,4,pre,non-tech,prepared,secondary,AI;machine learning;named AI product,A,540,33,16.364
+T022,COHR_2022Q1_533,COHR,2022,1,pre,tech,qa,secondary,AI,B,392,33,11.879
+T023,PANW_2023Q4_170,PANW,2023,4,2023,tech,prepared,fool,AI,B,2947,34,86.676
+T024,FTV_2021Q1_37,FTV,2021,1,pre,non-tech,prepared,fool,machine learning,A,540,33,16.364
+T025,ITW_2024Q3_375,ITW,2024,3,2024-26,non-tech,qa,fool,AI,both,9519,33,288.455
+T026,DELL_2024Q1_500,DELL,2024,1,2024-26,tech,qa,official,AI,B,10333,33,313.121
+T027,GEV_2024Q4_202,GEV,2024,4,2024-26,non-tech,qa,official,AI,A,9519,33,288.455
+T028,IBM_2021Q2_51,IBM,2021,2,pre,tech,prepared,fool,AI,B,691,33,20.939
+T029,MRVL_2023Q1_254,MRVL,2023,1,2023,tech,qa,fool,AI,A,3336,34,98.118
+T030,SPGI_2023Q2_677,SPGI,2023,2,2023,non-tech,qa,fool,AI,A,1808,34,53.176
+T031,ADBE_2023Q3_300,ADBE,2023,3,2023,tech,qa,secondary,AI,A,3336,34,98.118
+T032,SMCI_2023Q4_36,SMCI,2023,4,2023,tech,prepared,secondary,AI;inference,both,2947,34,86.676
+T033,SLB_2023Q2_117,SLB,2023,2,2023,non-tech,qa,secondary,AI,A,1808,34,53.176
+T034,CDNS_2022Q2_224,CDNS,2022,2,pre,tech,qa,secondary,AI,both,392,33,11.879
+T035,P_2022Q1_236,P,2022,1,pre,tech,qa,secondary,AI,both,392,33,11.879
+T036,FDS_2025Q4_218,FDS,2025,4,2024-26,non-tech,qa,secondary,AI,A,9519,33,288.455
+T037,CDNS_2023Q2_307,CDNS,2023,2,2023,tech,qa,secondary,AI,both,3336,34,98.118
+T038,AMAT_2026Q2_47,AMAT,2026,2,2024-26,tech,prepared,secondary,AI,both,11466,33,347.455
+T039,ACN_2025Q1_416,ACN,2025,1,2024-26,tech,qa,secondary,AI;agentic,B,10333,33,313.121
+T040,NOW_2025Q2_424,NOW,2025,2,2024-26,tech,qa,secondary,AI;agentic,both,10333,33,313.121
+T041,IRM_2022Q4_44,IRM,2022,4,2023,non-tech,prepared,fool,AI;machine learning,A,1430,34,42.059
+T042,TWLO_2023Q2_103,TWLO,2023,2,2023,tech,prepared,fool,AI,B,2947,34,86.676
+T043,PLTR_2021Q3_123,PLTR,2021,3,pre,tech,prepared,fool,AI,both,691,33,20.939
+T044,ADBE_2023Q4_82,ADBE,2023,4,2023,tech,prepared,secondary,AI;generative,both,2947,34,86.676
+T045,DE_2025Q4_195,DE,2025,4,2024-26,non-tech,prepared,official,AI,B,7752,33,234.909
+T046,MSI_2022Q4_136,MSI,2022,4,2023,tech,prepared,official,AI,A,2947,34,86.676
+T047,Q_2026Q1_74,Q,2026,1,2024-26,tech,prepared,secondary,AI,B,11466,33,347.455
+T048,LDOS_2023Q4_565,LDOS,2023,4,2023,non-tech,qa,secondary,AI;autonomous driving,B,1808,34,53.176
+T049,LITE_2022Q3_468,LITE,2022,3,pre,tech,qa,secondary,AI,A,392,33,11.879
+T050,OMC_2023Q4_51,OMC,2023,4,2023,non-tech,prepared,official,GenAI/OpenAI/xAI;OpenAI/ChatGPT (any case);model (bare),A,1430,34,42.059
+T051,AXON_2024Q2_52,AXON,2024,2,2024-26,non-tech,prepared,fool,AI;LLM;ML model phrase;model (bare),both,7752,33,234.909
+T052,INTU_2021Q2_37,INTU,2021,2,pre,tech,prepared,fool,AI,both,691,33,20.939
+T053,NDAQ_2023Q1_606,NDAQ,2023,1,2023,non-tech,qa,secondary,AI,both,1808,34,53.176
+T054,NOW_2021Q1_70,NOW,2021,1,pre,tech,prepared,fool,AI,B,691,33,20.939
+T055,AVGO_2021Q3_28,AVGO,2021,3,pre,tech,prepared,fool,AI,A,691,33,20.939
+T056,LMT_2026Q1_40,LMT,2026,1,2024-26,non-tech,prepared,secondary,AI,both,7752,33,234.909
+T057,RJF_2022Q1_97,RJF,2022,1,pre,non-tech,prepared,secondary,named AI product,both,540,33,16.364
+T058,AMAT_2021Q1_441,AMAT,2021,1,pre,tech,qa,fool,AI,B,392,33,11.879
+T059,PTC_2024Q4_51,PTC,2024,4,2024-26,tech,prepared,fool,AI,B,11466,33,347.455
+T060,INTC_2023Q3_114,INTC,2023,3,2023,tech,prepared,fool,AI,A,2947,34,86.676
+T061,PTC_2021Q1_70,PTC,2021,1,pre,tech,prepared,fool,generative,A,691,33,20.939
+T062,FITB_2021Q3_49,FITB,2021,3,pre,non-tech,prepared,fool,AI,both,540,33,16.364
+T063,CRWD_2021Q2_500,CRWD,2021,2,pre,tech,qa,fool,AI,A,392,33,11.879
+T064,EXPE_2023Q3_60,EXPE,2023,3,2023,non-tech,prepared,fool,AI;machine learning,A,1430,34,42.059
+T065,ABNB_2026Q2_324,ABNB,2026,2,2024-26,non-tech,qa,official,AI,A,9519,33,288.455
+T066,AMD_2023Q2_535,AMD,2023,2,2023,tech,qa,fool,AI;generative,B,3336,34,98.118
+T067,FIS_2021Q2_90,FIS,2021,2,pre,non-tech,prepared,fool,generative,A,540,33,16.364
+T068,ADP_2025Q2_480,ADP,2025,2,2024-26,non-tech,qa,official,AI;generative,B,9519,33,288.455
+T069,SYF_2022Q1_87,SYF,2022,1,pre,non-tech,prepared,secondary,named AI product,B,540,33,16.364
+T070,BAC_2023Q1_721,BAC,2023,1,2023,non-tech,qa,official,AI,both,1808,34,53.176
+T071,STX_2021Q1_345,STX,2021,1,pre,tech,qa,fool,AI,A,392,33,11.879
+T072,RDDT_2025Q2_37,RDDT,2025,2,2024-26,non-tech,prepared,secondary,AI;model (bare),B,7752,33,234.909
+T073,HPE_2023Q3_307,HPE,2023,3,2023,tech,qa,official,AI,A,3336,34,98.118
+T074,CDW_2021Q1_447,CDW,2021,1,pre,tech,qa,fool,AI,A,392,33,11.879
+T075,HIG_2026Q2_54,HIG,2026,2,2024-26,non-tech,prepared,official,AI,B,7752,33,234.909
+T076,CB_2023Q1_261,CB,2023,1,2023,non-tech,qa,official,OpenAI/ChatGPT (any case);named AI product,A,1808,34,53.176
+T077,IT_2023Q4_292,IT,2023,4,2023,tech,qa,secondary,AI,both,3336,34,98.118
+T078,MTB_2022Q1_433,MTB,2022,1,pre,non-tech,qa,fool,named AI product,B,569,33,17.242
+T079,ORCL_2025Q1_151,ORCL,2025,1,2024-26,tech,qa,fool,named AI product,B,10333,33,313.121
+T080,TEL_2022Q3_117,TEL,2022,3,pre,tech,prepared,secondary,artificial intelligence,both,691,33,20.939
+T081,HPQ_2025Q3_37,HPQ,2025,3,2024-26,tech,prepared,official,AI,B,11466,33,347.455
+T082,RL_2025Q2_187,RL,2025,2,2024-26,non-tech,qa,secondary,AI,both,9519,33,288.455
+T083,ECHO_2024Q3_82,ECHO,2024,3,2024-26,non-tech,prepared,secondary,AI,both,7752,33,234.909
+T084,PRU_2023Q4_463,PRU,2023,4,2023,non-tech,qa,fool,AI,A,1808,34,53.176
+T085,RJF_2022Q2_254,RJF,2022,2,pre,non-tech,qa,secondary,named AI product,both,569,33,17.242
+T086,CNC_2021Q3_265,CNC,2021,3,pre,non-tech,qa,fool,artificial intelligence,A,569,33,17.242
+T087,AIZ_2025Q3_45,AIZ,2025,3,2024-26,non-tech,prepared,official,AI,B,7752,33,234.909
+T088,VRSN_2022Q4_136,VRSN,2022,4,2023,tech,qa,secondary,OpenAI/ChatGPT (any case);named AI product,both,3336,34,98.118
+T089,COHR_2022Q1_539,COHR,2022,1,pre,tech,qa,secondary,AI,A,392,33,11.879
+T090,FFIV_2026Q2_526,FFIV,2026,2,2024-26,tech,qa,secondary,AI;model (bare),B,10333,33,313.121
+T091,WDAY_2023Q3_93,WDAY,2023,3,2023,tech,prepared,fool,AI;generative,B,2947,34,86.676
+T092,NOW_2026Q1_678,NOW,2026,1,2024-26,tech,qa,secondary,AI;agent;autonomous driving,both,10333,33,313.121
+T093,QCOM_2023Q3_209,QCOM,2023,3,2023,tech,qa,fool,AI,both,3336,34,98.118
+T094,ACN_2022Q2_203,ACN,2022,2,pre,tech,qa,secondary,AI,A,392,33,11.879
+T095,ZBH_2022Q3_47,ZBH,2022,3,pre,non-tech,prepared,secondary,artificial intelligence,both,540,33,16.364
+T096,HPE_2023Q4_100,HPE,2023,4,2023,tech,prepared,official,AI,A,2947,34,86.676
+T097,LEN_2022Q3_312,LEN,2022,3,pre,non-tech,qa,fool,generative,both,569,33,17.242
+T098,DELL_2024Q4_428,DELL,2024,4,2024-26,tech,qa,official,GenAI/OpenAI/xAI,B,10333,33,313.121
+T099,DHR_2022Q1_66,DHR,2022,1,pre,non-tech,prepared,secondary,machine learning,both,540,33,16.364
+T100,AMD_2025Q3_401,AMD,2025,3,2024-26,tech,qa,official,AI,B,10333,33,313.121
+T101,SPGI_2023Q4_230,SPGI,2023,4,2023,non-tech,prepared,fool,AI;generative,B,1430,34,42.059
+T102,INTU_2025Q3_163,INTU,2025,3,2024-26,tech,qa,secondary,OpenAI/ChatGPT (any case);named AI product,B,10333,33,313.121
+T103,MCO_2023Q4_44,MCO,2023,4,2023,non-tech,prepared,secondary,AI,both,1430,34,42.059
+T104,AMAT_2021Q1_420,AMAT,2021,1,pre,tech,qa,fool,AI,both,392,33,11.879
+T105,APP_2022Q4_197,APP,2022,4,2023,non-tech,prepared,fool,AI,A,1430,34,42.059
+T106,COF_2022Q3_54,COF,2022,3,pre,non-tech,prepared,fool,named AI product,both,540,33,16.364
+T107,JBL_2023Q2_129,JBL,2023,2,2023,tech,qa,official,AI,A,3336,34,98.118
+T108,STX_2023Q4_427,STX,2023,4,2023,tech,qa,fool,AI,A,3336,34,98.118
+T109,MRVL_2023Q3_235,MRVL,2023,3,2023,tech,qa,fool,AI,both,3336,34,98.118
+T110,AKAM_2025Q1_273,AKAM,2025,1,2024-26,tech,qa,secondary,AI,A,10333,33,313.121
+T111,CHRW_2023Q2_243,CHRW,2023,2,2023,non-tech,qa,secondary,AI;generative;machine learning,B,1808,34,53.176
+T112,CVS_2023Q2_311,CVS,2023,2,2023,non-tech,qa,fool,AI,B,1808,34,53.176
+T113,CMG_2022Q1_74,CMG,2022,1,pre,non-tech,prepared,secondary,artificial intelligence;autonomous driving,A,540,33,16.364
+T114,CBRE_2025Q4_52,CBRE,2025,4,2024-26,non-tech,prepared,official,AI,B,7752,33,234.909
+T115,HBAN_2022Q2_110,HBAN,2022,2,pre,non-tech,prepared,fool,named AI product,B,540,33,16.364
+T116,BR_2026Q2_499,BR,2026,2,2024-26,non-tech,qa,secondary,AI,both,9519,33,288.455
+T117,INTU_2023Q4_366,INTU,2023,4,2023,tech,qa,fool,AI,both,3336,34,98.118
+T118,CDNS_2023Q2_70,CDNS,2023,2,2023,tech,prepared,secondary,AI,A,2947,34,86.676
+T119,BNY_2025Q1_54,BNY,2025,1,2024-26,non-tech,prepared,secondary,AI;language model;ML model phrase;model (bare),A,7752,33,234.909
+T120,AXON_2022Q4_42,AXON,2022,4,2023,non-tech,prepared,fool,AI;artificial intelligence;generative,both,1430,34,42.059
+T121,APP_2025Q2_519,APP,2025,2,2024-26,non-tech,qa,secondary,agentic,A,9519,33,288.455
+T122,ANET_2026Q2_102,ANET,2026,2,2024-26,tech,prepared,secondary,AI,both,11466,33,347.455
+T123,RCL_2024Q2_82,RCL,2024,2,2024-26,non-tech,prepared,fool,named AI product,A,7752,33,234.909
+T124,DGX_2023Q2_61,DGX,2023,2,2023,non-tech,prepared,secondary,artificial intelligence,both,1430,34,42.059
+T125,HBAN_2022Q1_449,HBAN,2022,1,pre,non-tech,qa,fool,named AI product,B,569,33,17.242
+T126,AVGO_2021Q2_353,AVGO,2021,2,pre,tech,qa,fool,machine learning,B,392,33,11.879
+T127,INTU_2025Q1_65,INTU,2025,1,2024-26,tech,prepared,secondary,AI;agent,A,11466,33,347.455
+T128,VRT_2023Q4_77,VRT,2023,4,2023,non-tech,prepared,secondary,AI,both,1430,34,42.059
+T129,FE_2022Q4_86,FE,2022,4,2023,non-tech,prepared,secondary,AI,both,1430,34,42.059
+T130,ACN_2021Q4_113,ACN,2021,4,pre,tech,prepared,fool,AI,both,691,33,20.939
+T131,WDC_2024Q2_138,WDC,2024,2,2024-26,tech,prepared,fool,AI,B,11466,33,347.455
+T132,HSIC_2023Q2_456,HSIC,2023,2,2023,non-tech,qa,secondary,AI,both,1808,34,53.176
+T133,TFC_2025Q3_555,TFC,2025,3,2024-26,non-tech,qa,secondary,AI,B,9519,33,288.455
+T134,XYL_2021Q1_270,XYL,2021,1,pre,non-tech,qa,fool,AI,both,569,33,17.242
+T135,EXC_2025Q2_111,EXC,2025,2,2024-26,non-tech,prepared,secondary,artificial intelligence,both,7752,33,234.909
+T136,J_2022Q3_82,J,2022,3,pre,non-tech,prepared,secondary,AI,B,540,33,16.364
+T137,TYL_2024Q4_237,TYL,2024,4,2024-26,tech,qa,secondary,AI,both,10333,33,313.121
+T138,BAX_2021Q1_263,BAX,2021,1,pre,non-tech,qa,fool,artificial intelligence,B,569,33,17.242
+T139,VEEV_2025Q3_72,VEEV,2025,3,2024-26,non-tech,qa,secondary,AI,both,9519,33,288.455
+T140,MDT_2022Q4_39,MDT,2022,4,2023,non-tech,prepared,fool,AI,both,1430,34,42.059
+T141,CTSH_2021Q1_83,CTSH,2021,1,pre,tech,prepared,fool,AI,A,691,33,20.939
+T142,CVS_2021Q2_100,CVS,2021,2,pre,non-tech,prepared,fool,AI,A,540,33,16.364
+T143,XYZ_2022Q2_284,XYZ,2022,2,pre,non-tech,qa,fool,machine learning;model (bare),A,569,33,17.242
+T144,AVGO_2026Q2_143,AVGO,2026,2,2024-26,tech,prepared,secondary,AI,B,11466,33,347.455
+T145,SPGI_2022Q1_429,SPGI,2022,1,pre,non-tech,qa,fool,AI;machine learning,A,569,33,17.242
+T146,HPE_2022Q1_78,HPE,2022,1,pre,tech,prepared,fool,AI;model (bare),B,691,33,20.939
+T147,IQV_2022Q2_57,IQV,2022,2,pre,non-tech,prepared,fool,computer vision / NLP,both,540,33,16.364
+T148,ABNB_2023Q2_493,ABNB,2023,2,2023,non-tech,qa,fool,AI,both,1808,34,53.176
+T149,CRM_2023Q2_462,CRM,2023,2,2023,tech,qa,fool,AI,A,3336,34,98.118
+T150,EL_2023Q3_86,EL,2023,3,2023,non-tech,prepared,official,AI,both,1430,34,42.059
+T151,RJF_2021Q2_38,RJF,2021,2,pre,non-tech,prepared,fool,named AI product,B,540,33,16.364
+T152,ADSK_2026Q1_131,ADSK,2026,1,2024-26,tech,prepared,secondary,AI;model (bare),both,11466,33,347.455
+T153,GEN_2025Q2_91,GEN,2025,2,2024-26,tech,prepared,official,AI,both,11466,33,347.455
+T154,PANW_2024Q1_591,PANW,2024,1,2024-26,tech,prepared,fool,AI,A,11466,33,347.455
+T155,MRVL_2022Q1_40,MRVL,2022,1,pre,tech,prepared,fool,AI,A,691,33,20.939
+T156,MSI_2021Q4_133,MSI,2021,4,pre,tech,prepared,official,AI,A,691,33,20.939
+T157,COHR_2021Q4_83,COHR,2021,4,pre,tech,prepared,secondary,AI,B,691,33,20.939
+T158,NOW_2026Q1_207,NOW,2026,1,2024-26,tech,prepared,secondary,AI,both,11466,33,347.455
+T159,PANW_2026Q1_198,PANW,2026,1,2024-26,tech,prepared,secondary,AI,both,11466,33,347.455
+T160,ORCL_2026Q2_318,ORCL,2026,2,2024-26,tech,qa,secondary,AI,both,10333,33,313.121
+T161,CDNS_2022Q4_326,CDNS,2022,4,2023,tech,qa,secondary,machine learning,B,3336,34,98.118
+T162,KLAC_2021Q1_225,KLAC,2021,1,pre,tech,qa,fool,AI,both,392,33,11.879
+T163,DELL_2023Q1_276,DELL,2023,1,2023,tech,qa,official,AI,B,3336,34,98.118
+T164,IBM_2022Q1_144,IBM,2022,1,pre,tech,prepared,fool,AI,B,691,33,20.939
+T165,USB_2026Q1_80,USB,2026,1,2024-26,non-tech,prepared,secondary,AI,both,7752,33,234.909
+T166,BLK_2024Q2_297,BLK,2024,2,2024-26,non-tech,qa,fool,AI,B,9519,33,288.455
+T167,NOW_2023Q1_574,NOW,2023,1,2023,tech,qa,secondary,AI;machine learning,both,3336,34,98.118
+T168,SWKS_2023Q4_208,SWKS,2023,4,2023,tech,qa,fool,AI,both,3336,34,98.118
+T169,MPWR_2023Q3_162,MPWR,2023,3,2023,tech,qa,official,AI,B,3336,34,98.118
+T170,FICO_2026Q2_331,FICO,2026,2,2024-26,tech,qa,secondary,AI,A,10333,33,313.121
+T171,YUM_2021Q4_173,YUM,2021,4,pre,non-tech,prepared,fool,AI,both,540,33,16.364
+T172,BKNG_2022Q4_213,BKNG,2022,4,2023,non-tech,qa,fool,AI,B,1808,34,53.176
+T173,WMT_2025Q3_408,WMT,2025,3,2024-26,non-tech,qa,official,AI,A,9519,33,288.455
+T174,EXPE_2021Q1_93,EXPE,2021,1,pre,non-tech,prepared,fool,AI,A,540,33,16.364
+T175,IFF_2025Q2_78,IFF,2025,2,2024-26,non-tech,prepared,secondary,generative,A,7752,33,234.909
+T176,CRWD_2021Q1_142,CRWD,2021,1,pre,tech,prepared,fool,AI;algorithm,A,691,33,20.939
+T177,FDS_2026Q2_99,FDS,2026,2,2024-26,non-tech,prepared,secondary,AI;agentic,both,7752,33,234.909
+T178,KEYS_2022Q2_46,KEYS,2022,2,pre,tech,prepared,fool,AI,B,691,33,20.939
+T179,AMD_2022Q1_527,AMD,2022,1,pre,tech,qa,fool,AI,B,392,33,11.879
+T180,DELL_2022Q1_191,DELL,2022,1,pre,tech,qa,official,AI,A,392,33,11.879
+T181,P_2023Q2_276,P,2023,2,2023,tech,prepared,secondary,AI,both,2947,34,86.676
+T182,AMGN_2021Q4_889,AMGN,2021,4,pre,non-tech,prepared,secondary,generative,both,540,33,16.364
+T183,TEL_2022Q2_38,TEL,2022,2,pre,tech,prepared,secondary,artificial intelligence,both,691,33,20.939
+T184,CSCO_2026Q2_288,CSCO,2026,2,2024-26,tech,prepared,secondary,agentic,both,11466,33,347.455
+T185,MU_2021Q3_440,MU,2021,3,pre,tech,qa,secondary,AI,both,392,33,11.879
+T186,VRSK_2025Q4_64,VRSK,2025,4,2024-26,non-tech,prepared,official,AI;agentic,A,7752,33,234.909
+T187,LDOS_2023Q3_196,LDOS,2023,3,2023,non-tech,qa,secondary,AI;algorithm,both,1808,34,53.176
+T188,NWSA_2023Q4_33,NWSA,2023,4,2023,non-tech,prepared,secondary,artificial intelligence,both,1430,34,42.059
+T189,FFIV_2025Q3_155,FFIV,2025,3,2024-26,tech,prepared,secondary,AI,A,11466,33,347.455
+T190,TRMB_2021Q3_418,TRMB,2021,3,pre,tech,qa,fool,AI,A,392,33,11.879
+T191,KO_2021Q1_85,KO,2021,1,pre,non-tech,prepared,fool,AI;machine learning,B,540,33,16.364
+T192,PTC_2021Q1_336,PTC,2021,1,pre,tech,qa,fool,generative,both,392,33,11.879
+T193,SCHW_2022Q1_169,SCHW,2022,1,pre,non-tech,prepared,secondary,named AI product,both,540,33,16.364
+T194,BKNG_2023Q2_50,BKNG,2023,2,2023,non-tech,prepared,fool,AI;machine learning;model (bare),both,1430,34,42.059
+T195,LUV_2022Q2_299,LUV,2022,2,pre,non-tech,qa,fool,training/inference compute,A,569,33,17.242
+T196,ABNB_2023Q4_130,ABNB,2023,4,2023,non-tech,qa,fool,AI,both,1808,34,53.176
+T197,SCHW_2023Q1_732,SCHW,2023,1,2023,non-tech,qa,secondary,AI,A,1808,34,53.176
+T198,ROP_2022Q2_462,ROP,2022,2,pre,tech,qa,fool,generative,both,392,33,11.879
+T199,AXON_2023Q2_58,AXON,2023,2,2023,non-tech,prepared,fool,AI;generative,A,1430,34,42.059
+T200,EXE_2026Q1_39,EXE,2026,1,2024-26,non-tech,prepared,secondary,AI,both,7752,33,234.909
+T201,FDS_2023Q4_58,FDS,2023,4,2023,non-tech,prepared,secondary,AI,A,1430,34,42.059
+T202,APH_2023Q3_205,APH,2023,3,2023,tech,qa,secondary,AI,both,3336,34,98.118
+T203,BBY_2024Q2_416,BBY,2024,2,2024-26,non-tech,qa,fool,AI,both,9519,33,288.455
+T204,ADSK_2026Q1_588,ADSK,2026,1,2024-26,tech,qa,secondary,AI,A,10333,33,313.121
+T205,JNJ_2021Q2_282,JNJ,2021,2,pre,non-tech,prepared,fool,artificial intelligence;machine learning,both,540,33,16.364
+T206,DLR_2023Q1_452,DLR,2023,1,2023,non-tech,qa,fool,AI,both,1808,34,53.176
+T207,ADP_2023Q1_544,ADP,2023,1,2023,non-tech,qa,official,AI,B,1808,34,53.176
+T208,BE_2026Q1_152,BE,2026,1,2024-26,non-tech,prepared,secondary,AI,both,7752,33,234.909
+T209,MDT_2023Q2_469,MDT,2023,2,2023,non-tech,qa,fool,AI,A,1808,34,53.176
+T210,INTU_2023Q4_169,INTU,2023,4,2023,tech,prepared,fool,AI,A,2947,34,86.676
+T211,DLR_2023Q3_303,DLR,2023,3,2023,non-tech,qa,fool,AI,B,1808,34,53.176
+T212,BKNG_2023Q2_330,BKNG,2023,2,2023,non-tech,qa,fool,AI,both,1808,34,53.176
+T213,KEYS_2022Q2_48,KEYS,2022,2,pre,tech,prepared,fool,AI,both,691,33,20.939
+T214,COF_2023Q4_199,COF,2023,4,2023,non-tech,qa,fool,named AI product,A,1808,34,53.176
+T215,CRM_2025Q2_338,CRM,2025,2,2024-26,tech,qa,secondary,agentic,both,10333,33,313.121
+T216,HPE_2023Q4_95,HPE,2023,4,2023,tech,prepared,official,AI,both,2947,34,86.676
+T217,JPM_2021Q2_599,JPM,2021,2,pre,non-tech,qa,fool,named AI product;model (bare),both,569,33,17.242
+T218,FDS_2024Q2_69,FDS,2024,2,2024-26,non-tech,prepared,secondary,AI;generative,both,7752,33,234.909
+T219,CCL_2026Q1_477,CCL,2026,1,2024-26,non-tech,qa,secondary,AI,A,9519,33,288.455
+T220,AMT_2023Q2_28,AMT,2023,2,2023,non-tech,prepared,fool,language model;model (bare),both,1430,34,42.059
+T221,P_2022Q1_516,P,2022,1,pre,tech,qa,secondary,AI,both,392,33,11.879
+T222,V_2026Q1_137,V,2026,1,2024-26,non-tech,prepared,official,AI,B,7752,33,234.909
+T223,HBAN_2022Q3_280,HBAN,2022,3,pre,non-tech,qa,secondary,named AI product,A,569,33,17.242
+T224,SLB_2021Q1_215,SLB,2021,1,pre,non-tech,qa,fool,AI,A,569,33,17.242
+T225,CRL_2021Q1_191,CRL,2021,1,pre,non-tech,qa,fool,AI,B,569,33,17.242
+T226,VMRK_2021Q4_610,VMRK,2021,4,pre,non-tech,qa,secondary,AI,B,569,33,17.242
+T227,NDSN_2023Q2_109,NDSN,2023,2,2023,non-tech,prepared,secondary,AI,B,1430,34,42.059
+T228,DLR_2021Q1_493,DLR,2021,1,pre,non-tech,qa,fool,AI,both,569,33,17.242
+T229,CTSH_2023Q4_66,CTSH,2023,4,2023,tech,prepared,secondary,AI;generative,B,2947,34,86.676
+T230,PANW_2021Q1_56,PANW,2021,1,pre,tech,prepared,fool,AI,both,691,33,20.939
+T231,SNPS_2021Q4_39,SNPS,2021,4,pre,tech,prepared,secondary,AI,B,691,33,20.939
+T232,EQIX_2023Q4_224,EQIX,2023,4,2023,non-tech,qa,fool,AI,both,1808,34,53.176
+T233,IBM_2023Q2_560,IBM,2023,2,2023,tech,qa,fool,AI,both,3336,34,98.118
+T234,TRV_2023Q2_60,TRV,2023,2,2023,non-tech,prepared,secondary,AI,B,1430,34,42.059
+T235,BRO_2026Q2_24,BRO,2026,2,2024-26,non-tech,prepared,secondary,named AI product;named AI product (any case),B,7752,33,234.909
+T236,ICE_2026Q2_295,ICE,2026,2,2024-26,non-tech,prepared,official,AI,B,7752,33,234.909
+T237,INTC_2023Q2_55,INTC,2023,2,2023,tech,prepared,fool,AI,B,2947,34,86.676
+T238,BX_2026Q1_515,BX,2026,1,2024-26,non-tech,qa,official,AI,B,9519,33,288.455
+T239,CRWD_2021Q1_244,CRWD,2021,1,pre,tech,qa,fool,machine learning,B,392,33,11.879
+T240,APTV_2025Q3_38,APTV,2025,3,2024-26,non-tech,prepared,secondary,AI,both,7752,33,234.909
+T241,SMCI_2022Q2_170,SMCI,2022,2,pre,tech,qa,secondary,AI,both,392,33,11.879
+T242,SYF_2022Q3_308,SYF,2022,3,pre,non-tech,qa,fool,named AI product,B,569,33,17.242
+T243,PTC_2024Q1_405,PTC,2024,1,2024-26,tech,qa,fool,AI,B,10333,33,313.121
+T244,KEY_2021Q2_168,KEY,2021,2,pre,non-tech,qa,fool,named AI product,B,569,33,17.242
+T245,MCO_2024Q1_314,MCO,2024,1,2024-26,non-tech,qa,secondary,AI,both,9519,33,288.455
+T246,EQIX_2023Q3_34,EQIX,2023,3,2023,non-tech,prepared,fool,AI,both,1430,34,42.059
+T247,MSCI_2024Q1_350,MSCI,2024,1,2024-26,non-tech,qa,fool,AI,A,9519,33,288.455
+T248,CIEN_2025Q4_48,CIEN,2025,4,2024-26,tech,prepared,official,AI,B,11466,33,347.455
+T249,ICE_2023Q3_42,ICE,2023,3,2023,non-tech,prepared,official,language model;model (bare),both,1430,34,42.059
+T250,TWLO_2023Q2_30,TWLO,2023,2,2023,tech,prepared,fool,AI,both,2947,34,86.676
+T251,TEL_2026Q2_162,TEL,2026,2,2024-26,tech,qa,secondary,AI,both,10333,33,313.121
+T252,COO_2021Q2_75,COO,2021,2,pre,non-tech,prepared,fool,artificial intelligence,A,540,33,16.364
+T253,FIX_2023Q4_298,FIX,2023,4,2023,non-tech,qa,secondary,artificial intelligence,both,1808,34,53.176
+T254,PTC_2021Q2_249,PTC,2021,2,pre,tech,qa,fool,AI,B,392,33,11.879
+T255,JKHY_2026Q2_66,JKHY,2026,2,2024-26,non-tech,prepared,secondary,AI,both,7752,33,234.909
+T256,CHRW_2023Q3_56,CHRW,2023,3,2023,non-tech,prepared,secondary,AI,B,1430,34,42.059
+T257,IQV_2022Q3_58,IQV,2022,3,pre,non-tech,prepared,secondary,AI;model (bare),B,540,33,16.364
+T258,SCHW_2025Q2_87,SCHW,2025,2,2024-26,non-tech,prepared,secondary,artificial intelligence,B,7752,33,234.909
+T259,MU_2026Q1_72,MU,2026,1,2024-26,tech,prepared,secondary,AI;agentic;agent,both,11466,33,347.455
+T260,VEEV_2023Q1_171,VEEV,2023,1,2023,non-tech,qa,fool,AI,B,1808,34,53.176
+T261,LOW_2025Q4_382,LOW,2025,4,2024-26,non-tech,qa,official,AI,both,9519,33,288.455
+T262,VMRK_2025Q3_126,VMRK,2025,3,2024-26,non-tech,prepared,secondary,AI,A,7752,33,234.909
+T263,SYF_2021Q4_266,SYF,2021,4,pre,non-tech,prepared,secondary,named AI product,B,540,33,16.364
+T264,EQIX_2023Q4_39,EQIX,2023,4,2023,non-tech,prepared,fool,GenAI/OpenAI/xAI,A,1430,34,42.059
+T265,ZBRA_2022Q3_86,ZBRA,2022,3,pre,tech,prepared,fool,deep learning,B,691,33,20.939
+T266,JBL_2024Q1_42,JBL,2024,1,2024-26,tech,prepared,official,artificial intelligence,A,11466,33,347.455
+T267,STLD_2025Q4_232,STLD,2025,4,2024-26,non-tech,prepared,secondary,AI,A,7752,33,234.909
+T268,DXCM_2025Q2_58,DXCM,2025,2,2024-26,non-tech,prepared,secondary,AI,A,7752,33,234.909
+T269,P_2025Q4_391,P,2025,4,2024-26,tech,qa,secondary,AI,both,10333,33,313.121
+T270,PLTR_2023Q3_204,PLTR,2023,3,2023,tech,prepared,fool,LLM,both,2947,34,86.676
+T271,FITB_2022Q3_505,FITB,2022,3,pre,non-tech,qa,secondary,named AI product,both,569,33,17.242
+T272,JPM_2021Q2_598,JPM,2021,2,pre,non-tech,qa,fool,named AI product,both,569,33,17.242
+T273,COF_2022Q3_319,COF,2022,3,pre,non-tech,qa,fool,machine learning,both,569,33,17.242
+T274,SNPS_2025Q3_34,SNPS,2025,3,2024-26,tech,prepared,secondary,AI;language model;ML model phrase;model (bare),A,11466,33,347.455
+T275,DELL_2023Q3_324,DELL,2023,3,2023,tech,qa,official,AI,both,3336,34,98.118
+T276,SYY_2021Q3_458,SYY,2021,3,pre,non-tech,qa,fool,machine learning,A,569,33,17.242
+T277,FDS_2023Q3_282,FDS,2023,3,2023,non-tech,qa,secondary,AI,both,1808,34,53.176
+T278,EIX_2022Q2_35,EIX,2022,2,pre,non-tech,prepared,secondary,machine learning,A,540,33,16.364
+T279,DVA_2022Q2_295,DVA,2022,2,pre,non-tech,qa,fool,AI;algorithm,A,569,33,17.242
+T280,QCOM_2022Q2_56,QCOM,2022,2,pre,tech,prepared,fool,AI;model (bare),A,691,33,20.939
+T281,ANET_2026Q1_43,ANET,2026,1,2024-26,tech,prepared,secondary,AI,A,11466,33,347.455
+T282,J_2023Q4_377,J,2023,4,2023,non-tech,qa,secondary,AI,B,1808,34,53.176
+T283,NDAQ_2023Q2_27,NDAQ,2023,2,2023,non-tech,prepared,secondary,AI,B,1430,34,42.059
+T284,SMCI_2023Q3_42,SMCI,2023,3,2023,tech,prepared,secondary,AI,B,2947,34,86.676
+T285,FDS_2025Q3_333,FDS,2025,3,2024-26,non-tech,qa,secondary,GenAI/OpenAI/xAI,A,9519,33,288.455
+T286,SPGI_2024Q4_366,SPGI,2024,4,2024-26,non-tech,qa,fool,AI,both,9519,33,288.455
+T287,APTV_2021Q2_127,APTV,2021,2,pre,non-tech,prepared,fool,artificial intelligence;machine learning,A,540,33,16.364
+T288,JBL_2023Q4_364,JBL,2023,4,2023,tech,qa,official,AI,B,3336,34,98.118
+T289,WDAY_2026Q2_390,WDAY,2026,2,2024-26,tech,qa,secondary,AI,A,10333,33,313.121
+T290,DVN_2021Q1_457,DVN,2021,1,pre,non-tech,qa,fool,AI,both,569,33,17.242
+T291,SPGI_2022Q1_663,SPGI,2022,1,pre,non-tech,qa,fool,AI,both,569,33,17.242
+T292,WDAY_2025Q3_38,WDAY,2025,3,2024-26,tech,prepared,secondary,AI;agent,A,11466,33,347.455
+T293,DELL_2023Q3_44,DELL,2023,3,2023,tech,prepared,official,AI,B,2947,34,86.676
+T294,RMD_2025Q3_75,RMD,2025,3,2024-26,non-tech,prepared,official,AI,A,7752,33,234.909
+T295,VST_2025Q1_152,VST,2025,1,2024-26,non-tech,qa,secondary,AI,B,9519,33,288.455
+T296,HBAN_2023Q1_121,HBAN,2023,1,2023,non-tech,prepared,secondary,named AI product,A,1430,34,42.059
+T297,SNPS_2022Q4_46,SNPS,2022,4,2023,tech,prepared,secondary,artificial intelligence,both,2947,34,86.676
+T298,CDW_2025Q4_86,CDW,2025,4,2024-26,tech,prepared,secondary,AI,A,11466,33,347.455
+T299,PANW_2026Q2_383,PANW,2026,2,2024-26,tech,qa,secondary,AI,both,10333,33,313.121
+T300,TWLO_2021Q1_376,TWLO,2021,1,pre,tech,qa,fool,chatbot,both,392,33,11.879
+T301,SNPS_2023Q3_322,SNPS,2023,3,2023,tech,qa,secondary,AI,both,3336,34,98.118
+T302,GDDY_2023Q1_384,GDDY,2023,1,2023,tech,qa,secondary,AI;generative,A,3336,34,98.118
+T303,BX_2026Q1_234,BX,2026,1,2024-26,non-tech,qa,official,AI,B,9519,33,288.455
+T304,ADBE_2025Q2_285,ADBE,2025,2,2024-26,tech,qa,secondary,AI,A,10333,33,313.121
+T305,INTU_2022Q2_164,INTU,2022,2,pre,tech,prepared,secondary,AI,A,691,33,20.939
+T306,COHR_2023Q3_173,COHR,2023,3,2023,tech,qa,fool,AI,B,3336,34,98.118
+T307,NTAP_2024Q4_399,NTAP,2024,4,2024-26,tech,qa,official,AI,both,10333,33,313.121
+T308,ZBRA_2024Q4_207,ZBRA,2024,4,2024-26,tech,qa,fool,AI,B,10333,33,313.121
+T309,NOW_2021Q2_54,NOW,2021,2,pre,tech,prepared,fool,AI,A,691,33,20.939
+T310,QCOM_2022Q2_53,QCOM,2022,2,pre,tech,prepared,fool,AI,both,691,33,20.939
+T311,LH_2026Q1_65,LH,2026,1,2024-26,non-tech,prepared,secondary,AI,A,7752,33,234.909
+T312,P_2023Q2_259,P,2023,2,2023,tech,prepared,secondary,chatbot,B,2947,34,86.676
+T313,CSCO_2024Q4_250,CSCO,2024,4,2024-26,tech,qa,fool,AI,both,10333,33,313.121
+T314,CSCO_2024Q4_178,CSCO,2024,4,2024-26,tech,qa,fool,AI,A,10333,33,313.121
+T315,INTU_2022Q4_553,INTU,2022,4,2023,tech,qa,fool,AI;generative,A,3336,34,98.118
+T316,SNPS_2022Q2_65,SNPS,2022,2,pre,tech,prepared,secondary,AI,both,691,33,20.939
+T317,EFX_2024Q2_792,EFX,2024,2,2024-26,non-tech,qa,secondary,AI,both,9519,33,288.455
+T318,MS_2021Q3_325,MS,2021,3,pre,non-tech,qa,secondary,AI,both,569,33,17.242
+T319,EQIX_2024Q3_416,EQIX,2024,3,2024-26,non-tech,qa,fool,AI,B,9519,33,288.455
+T320,INTU_2021Q1_326,INTU,2021,1,pre,tech,qa,fool,machine learning;computer vision / NLP,B,392,33,11.879
+T321,JPM_2025Q3_224,JPM,2025,3,2024-26,non-tech,qa,secondary,AI;generative,both,9519,33,288.455
+T322,MU_2023Q2_64,MU,2023,2,2023,tech,prepared,secondary,AI;model (bare),both,2947,34,86.676
+T323,HRL_2022Q1_215,HRL,2022,1,pre,non-tech,qa,secondary,AI,both,569,33,17.242
+T324,ABNB_2025Q3_411,ABNB,2025,3,2024-26,non-tech,qa,official,AI,B,9519,33,288.455
+T325,CSCO_2022Q2_86,CSCO,2022,2,pre,tech,prepared,fool,AI,both,691,33,20.939
+T326,INTU_2025Q4_39,INTU,2025,4,2024-26,tech,prepared,secondary,AI,B,11466,33,347.455
+T327,NTAP_2021Q4_428,NTAP,2021,4,pre,tech,qa,official,artificial intelligence,B,392,33,11.879
+T328,AMAT_2025Q3_142,AMAT,2025,3,2024-26,tech,qa,secondary,AI,both,10333,33,313.121
+T329,LITE_2024Q2_96,LITE,2024,2,2024-26,tech,prepared,secondary,AI,A,11466,33,347.455
+T330,PLTR_2022Q2_204,PLTR,2022,2,pre,tech,prepared,fool,AI,both,691,33,20.939
+T331,GEHC_2023Q4_163,GEHC,2023,4,2023,non-tech,prepared,secondary,AI,B,1430,34,42.059
+T332,GLW_2023Q2_131,GLW,2023,2,2023,tech,prepared,secondary,AI,both,2947,34,86.676
+T333,ANET_2023Q3_131,ANET,2023,3,2023,tech,qa,fool,AI,B,3336,34,98.118
+T334,MRVL_2023Q2_112,MRVL,2023,2,2023,tech,prepared,fool,AI,A,2947,34,86.676
+T335,NOW_2023Q4_298,NOW,2023,4,2023,tech,qa,fool,AI;generative,both,3336,34,98.118
+T336,WY_2026Q2_491,WY,2026,2,2024-26,non-tech,qa,secondary,AI,A,9519,33,288.455
+T337,ACN_2022Q2_279,ACN,2022,2,pre,tech,qa,secondary,AI,A,392,33,11.879
+T338,WDAY_2021Q3_53,WDAY,2021,3,pre,tech,prepared,fool,machine learning,A,691,33,20.939
+T339,TMUS_2026Q1_41,TMUS,2026,1,2024-26,non-tech,prepared,secondary,AI,both,7752,33,234.909
+T340,ANET_2021Q1_478,ANET,2021,1,pre,tech,qa,fool,AI,B,392,33,11.879
+T341,NOW_2023Q2_55,NOW,2023,2,2023,tech,prepared,fool,AI;generative,A,2947,34,86.676
+T342,ARES_2026Q2_544,ARES,2026,2,2024-26,non-tech,qa,secondary,AI,both,9519,33,288.455
+T343,SMCI_2022Q2_86,SMCI,2022,2,pre,tech,prepared,secondary,AI,B,691,33,20.939
+T344,TER_2022Q4_108,TER,2022,4,2023,tech,prepared,secondary,AI,A,2947,34,86.676
+T345,ZTS_2021Q3_50,ZTS,2021,3,pre,non-tech,prepared,fool,artificial intelligence,both,540,33,16.364
+T346,DHR_2026Q1_290,DHR,2026,1,2024-26,non-tech,qa,secondary,AI,both,9519,33,288.455
+T347,PAYX_2023Q4_408,PAYX,2023,4,2023,non-tech,qa,secondary,AI;model (bare),A,1808,34,53.176
+T348,CRM_2023Q2_222,CRM,2023,2,2023,tech,prepared,fool,AI,both,2947,34,86.676
+T349,AMD_2022Q1_521,AMD,2022,1,pre,tech,qa,fool,AI;inference,both,392,33,11.879
+T350,SPGI_2023Q2_415,SPGI,2023,2,2023,non-tech,qa,fool,artificial intelligence,A,1808,34,53.176
+T351,SCHW_2021Q3_432,SCHW,2021,3,pre,non-tech,qa,secondary,named AI product,B,569,33,17.242
+T352,INTU_2023Q4_79,INTU,2023,4,2023,tech,prepared,fool,AI,B,2947,34,86.676
+T353,APP_2021Q4_131,APP,2021,4,pre,non-tech,qa,fool,machine learning,A,569,33,17.242
+T354,FITB_2022Q2_381,FITB,2022,2,pre,non-tech,qa,fool,named AI product,A,569,33,17.242
+T355,CSCO_2025Q3_81,CSCO,2025,3,2024-26,tech,prepared,secondary,AI,A,11466,33,347.455
+T356,BNY_2022Q3_494,BNY,2022,3,pre,non-tech,qa,secondary,named AI product,B,569,33,17.242
+T357,GDDY_2024Q4_41,GDDY,2024,4,2024-26,tech,prepared,secondary,AI,both,11466,33,347.455
+T358,CRWD_2023Q2_19,CRWD,2023,2,2023,tech,prepared,fool,AI,B,2947,34,86.676
+T359,EFX_2025Q3_881,EFX,2025,3,2024-26,non-tech,qa,secondary,AI;model (bare),B,9519,33,288.455
+T360,AXON_2021Q4_102,AXON,2021,4,pre,non-tech,prepared,fool,generative,B,540,33,16.364
+T361,AVGO_2023Q4_41,AVGO,2023,4,2023,tech,prepared,fool,AI,both,2947,34,86.676
+T362,F_2022Q1_498,F,2022,1,pre,non-tech,qa,fool,AI,both,569,33,17.242
+T363,BR_2023Q4_462,BR,2023,4,2023,non-tech,qa,secondary,AI,B,1808,34,53.176
+T364,CRL_2025Q4_284,CRL,2025,4,2024-26,non-tech,prepared,secondary,AI,B,7752,33,234.909
+T365,AKAM_2024Q4_252,AKAM,2024,4,2024-26,tech,qa,secondary,AI,B,10333,33,313.121
+T366,WDAY_2025Q4_99,WDAY,2025,4,2024-26,tech,prepared,secondary,AI;superintelligence;agent,both,11466,33,347.455
+T367,IBM_2023Q3_68,IBM,2023,3,2023,tech,prepared,fool,AI,A,2947,34,86.676
+T368,CSGP_2025Q4_535,CSGP,2025,4,2024-26,non-tech,qa,secondary,AI;artificial intelligence,A,9519,33,288.455
+T369,MPWR_2023Q4_204,MPWR,2023,4,2023,tech,qa,secondary,AI,B,3336,34,98.118
+T370,CFG_2022Q2_76,CFG,2022,2,pre,non-tech,prepared,fool,named AI product,A,540,33,16.364
+T371,HPE_2025Q4_340,HPE,2025,4,2024-26,tech,qa,official,AI,both,10333,33,313.121
+T372,MU_2022Q1_48,MU,2022,1,pre,tech,prepared,secondary,AI,both,691,33,20.939
+T373,DDOG_2023Q3_76,DDOG,2023,3,2023,tech,prepared,fool,AI,both,2947,34,86.676
+T374,NTAP_2026Q2_40,NTAP,2026,2,2024-26,tech,prepared,official,AI,B,11466,33,347.455
+T375,DDOG_2023Q3_423,DDOG,2023,3,2023,tech,qa,fool,LLM,B,3336,34,98.118
+T376,AVGO_2023Q2_325,AVGO,2023,2,2023,tech,qa,fool,AI,both,3336,34,98.118
+T377,EQIX_2024Q3_152,EQIX,2024,3,2024-26,non-tech,prepared,fool,AI,both,7752,33,234.909
+T378,GDDY_2021Q4_64,GDDY,2021,4,pre,tech,prepared,fool,chatbot,B,691,33,20.939
+T379,AMD_2025Q1_64,AMD,2025,1,2024-26,tech,prepared,official,named AI product;named AI product (any case);inference;model (bare),both,11466,33,347.455
+T380,COST_2026Q1_239,COST,2026,1,2024-26,non-tech,qa,secondary,LLM,both,9519,33,288.455
+T381,RCL_2022Q3_69,RCL,2022,3,pre,non-tech,prepared,fool,named AI product,both,540,33,16.364
+T382,ORCL_2022Q3_152,ORCL,2022,3,pre,tech,prepared,fool,named AI product,both,691,33,20.939
+T383,AXON_2021Q4_346,AXON,2021,4,pre,non-tech,qa,fool,generative,B,569,33,17.242
+T384,TRMB_2025Q1_39,TRMB,2025,1,2024-26,tech,prepared,secondary,AI,B,11466,33,347.455
+T385,BKNG_2023Q4_75,BKNG,2023,4,2023,non-tech,prepared,fool,AI,B,1430,34,42.059
+T386,IBM_2023Q4_39,IBM,2023,4,2023,tech,prepared,fool,AI;model (bare),both,2947,34,86.676
+T387,TEL_2021Q4_480,TEL,2021,4,pre,tech,qa,secondary,artificial intelligence,B,392,33,11.879
+T388,ACN_2025Q4_138,ACN,2025,4,2024-26,tech,prepared,secondary,training/inference compute;model (bare),both,11466,33,347.455
+T389,CRM_2023Q1_594,CRM,2023,1,2023,tech,qa,fool,LLM,A,3336,34,98.118
+T390,GEN_2024Q1_36,GEN,2024,1,2024-26,tech,prepared,official,AI;generative,B,11466,33,347.455
+T391,NDAQ_2023Q3_43,NDAQ,2023,3,2023,non-tech,prepared,secondary,AI,A,1430,34,42.059
+T392,AMAT_2026Q1_200,AMAT,2026,1,2024-26,tech,qa,secondary,AI;agentic,A,10333,33,313.121
+T393,BE_2023Q4_210,BE,2023,4,2023,non-tech,qa,secondary,AI,both,1808,34,53.176
+T394,ANET_2021Q4_292,ANET,2021,4,pre,tech,qa,fool,AI,both,392,33,11.879
+T395,TEL_2025Q4_402,TEL,2025,4,2024-26,tech,qa,secondary,AI,A,10333,33,313.121
+T396,DDOG_2025Q1_394,DDOG,2025,1,2024-26,tech,qa,secondary,AI,A,10333,33,313.121
+T397,GE_2021Q1_66,GE,2021,1,pre,non-tech,prepared,fool,AI,both,540,33,16.364
+T398,CFG_2021Q1_116,CFG,2021,1,pre,non-tech,prepared,fool,named AI product,B,540,33,16.364
+T399,CRWD_2023Q3_479,CRWD,2023,3,2023,tech,qa,fool,AI,A,3336,34,98.118
+T400,MDT_2023Q1_63,MDT,2023,1,2023,non-tech,prepared,fool,AI,both,1430,34,42.059
