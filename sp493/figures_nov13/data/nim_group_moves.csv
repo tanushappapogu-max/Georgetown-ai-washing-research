@@ -1,0 +1,17 @@
+ticker,group_in_fig1,group_without_nim
+BNY,pre,mid
+CFG,pre,mid
+COF,pre,w2
+FITB,pre,w2
+HBAN,pre,w2
+JPM,pre,mid
+KEY,pre,w2
+MTB,pre,never
+NTRS,pre,w2
+PNC,mid,w2
+RF,w1,w2
+RJF,pre,w2
+SCHW,pre,w1
+SYF,pre,w2
+TFC,pre,w2
+USB,w1,mid
