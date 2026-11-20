@@ -1,0 +1,6 @@
+bucket,onset_window,firms,tech,non_tech,median_post_core_ai_share_pct
+Pre-ChatGPT,2021 Q1 to 2022 Q3,72,39,33,3.374
+Wave 1,2022 Q4 to 2023 Q2,62,22,40,2.391
+Middle joiners,2023 Q3 to 2024 Q3,53,3,50,0.762
+Wave 2,2024 Q4 to 2026 Q2,134,5,129,0.35
+Not yet regular,no onset by 2026 Q2,166,3,163,0.071
