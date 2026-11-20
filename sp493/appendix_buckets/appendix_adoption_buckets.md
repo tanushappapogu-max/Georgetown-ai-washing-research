@@ -10,6 +10,10 @@ A call treats AI as a talking point when it contains at least 3 core-AI sentence
 
 These buckets are descriptive and keyword-based. They come from a fixed dictionary, not from human judgement, and are pending the human validation of the keyword measure (the stratified 900-sentence coding sample). They describe when AI became a regular topic on a firm's calls. They do not measure what firms did with AI, whether the talk was accurate, or any causal effect of ChatGPT. "Not yet regular" does not mean a firm never mentioned AI. Onsets late in the window rest on few subsequent calls (an onset in 2026 Q2 rests on one call), so the Wave 2 and not-yet-regular groups are the least settled. Post-period core-AI share is the mean, over the firm's post-ChatGPT calls (call date on or after 2022-11-30), of core-AI sentences as a percentage of the call's sentences.
 
+## Known false positive: "NIM"
+
+The frozen dictionary's named-AI-product rule matches "NIM" (NVIDIA's inference microservices), which in bank calls almost always means net interest margin. For 16 banks, marked †, the bucket depends on these false positives; `bucket_without_nim_false_positive` (from `sp493/figures_nov13/data/nim_group_moves.csv`, written by `make_wave_table.py`) gives the bucket with NIM-only sentences dropped. The main buckets are left exactly as in Figure 1 because the filter is frozen; the NIM column is a sensitivity check.
+
 ## Summary
 
 | Bucket | Onset window | Firms | Tech | Non-tech | Median post-period core-AI share (%) |
@@ -23,7 +27,9 @@ These buckets are descriptive and keyword-based. They come from a fixed dictiona
 
 Tech = GICS Information Technology. Rows within a bucket are sorted by onset quarter, then ticker.
 
-Notes: TECH: 18 of its calls parse to zero sentences, so its bucket reflects missing measurement, not an absence of AI talk; no post-ChatGPT call measured.
+† Bucket depends on the "NIM" false positive. Without it: BNY → Middle joiners; CFG → Middle joiners; COF → Wave 2; FITB → Wave 2; HBAN → Wave 2; JPM → Middle joiners; KEY → Wave 2; MTB → Not yet regular; NTRS → Wave 2; PNC → Wave 2; RF → Wave 2; RJF → Wave 2; SCHW → Wave 1; SYF → Wave 2; TFC → Wave 2; USB → Middle joiners.
+
+Other notes: TECH: 18 of its calls parse to zero sentences, so its bucket reflects missing measurement, not an absence of AI talk; no post-ChatGPT call measured.
 
 ## Pre-ChatGPT (72 firms; onset 2021 Q1 to 2022 Q3)
 
@@ -35,15 +41,15 @@ Notes: TECH: 18 of its calls parse to zero sentences, so its bucket reflects mis
 | ANET | Arista Networks | Information Technology | tech | 2021Q1 | 9.25 |
 | APP | AppLovin | Communication Services | non-tech | 2021Q1 | 1.73 |
 | BR | Broadridge Financial Solutions | Industrials | non-tech | 2021Q1 | 1.67 |
-| CFG | Citizens Financial Group | Financials | non-tech | 2021Q1 | 1.78 |
-| COF | Capital One | Financials | non-tech | 2021Q1 | 1.71 |
+| CFG † | Citizens Financial Group | Financials | non-tech | 2021Q1 | 1.78 |
+| COF † | Capital One | Financials | non-tech | 2021Q1 | 1.71 |
 | CRWD | CrowdStrike | Information Technology | tech | 2021Q1 | 8.83 |
 | CTSH | Cognizant | Information Technology | tech | 2021Q1 | 16.52 |
 | DLR | Digital Realty | Real Estate | non-tech | 2021Q1 | 5.25 |
 | EXPE | Expedia Group | Consumer Discretionary | non-tech | 2021Q1 | 3.78 |
-| FITB | Fifth Third Bancorp | Financials | non-tech | 2021Q1 | 0.89 |
+| FITB † | Fifth Third Bancorp | Financials | non-tech | 2021Q1 | 0.89 |
 | FTV | Fortive | Industrials | non-tech | 2021Q1 | 1.16 |
-| HBAN | Huntington Bancshares | Financials | non-tech | 2021Q1 | 2.42 |
+| HBAN † | Huntington Bancshares | Financials | non-tech | 2021Q1 | 2.42 |
 | HPE | Hewlett Packard Enterprise | Information Technology | tech | 2021Q1 | 12.71 |
 | IBM | IBM | Information Technology | tech | 2021Q1 | 9.87 |
 | INTC | Intel | Information Technology | tech | 2021Q1 | 5.70 |
@@ -57,8 +63,8 @@ Notes: TECH: 18 of its calls parse to zero sentences, so its bucket reflects mis
 | PANW | Palo Alto Networks | Information Technology | tech | 2021Q1 | 8.94 |
 | PLTR | Palantir Technologies | Information Technology | tech | 2021Q1 | 8.20 |
 | PTC | PTC Inc. | Information Technology | tech | 2021Q1 | 3.99 |
-| RJF | Raymond James Financial | Financials | non-tech | 2021Q1 | 2.00 |
-| SCHW | Charles Schwab Corporation | Financials | non-tech | 2021Q1 | 2.23 |
+| RJF † | Raymond James Financial | Financials | non-tech | 2021Q1 | 2.00 |
+| SCHW † | Charles Schwab Corporation | Financials | non-tech | 2021Q1 | 2.23 |
 | SLB | Schlumberger | Energy | non-tech | 2021Q1 | 2.42 |
 | SMCI | Supermicro | Information Technology | tech | 2021Q1 | 5.06 |
 | SNPS | Synopsys | Information Technology | tech | 2021Q1 | 7.25 |
@@ -69,10 +75,10 @@ Notes: TECH: 18 of its calls parse to zero sentences, so its bucket reflects mis
 | BAC | Bank of America | Financials | non-tech | 2021Q2 | 1.51 |
 | CDNS | Cadence Design Systems | Information Technology | tech | 2021Q2 | 11.94 |
 | IQV | IQVIA | Health Care | non-tech | 2021Q2 | 3.93 |
-| JPM | JPMorgan Chase | Financials | non-tech | 2021Q2 | 0.88 |
-| KEY | KeyCorp | Financials | non-tech | 2021Q2 | 1.20 |
+| JPM † | JPMorgan Chase | Financials | non-tech | 2021Q2 | 0.88 |
+| KEY † | KeyCorp | Financials | non-tech | 2021Q2 | 1.20 |
 | NTAP | NetApp | Information Technology | tech | 2021Q2 | 7.26 |
-| SYF | Synchrony Financial | Financials | non-tech | 2021Q2 | 0.65 |
+| SYF † | Synchrony Financial | Financials | non-tech | 2021Q2 | 0.65 |
 | AMD | Advanced Micro Devices | Information Technology | tech | 2021Q3 | 9.25 |
 | AVGO | Broadcom | Information Technology | tech | 2021Q3 | 11.02 |
 | EBAY | eBay Inc. | Consumer Discretionary | non-tech | 2021Q3 | 4.43 |
@@ -93,11 +99,11 @@ Notes: TECH: 18 of its calls parse to zero sentences, so its bucket reflects mis
 | TEL | TE Connectivity | Information Technology | tech | 2022Q1 | 3.46 |
 | CRM | Salesforce | Information Technology | tech | 2022Q2 | 9.63 |
 | KEYS | Keysight Technologies | Information Technology | tech | 2022Q2 | 4.33 |
-| NTRS | Northern Trust | Financials | non-tech | 2022Q2 | 0.86 |
-| TFC | Truist Financial | Financials | non-tech | 2022Q2 | 0.69 |
-| BNY | BNY Mellon | Financials | non-tech | 2022Q3 | 2.24 |
+| NTRS † | Northern Trust | Financials | non-tech | 2022Q2 | 0.86 |
+| TFC † | Truist Financial | Financials | non-tech | 2022Q2 | 0.69 |
+| BNY † | BNY Mellon | Financials | non-tech | 2022Q3 | 2.24 |
 | FLEX | Flex Ltd. | Information Technology | tech | 2022Q3 | 1.77 |
-| MTB | M&T Bank | Financials | non-tech | 2022Q3 | 0.48 |
+| MTB † | M&T Bank | Financials | non-tech | 2022Q3 | 0.48 |
 | ORCL | Oracle Corporation | Information Technology | tech | 2022Q3 | 9.39 |
 | TWLO | Twilio | Information Technology | tech | 2022Q3 | 6.14 |
 | WDAY | Workday, Inc. | Information Technology | tech | 2022Q3 | 9.53 |
@@ -136,7 +142,7 @@ Notes: TECH: 18 of its calls parse to zero sentences, so its bucket reflects mis
 | NWSA | News Corp (Class A) | Communication Services | non-tech | 2023Q1 | 4.17 |
 | PYPL | PayPal | Financials | non-tech | 2023Q1 | 1.79 |
 | RCL | Royal Caribbean Group | Consumer Discretionary | non-tech | 2023Q1 | 0.77 |
-| RF | Regions Financial Corporation | Financials | non-tech | 2023Q1 | 0.41 |
+| RF † | Regions Financial Corporation | Financials | non-tech | 2023Q1 | 0.41 |
 | RMD | ResMed | Health Care | non-tech | 2023Q1 | 0.92 |
 | ROP | Roper Technologies | Information Technology | tech | 2023Q1 | 3.66 |
 | TRMB | Trimble Inc. | Information Technology | tech | 2023Q1 | 3.48 |
@@ -166,7 +172,7 @@ Notes: TECH: 18 of its calls parse to zero sentences, so its bucket reflects mis
 | LRCX | Lam Research | Information Technology | tech | 2023Q2 | 1.53 |
 | SWKS | Skyworks Solutions | Information Technology | tech | 2023Q2 | 1.97 |
 | TYL | Tyler Technologies | Information Technology | tech | 2023Q2 | 2.66 |
-| USB | U.S. Bancorp | Financials | non-tech | 2023Q2 | 0.70 |
+| USB † | U.S. Bancorp | Financials | non-tech | 2023Q2 | 0.70 |
 | WDC | Western Digital | Information Technology | tech | 2023Q2 | 3.00 |
 
 ## Middle joiners (53 firms; onset 2023 Q3 to 2024 Q3)
@@ -216,7 +222,7 @@ Notes: TECH: 18 of its calls parse to zero sentences, so its bucket reflects mis
 | GM | General Motors | Consumer Discretionary | non-tech | 2024Q2 | 0.34 |
 | ILMN | Illumina, Inc. | Health Care | non-tech | 2024Q2 | 0.79 |
 | NFLX | Netflix | Communication Services | non-tech | 2024Q2 | 1.06 |
-| PNC | PNC Financial Services | Financials | non-tech | 2024Q2 | 0.76 |
+| PNC † | PNC Financial Services | Financials | non-tech | 2024Q2 | 0.76 |
 | RVTY | Revvity | Health Care | non-tech | 2024Q2 | 1.71 |
 | AIZ | Assurant | Financials | non-tech | 2024Q3 | 0.72 |
 | CMG | Chipotle Mexican Grill | Consumer Discretionary | non-tech | 2024Q3 | 0.29 |

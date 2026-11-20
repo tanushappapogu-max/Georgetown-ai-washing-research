@@ -2,6 +2,7 @@
 
 Reads   sp493/figures_nov13/data/01_firm_onsets.csv   (written by sp493/figures_nov13/make_figures.py, fig1_waves)
         sp493/analysis_full/call_measures.csv           (counts only; used to re-derive the onsets as a check)
+        sp493/figures_nov13/data/nim_group_moves.csv    (banks whose bucket depends on the "NIM" false positive)
 Writes  sp493/appendix_buckets/
           appendix_adoption_buckets.csv   one row per company (company metadata and derived counts only)
           appendix_adoption_buckets.md    the same table, grouped by bucket, with the definition and methods note
@@ -22,6 +23,7 @@ Usage: python sp493/appendix_buckets/make_bucket_appendix.py [--no-verify]
 """
 import argparse
 import csv
+import re
 import sys
 from pathlib import Path
 
@@ -30,6 +32,14 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
 ONSETS = ROOT / "sp493" / "figures_nov13" / "data" / "01_firm_onsets.csv"
+NIM_MOVES = ROOT / "sp493" / "figures_nov13" / "data" / "nim_group_moves.csv"   # from make_wave_table.py
+NIM_NOTE = "bucket depends on the NIM false positive (net interest margin matched as NVIDIA NIM)"
+NIM_PARAGRAPH = (
+    "The frozen dictionary's named-AI-product rule matches \"NIM\" (NVIDIA's inference microservices), which in "
+    "bank calls almost always means net interest margin. For {n} banks, marked †, the bucket depends on these "
+    "false positives; `bucket_without_nim_false_positive` (from `sp493/figures_nov13/data/nim_group_moves.csv`, "
+    "written by `make_wave_table.py`) gives the bucket with NIM-only sentences dropped. The main buckets are left "
+    "exactly as in Figure 1 because the filter is frozen; the NIM column is a sensitivity check.")
 CALLS = ROOT / "sp493" / "analysis_full" / "call_measures.csv"
 OUT = Path(__file__).resolve().parent
 TH = 3
@@ -121,6 +131,11 @@ def tex_escape(s):
     return s
 
 
+def tex_text(s):
+    """Escape for LaTeX and render `code` spans as \\texttt."""
+    return re.sub(r"`([^`]*)`", r"\\texttt{\1}", tex_escape(s)).replace("†", r"$^\dagger$")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-verify", action="store_true", help="skip re-deriving onsets from call_measures.csv")
@@ -152,6 +167,17 @@ def main():
         note[t] = (note[t] + "; no post-ChatGPT call measured") if t in note else "no post-ChatGPT call measured"
     universe = pd.read_csv(ROOT / "sp493" / "universe.csv")
     absent = universe[~universe.ticker.isin(firms.ticker)]
+    nim = {}
+    moves = []
+    if NIM_MOVES.exists():                                  # sensitivity only; the main bucket is never changed
+        with open(NIM_MOVES, encoding="utf-8") as f:
+            moves = list(csv.DictReader(f))
+    for r in moves:
+        if r["group_in_fig1"] != firms.loc[firms.ticker == r["ticker"], "bucket"].iloc[0]:
+            sys.exit(f"nim_group_moves.csv disagrees with 01_firm_onsets.csv for {r['ticker']}")
+        nim[r["ticker"]] = r["group_without_nim"]
+    for t in nim:
+        note[t] = (note[t] + "; " if t in note else "") + NIM_NOTE
 
     table = pd.DataFrame({
         "ticker": firms.ticker,
@@ -162,6 +188,7 @@ def main():
         "bucket": firms.bucket.map(LABEL),
         "bucket_code": firms.bucket,
         "post_period_core_ai_share_pct": firms.post_mean.round(3),
+        "bucket_without_nim_false_positive": [LABEL[nim.get(t, b)] for t, b in zip(firms.ticker, firms.bucket)],
         "note": firms.ticker.map(note).fillna(""),
     })
     table.to_csv(OUT / "appendix_adoption_buckets.csv", index=False, encoding="utf-8")
@@ -183,6 +210,7 @@ def main():
           f"The other {len(absent)} ({', '.join(absent.ticker)}) have no measured calls in 2021 Q1 to 2026 Q2 and "
           f"are not in Figure 1.*", "",
           "## Definition", "", DEFINITION, "", "## Methods note", "", METHODS_NOTE, "",
+          "## Known false positive: \"NIM\"", "", NIM_PARAGRAPH.format(n=len(nim)), "",
           "## Summary", "",
           "| Bucket | Onset window | Firms | Tech | Non-tech | Median post-period core-AI share (%) |",
           "|---|---|---:|---:|---:|---:|"]
@@ -193,15 +221,20 @@ def main():
               f"{int((table.tech_or_nontech == 'non-tech').sum())} | |")
     md += ["", "Tech = GICS Information Technology. Rows within a bucket are sorted by onset quarter, then ticker.",
            ""]
-    if note:
-        md += ["Notes: " + "; ".join(f"{t}: {n}" for t, n in sorted(note.items())) + ".", ""]
+    if nim:
+        md += ["† Bucket depends on the \"NIM\" false positive. Without it: " + "; ".join(
+            f"{t} → {LABEL[b]}" for t, b in sorted(nim.items())) + ".", ""]
+    other = {t: n for t, n in note.items() if t not in nim}
+    if other:
+        md += ["Other notes: " + "; ".join(f"{t}: {n}" for t, n in sorted(other.items())) + ".", ""]
     for code, lab, window, n in BUCKETS:
         g = table[table.bucket_code == code]
         md += [f"## {lab} ({len(g)} firms; onset {window})", "",
                "| Ticker | Company | GICS sector | Tech | Onset quarter | Post-period core-AI share (%) |",
                "|---|---|---|---|---|---:|"]
         for r in g.itertuples():
-            md.append(f"| {r.ticker} | {r.company.replace('|', '/')} | {r.gics_sector} | "
+            md.append(f"| {r.ticker}{' †' if r.ticker in nim else ''} | {r.company.replace('|', '/')} | "
+                      f"{r.gics_sector} | "
                       f"{'tech' if r.tech_or_nontech == 'tech' else 'non-tech'} | {r.onset_quarter or '—'} | "
                       f"{fmt_share(r.post_period_core_ai_share_pct) or 'n/a'} |")
         md.append("")
@@ -211,8 +244,8 @@ def main():
     tex = [r"% Generated by sp493/appendix_buckets/make_bucket_appendix.py; needs \usepackage{longtable,booktabs}",
            r"\begin{longtable}{lllllr}",
            r"\caption{Companies by AI-adoption bucket. "
-           + tex_escape(DEFINITION).replace(r"`filter\_earnings\_calls.py`", r"\texttt{filter\_earnings\_calls.py}")
-           + " " + tex_escape(METHODS_NOTE)
+           + tex_text(DEFINITION) + " " + tex_text(METHODS_NOTE) + r" $^\dagger$ "
+           + tex_text(NIM_PARAGRAPH.format(n=len(nim)))
            + r"}\label{tab:adoption-buckets}\\",
            r"\toprule", r"Ticker & Company & GICS sector & Tech & Onset & Post core-AI \% \\", r"\midrule",
            r"\endfirsthead", r"\toprule", r"Ticker & Company & GICS sector & Tech & Onset & Post core-AI \% \\",
@@ -223,7 +256,8 @@ def main():
         tex.append(r"\multicolumn{6}{l}{\textit{" + tex_escape(f"{lab} ({len(g)} firms; onset {window})")
                    + r"}}\\")
         for r in g.itertuples():
-            tex.append(" & ".join([tex_escape(r.ticker), tex_escape(r.company), tex_escape(r.gics_sector),
+            tex.append(" & ".join([tex_escape(r.ticker) + (r"$^\dagger$" if r.ticker in nim else ""),
+                                   tex_escape(r.company), tex_escape(r.gics_sector),
                                    "Y" if r.tech_or_nontech == "tech" else "N",
                                    r.onset_quarter or "--", fmt_share(r.post_period_core_ai_share_pct) or "n/a"])
                        + r" \\")

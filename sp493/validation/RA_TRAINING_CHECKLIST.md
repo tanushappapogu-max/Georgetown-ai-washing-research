@@ -50,8 +50,9 @@
 ## Not part of this training
 
 - [ ] **Specificity** (vague vs. concrete) and **actuality** (future, planned or implemented) are
-      **future modules**. Do not code them, invent columns for them, or put them in `notes`. They will
-      get their own guide and a separate pilot after the `about_ai` labels are complete.
+      **future modules**. Do not code them, invent columns for them, or put them in `notes`. They have
+      their own guide and sheet (part 2, `AI_TALK_CODING_GUIDE.md`), handed out only after the
+      `about_ai` labels are complete and adjudicated.
 
 ## After coding
 

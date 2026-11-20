@@ -52,7 +52,13 @@ class CommittedAppendixTests(unittest.TestCase):
         cols = set(self.rows[0])
         self.assertFalse(cols & mba.FORBIDDEN)
         self.assertEqual(cols, {"ticker", "company", "gics_sector", "tech_or_nontech", "onset_quarter", "bucket",
-                                "bucket_code", "post_period_core_ai_share_pct", "note"})
+                                "bucket_code", "post_period_core_ai_share_pct",
+                                "bucket_without_nim_false_positive", "note"})
+
+    def test_nim_column_only_differs_for_listed_banks(self):
+        moves = {r["ticker"] for r in csv.DictReader(open(mba.NIM_MOVES, encoding="utf-8"))}
+        differ = {r["ticker"] for r in self.rows if r["bucket"] != r["bucket_without_nim_false_positive"]}
+        self.assertEqual(differ, moves)
 
     def test_matches_figure_one_source(self):
         src = pd.read_csv(mba.ONSETS, keep_default_na=False)

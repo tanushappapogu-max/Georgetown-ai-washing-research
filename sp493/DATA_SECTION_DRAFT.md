@@ -171,6 +171,15 @@ descriptive diffusion pattern. It does not identify a causal effect of ChatGPT o
 implemented. Onsets near the end of the window rest on few later calls, so Wave 2 and the
 not-yet-regular group are the least settled.
 
+**Known false positive.** The frozen core-term list includes NVIDIA's "NIM", which in bank calls
+usually means net interest margin. 16 banks owe their bucket to it; without NIM-only sentences, all
+16 move to a later bucket (`sp493/figures_nov13/data/nim_group_moves.csv`). The appendix keeps the
+Figure 1 buckets and adds the NIM-free bucket as a sensitivity column. Human coding of the
+validation sample will show how much other weak or ambiguous vocabulary contributes.
+
+The appendix table (`sp493/appendix_buckets/`) lists every firm with its bucket, onset and
+post-ChatGPT core-AI share.
+
 ### Validation sample: design and blinding
 
 Accuracy is estimated against human coders on a stratified sample of 900 sentences
@@ -235,8 +244,10 @@ Its status:
 
 - The coding sample labels whether a sentence is about AI. Tone is an optional field. It is not
   reported unless the team adopts and validates a tone protocol.
-- Specificity and actuality (future, planned, implemented) are planned extension modules. No claims
-  about them are made from the current data.
+- Specificity and actuality (future, planned, implemented) are extension modules. A separate second
+  coding task for them (400 core-AI sentences; `sp493/validation/AI_TALK_CODING_GUIDE.md`,
+  `build_ai_talk_sample.py`) is designed but not yet coded. It comes after the about-AI validation,
+  and no claims about tone, specificity or actuality are made until its labels exist and are validated.
 - Nothing here characterizes any firm's AI talk as exaggerated or insincere.
 
 ### Reproduction commands
