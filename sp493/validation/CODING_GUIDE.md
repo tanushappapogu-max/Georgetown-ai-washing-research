@@ -8,7 +8,8 @@ no need to do them all in one sitting.
 ## The task
 
 Each row is a sentence from a company's earnings call. For each one, please tell us whether the
-sentence is about artificial intelligence. There are no trick questions.
+sentence is about artificial intelligence and, if it is, what tone it takes. There are no trick
+questions.
 
 ## What's in the spreadsheet
 
@@ -26,8 +27,8 @@ answers until both files are back with us. We'd love to hear about the tricky on
 
 - **about_AI:** `1` if the sentence is about artificial intelligence, `0` if it isn't, and
   `unclear` if you really can't tell.
-- **tone (optional):** for AI sentences only, `positive`, `neutral` or `negative`. Please feel free
-  to skip this if you're short on time.
+- **tone:** for every sentence you mark `1`: `positive`, `neutral` or `negative`. Leave it blank
+  for sentences marked `0` or `unclear`.
 - **coder:** your initials, on every row (fill the first cell and copy it down).
 - **notes:** anything you'd like us to know, in a few words.
 
@@ -71,7 +72,10 @@ plans, risks or results that involve it. For example:
   did later.
 - **`unclear` is there for the genuinely hard ones.** A short note on why is really helpful.
 
-## Tone (optional, AI sentences only)
+## Tone (AI sentences only)
+
+If a sentence has both sides, go with the stronger one. If they really balance out, choose
+`neutral`.
 
 - **positive:** opportunity, benefit, growth or excitement. "AI is driving meaningful efficiency
   gains in our claims process."
