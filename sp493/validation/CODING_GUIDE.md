@@ -2,36 +2,33 @@
 
 Thank you so much for helping with this. We really appreciate your time.
 
-This guide explains what we're hoping to learn and how to mark each sentence. Most sentences take
-about 20 seconds, and there's no need to do them all in one sitting.
+This guide explains how to mark each sentence. Most sentences take about 20 seconds, and there's
+no need to do them all in one sitting.
 
-## Why we're asking
+## The task
 
-Our keyword filter flags sentences in earnings calls that seem to be about AI. Your judgment shows
-us how often the filter gets it right, and how much AI talk it misses, before and after ChatGPT.
-There are no trick questions. Many sentences will have nothing to do with AI, and that's on
-purpose: most were picked at random.
+Each row is a sentence from a company's earnings call. For each one, please tell us whether the
+sentence is about artificial intelligence. There are no trick questions.
 
 ## What's in the spreadsheet
 
-Each row of the sample file (AI_validation_sample_900.csv) has:
+Each row of your file (`validation_sample_v2_coding.csv`) has:
 
-- the company's ticker
-- the sentence to look at (`text`)
-- the sentence just before it (`previous_unit`) and just after it (`next_unit`), for context
-
-We've left out the date and the reason each sentence was picked, so your read is a fresh one.
+- an id (`sample_id`)
+- the sentence to look at (`sentence`)
+- the sentence just before it (`preceding_sentence`) and just after it (`following_sentence`), for
+  context
 
 ## What to fill in
 
-Each of you gets your own set of columns: one person fills in the `coder1_` columns and the other
-the `coder2_` columns. It helps our agreement check if you each work through the sheet on your own
-first. We'd love to hear about the tricky ones afterward.
+Each of you has your own copy of the file. Please work through it on your own, without comparing
+answers until both files are back with us. We'd love to hear about the tricky ones afterward.
 
-- **about_ai:** `1` if the sentence is about artificial intelligence, `0` if it isn't, and
+- **about_AI:** `1` if the sentence is about artificial intelligence, `0` if it isn't, and
   `unclear` if you really can't tell.
 - **tone (optional):** for AI sentences only, `positive`, `neutral` or `negative`. Please feel free
   to skip this if you're short on time.
+- **coder:** your initials, on every row (fill the first cell and copy it down).
 - **notes:** anything you'd like us to know, in a few words.
 
 ## Sentences that count as about AI
@@ -65,7 +62,7 @@ plans, risks or results that involve it. For example:
 
 - **It's the sentence that matters, not the company.** A bank talking about AI counts; a chip maker
   talking about pricing doesn't.
-- **The neighboring sentences help with words like "it" or "this."** If `text` says "it's growing
+- **The neighboring sentences help with words like "it" or "this."** If `sentence` says "it's growing
   fast" right after a sentence about the company's AI assistant, that's a `1`. A sentence doesn't
   count just because its neighbor mentions AI, though.
 - **A quick mention still counts.** "We're seeing demand across cloud, AI and 5G" is a `1`.
@@ -106,7 +103,7 @@ These are made up, just to show how we'd mark them.
 ## When you're finished
 
 Please save your copy with your initials in the file name (for example
-`sample_labels_JS.csv`) and email it back to us. Leaving the other columns as they are helps us
+`validation_sample_v2_coding_JS.csv`) and email it back to us. Leaving the other columns as they are helps us
 match your answers up. Afterward, we'll go through any sentences where the two of you differ.
 
 If anything is unclear along the way, we're always happy to help. Thank you again!

@@ -20,3 +20,4 @@ sp493/validation/sample.csv
 sp493/validation/sample_labels_*.csv
 sp493/validation/labels/
 sp493/validation/*adjudicat*.csv
+sp493/validation/validation_sample_v2_coding*.csv
