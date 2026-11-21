@@ -1,0 +1,7 @@
+wave,onset_window,firms,tech,non_tech,nov13_firms,nov13_tech,nov13_non_tech
+Before ChatGPT,onset before 2022 Q4,72,39,33,72,39,33
+First wave,2022 Q4 to 2023 Q2,62,22,40,62,22,40
+Between waves,2023 Q3 to 2024 Q3,53,3,50,53,3,50
+Second wave,2024 Q4 to 2026 Q2,134,5,129,134,5,129
+Not yet,no onset by 2026 Q2,166,3,163,166,3,163
+Total,,487,72,415,487,72,415

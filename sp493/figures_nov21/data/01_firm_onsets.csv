@@ -1,0 +1,488 @@
+ticker,company,gics_sector,tech,measured_calls,onset_quarter,wave,post_chatgpt_core_share_pct
+CTSH,Cognizant,Information Technology,1,22,2021Q1,Before ChatGPT,16.5174
+HPE,Hewlett Packard Enterprise,Information Technology,1,22,2021Q1,Before ChatGPT,12.7133
+NOW,ServiceNow,Information Technology,1,22,2021Q1,Before ChatGPT,12.0361
+ADBE,Adobe Inc.,Information Technology,1,22,2021Q1,Before ChatGPT,11.8813
+ACN,Accenture,Information Technology,1,22,2021Q1,Before ChatGPT,9.9456
+IBM,IBM,Information Technology,1,22,2021Q1,Before ChatGPT,9.8689
+ANET,Arista Networks,Information Technology,1,22,2021Q1,Before ChatGPT,9.2495
+PANW,Palo Alto Networks,Information Technology,1,22,2021Q1,Before ChatGPT,8.9433
+CRWD,CrowdStrike,Information Technology,1,22,2021Q1,Before ChatGPT,8.8298
+PLTR,Palantir Technologies,Information Technology,1,22,2021Q1,Before ChatGPT,8.1985
+SNPS,Synopsys,Information Technology,1,22,2021Q1,Before ChatGPT,7.2536
+INTU,Intuit,Information Technology,1,22,2021Q1,Before ChatGPT,6.9889
+MU,Micron Technology,Information Technology,1,22,2021Q1,Before ChatGPT,5.8235
+INTC,Intel,Information Technology,1,22,2021Q1,Before ChatGPT,5.7016
+DLR,Digital Realty,Real Estate,0,22,2021Q1,Before ChatGPT,5.2521
+SMCI,Supermicro,Information Technology,1,22,2021Q1,Before ChatGPT,5.0564
+TER,Teradyne,Information Technology,1,22,2021Q1,Before ChatGPT,4.4357
+MCO,Moody's Corporation,Financials,0,22,2021Q1,Before ChatGPT,4.4307
+P,Everpure,Information Technology,1,22,2021Q1,Before ChatGPT,4.2542
+SPGI,S&P Global,Financials,0,22,2021Q1,Before ChatGPT,3.9973
+PTC,PTC Inc.,Information Technology,1,22,2021Q1,Before ChatGPT,3.9864
+EXPE,Expedia Group,Consumer Discretionary,0,22,2021Q1,Before ChatGPT,3.932
+AMAT,Applied Materials,Information Technology,1,22,2021Q1,Before ChatGPT,3.2922
+ZBRA,Zebra Technologies,Information Technology,1,22,2021Q1,Before ChatGPT,2.7465
+SLB,Schlumberger,Energy,0,22,2021Q1,Before ChatGPT,2.4186
+HBAN,Huntington Bancshares,Financials,0,22,2021Q1,Before ChatGPT,2.416
+SCHW,Charles Schwab Corporation,Financials,0,22,2021Q1,Before ChatGPT,2.2252
+RJF,Raymond James Financial,Financials,0,22,2021Q1,Before ChatGPT,2.0054
+CFG,Citizens Financial Group,Financials,0,22,2021Q1,Before ChatGPT,1.7851
+APP,AppLovin,Communication Services,0,22,2021Q1,Before ChatGPT,1.7289
+COF,Capital One,Financials,0,22,2021Q1,Before ChatGPT,1.7109
+BR,Broadridge Financial Solutions,Industrials,0,22,2021Q1,Before ChatGPT,1.6667
+KLAC,KLA Corporation,Information Technology,1,22,2021Q1,Before ChatGPT,1.2663
+FTV,Fortive,Industrials,0,22,2021Q1,Before ChatGPT,1.1594
+FITB,Fifth Third Bancorp,Financials,0,22,2021Q1,Before ChatGPT,0.8917
+MDT,Medtronic,Health Care,0,22,2021Q1,Before ChatGPT,0.7559
+CDNS,Cadence Design Systems,Information Technology,1,22,2021Q2,Before ChatGPT,11.9347
+NTAP,NetApp,Information Technology,1,22,2021Q2,Before ChatGPT,7.4486
+IQV,IQVIA,Health Care,0,22,2021Q2,Before ChatGPT,3.9297
+ADSK,Autodesk,Information Technology,1,22,2021Q2,Before ChatGPT,3.2889
+BAC,Bank of America,Financials,0,22,2021Q2,Before ChatGPT,1.5154
+KEY,KeyCorp,Financials,0,22,2021Q2,Before ChatGPT,1.1975
+JPM,JPMorgan Chase,Financials,0,22,2021Q2,Before ChatGPT,0.8843
+SYF,Synchrony Financial,Financials,0,22,2021Q2,Before ChatGPT,0.6487
+AVGO,Broadcom,Information Technology,1,22,2021Q3,Before ChatGPT,11.0232
+AMD,Advanced Micro Devices,Information Technology,1,22,2021Q3,Before ChatGPT,9.252
+QCOM,Qualcomm,Information Technology,1,22,2021Q3,Before ChatGPT,7.9951
+EBAY,eBay Inc.,Consumer Discretionary,0,22,2021Q3,Before ChatGPT,4.4333
+PAYX,Paychex,Industrials,0,22,2021Q3,Before ChatGPT,2.3166
+WMT,Walmart,Consumer Staples,0,22,2021Q3,Before ChatGPT,1.3711
+IRM,Iron Mountain,Real Estate,0,22,2021Q3,Before ChatGPT,1.332
+MSI,Motorola Solutions,Information Technology,1,22,2021Q3,Before ChatGPT,1.077
+MRVL,Marvell Technology,Information Technology,1,22,2021Q4,Before ChatGPT,6.6436
+ADP,Automatic Data Processing,Industrials,0,22,2021Q4,Before ChatGPT,3.1006
+OMC,Omnicom Group,Communication Services,0,22,2021Q4,Before ChatGPT,2.6472
+DGX,Quest Diagnostics,Health Care,0,22,2021Q4,Before ChatGPT,1.6041
+TEL,TE Connectivity,Information Technology,1,22,2022Q1,Before ChatGPT,3.4558
+STX,Seagate Technology,Information Technology,1,22,2022Q1,Before ChatGPT,2.5596
+MPWR,Monolithic Power Systems,Information Technology,1,22,2022Q1,Before ChatGPT,2.2747
+COHR,Coherent Corp.,Information Technology,1,22,2022Q1,Before ChatGPT,2.0125
+MA,Mastercard,Financials,0,22,2022Q1,Before ChatGPT,1.6447
+BDX,Becton Dickinson,Health Care,0,22,2022Q1,Before ChatGPT,0.6778
+CRM,Salesforce,Information Technology,1,22,2022Q2,Before ChatGPT,9.6306
+KEYS,Keysight Technologies,Information Technology,1,22,2022Q2,Before ChatGPT,4.3248
+NTRS,Northern Trust,Financials,0,22,2022Q2,Before ChatGPT,0.8577
+TFC,Truist Financial,Financials,0,22,2022Q2,Before ChatGPT,0.6941
+WDAY,"Workday, Inc.",Information Technology,1,22,2022Q3,Before ChatGPT,9.5333
+ORCL,Oracle Corporation,Information Technology,1,22,2022Q3,Before ChatGPT,9.386
+TWLO,Twilio,Information Technology,1,22,2022Q3,Before ChatGPT,6.1429
+BNY,BNY Mellon,Financials,0,22,2022Q3,Before ChatGPT,2.2442
+FLEX,Flex Ltd.,Information Technology,1,22,2022Q3,Before ChatGPT,1.771
+MTB,M&T Bank,Financials,0,22,2022Q3,Before ChatGPT,0.4828
+CSCO,Cisco,Information Technology,1,22,2022Q4,First wave,7.5994
+BKNG,Booking Holdings,Consumer Discretionary,0,22,2022Q4,First wave,5.4376
+HPQ,HP Inc.,Information Technology,1,22,2022Q4,First wave,4.3398
+ABNB,Airbnb,Consumer Discretionary,0,22,2022Q4,First wave,3.7217
+AKAM,Akamai Technologies,Information Technology,1,22,2022Q4,First wave,3.7169
+VEEV,Veeva Systems,Health Care,0,22,2022Q4,First wave,3.2773
+NDAQ,"Nasdaq, Inc.",Financials,0,22,2022Q4,First wave,2.8657
+CIEN,Ciena,Information Technology,1,22,2022Q4,First wave,2.7021
+LITE,Lumentum,Information Technology,1,22,2022Q4,First wave,2.3993
+GEHC,GE HealthCare,Health Care,0,15,2022Q4,First wave,1.8083
+LDOS,Leidos,Industrials,0,22,2022Q4,First wave,1.6906
+DASH,DoorDash,Consumer Discretionary,0,22,2022Q4,First wave,1.0432
+LMT,Lockheed Martin,Industrials,0,22,2022Q4,First wave,0.9521
+ETN,Eaton Corporation,Industrials,0,22,2022Q4,First wave,0.7607
+DELL,Dell Technologies,Information Technology,1,22,2023Q1,First wave,10.8218
+DDOG,Datadog,Information Technology,1,22,2023Q1,First wave,8.6458
+GDDY,GoDaddy,Information Technology,1,22,2023Q1,First wave,4.6734
+EQIX,Equinix,Real Estate,0,22,2023Q1,First wave,4.6334
+NWSA,News Corp (Class A),Communication Services,0,22,2023Q1,First wave,4.1678
+CDW,CDW Corporation,Information Technology,1,22,2023Q1,First wave,4.1212
+VRSK,Verisk Analytics,Industrials,0,22,2023Q1,First wave,3.7752
+APH,Amphenol,Information Technology,1,22,2023Q1,First wave,3.775
+ROP,Roper Technologies,Information Technology,1,22,2023Q1,First wave,3.6618
+TRMB,Trimble Inc.,Information Technology,1,22,2023Q1,First wave,3.4806
+EFX,Equifax,Industrials,0,22,2023Q1,First wave,2.623
+IT,Gartner,Information Technology,1,22,2023Q1,First wave,2.5344
+VRT,Vertiv,Industrials,0,22,2023Q1,First wave,2.4205
+MSCI,MSCI,Financials,0,22,2023Q1,First wave,2.3818
+V,Visa Inc.,Financials,0,22,2023Q1,First wave,2.1238
+BBY,Best Buy,Consumer Discretionary,0,22,2023Q1,First wave,2.0028
+PYPL,PayPal,Financials,0,22,2023Q1,First wave,1.7957
+UBER,Uber,Industrials,0,22,2023Q1,First wave,1.7715
+XYZ,"Block, Inc.",Financials,0,22,2023Q1,First wave,1.726
+BX,Blackstone Inc.,Financials,0,22,2023Q1,First wave,1.4678
+RMD,ResMed,Health Care,0,22,2023Q1,First wave,0.972
+HOOD,Robinhood Markets,Financials,0,21,2023Q1,First wave,0.93
+RCL,Royal Caribbean Group,Consumer Discretionary,0,22,2023Q1,First wave,0.7649
+HSIC,Henry Schein,Health Care,0,22,2023Q1,First wave,0.6305
+RF,Regions Financial Corporation,Financials,0,22,2023Q1,First wave,0.413
+FFIV,"F5, Inc.",Information Technology,1,22,2023Q2,First wave,7.7746
+FDS,FactSet,Financials,0,22,2023Q2,First wave,4.7799
+GEN,Gen Digital,Information Technology,1,22,2023Q2,First wave,4.3034
+JBL,Jabil,Information Technology,1,22,2023Q2,First wave,3.8446
+CHRW,C.H. Robinson,Industrials,0,22,2023Q2,First wave,3.7844
+AXON,Axon Enterprise,Industrials,0,22,2023Q2,First wave,3.045
+WDC,Western Digital,Information Technology,1,22,2023Q2,First wave,2.996
+FTNT,Fortinet,Information Technology,1,22,2023Q2,First wave,2.9279
+TYL,Tyler Technologies,Information Technology,1,22,2023Q2,First wave,2.6568
+ICE,Intercontinental Exchange,Financials,0,22,2023Q2,First wave,2.256
+BE,Bloom Energy,Industrials,0,22,2023Q2,First wave,2.2113
+GLW,Corning Inc.,Information Technology,1,22,2023Q2,First wave,2.1168
+SWKS,Skyworks Solutions,Information Technology,1,22,2023Q2,First wave,1.9707
+AMT,American Tower,Real Estate,0,22,2023Q2,First wave,1.5733
+LRCX,Lam Research,Information Technology,1,22,2023Q2,First wave,1.5282
+BXP,"BXP, Inc.",Real Estate,0,22,2023Q2,First wave,1.4899
+JKHY,Jack Henry & Associates,Financials,0,22,2023Q2,First wave,1.4708
+BEN,Franklin Resources,Financials,0,22,2023Q2,First wave,1.1968
+USB,U.S. Bancorp,Financials,0,22,2023Q2,First wave,0.7014
+ELV,Elevance Health,Health Care,0,22,2023Q2,First wave,0.667
+CHTR,Charter Communications,Communication Services,0,22,2023Q2,First wave,0.6429
+HIG,Hartford (The),Financials,0,22,2023Q2,First wave,0.5709
+AES,AES Corporation,Utilities,0,19,2023Q2,First wave,0.4789
+ADI,Analog Devices,Information Technology,1,22,2023Q3,Between waves,2.629
+YUM,Yum! Brands,Consumer Discretionary,0,22,2023Q3,Between waves,2.2065
+DD,DuPont,Industrials,0,22,2023Q3,Between waves,2.1478
+MRSH,Marsh McLennan,Financials,0,22,2023Q3,Between waves,1.8552
+J,Jacobs Solutions,Industrials,0,22,2023Q3,Between waves,1.4838
+WSM,"Williams-Sonoma, Inc.",Consumer Discretionary,0,22,2023Q3,Between waves,1.3484
+TMUS,T-Mobile US,Communication Services,0,22,2023Q3,Between waves,1.1316
+VMRK,Vivmark Residential,Real Estate,0,21,2023Q3,Between waves,0.9686
+ARE,Alexandria Real Estate Equities,Real Estate,0,22,2023Q3,Between waves,0.7269
+ECL,Ecolab,Materials,0,22,2023Q3,Between waves,0.7144
+BLK,BlackRock,Financials,0,22,2023Q3,Between waves,0.6834
+ROK,Rockwell Automation,Industrials,0,22,2023Q3,Between waves,0.5697
+UNH,UnitedHealth Group,Health Care,0,22,2023Q4,Between waves,1.5364
+GPN,Global Payments,Financials,0,22,2023Q4,Between waves,1.3138
+FISV,Fiserv,Financials,0,22,2023Q4,Between waves,0.9719
+MCHP,Microchip Technology,Information Technology,1,21,2023Q4,Between waves,0.9679
+AJG,Arthur J. Gallagher & Co.,Financials,0,22,2023Q4,Between waves,0.7793
+MCK,McKesson,Health Care,0,22,2023Q4,Between waves,0.7434
+TGT,Target Corporation,Consumer Staples,0,22,2023Q4,Between waves,0.5621
+PWR,Quanta Services,Industrials,0,22,2023Q4,Between waves,0.4698
+RDDT,Reddit,Communication Services,0,10,2024Q1,Between waves,3.915
+VZ,Verizon,Communication Services,0,22,2024Q1,Between waves,2.3317
+ON,ON Semiconductor,Information Technology,1,22,2024Q1,Between waves,2.3092
+IBKR,Interactive Brokers,Financials,0,22,2024Q1,Between waves,1.7637
+CSGP,CoStar Group,Real Estate,0,22,2024Q1,Between waves,1.5168
+GS,Goldman Sachs,Financials,0,22,2024Q1,Between waves,0.9646
+EMR,Emerson Electric,Industrials,0,22,2024Q1,Between waves,0.8612
+BKR,Baker Hughes,Energy,0,22,2024Q1,Between waves,0.8244
+TMO,Thermo Fisher Scientific,Health Care,0,22,2024Q1,Between waves,0.7212
+T,AT&T,Communication Services,0,22,2024Q1,Between waves,0.6771
+PGR,Progressive Corporation,Financials,0,22,2024Q1,Between waves,0.6669
+CPRT,Copart,Industrials,0,22,2024Q1,Between waves,0.6266
+CEG,Constellation Energy,Utilities,0,17,2024Q1,Between waves,0.5957
+KMI,Kinder Morgan,Energy,0,22,2024Q1,Between waves,0.4922
+EME,Emcor,Industrials,0,22,2024Q1,Between waves,0.4912
+MLM,Martin Marietta Materials,Materials,0,22,2024Q1,Between waves,0.3509
+NEE,NextEra Energy,Utilities,0,22,2024Q1,Between waves,0.3498
+SYK,Stryker Corporation,Health Care,0,22,2024Q1,Between waves,0.3254
+HON,Honeywell Technologies,Industrials,0,22,2024Q1,Between waves,0.3118
+AIG,American International Group,Financials,0,22,2024Q2,Between waves,2.0365
+RVTY,Revvity,Health Care,0,22,2024Q2,Between waves,1.7069
+NFLX,Netflix,Communication Services,0,22,2024Q2,Between waves,1.0646
+ILMN,"Illumina, Inc.",Health Care,0,22,2024Q2,Between waves,0.7934
+PNC,PNC Financial Services,Financials,0,22,2024Q2,Between waves,0.7618
+GM,General Motors,Consumer Discretionary,0,22,2024Q2,Between waves,0.3377
+MS,Morgan Stanley,Financials,0,22,2024Q3,Between waves,0.8967
+AIZ,Assurant,Financials,0,22,2024Q3,Between waves,0.7171
+NI,NiSource,Utilities,0,22,2024Q3,Between waves,0.5458
+ECHO,EchoStar,Communication Services,0,21,2024Q3,Between waves,0.5089
+LHX,L3Harris,Industrials,0,22,2024Q3,Between waves,0.4338
+HCA,HCA Healthcare,Health Care,0,22,2024Q3,Between waves,0.4045
+XOM,ExxonMobil,Energy,0,22,2024Q3,Between waves,0.3478
+CMG,Chipotle Mexican Grill,Consumer Discretionary,0,22,2024Q3,Between waves,0.2909
+STT,State Street Corporation,Financials,0,22,2024Q4,Second wave,1.0847
+TROW,T. Rowe Price,Financials,0,14,2024Q4,Second wave,1.0119
+HLT,Hilton Worldwide,Consumer Discretionary,0,22,2024Q4,Second wave,0.8641
+LOW,Lowe's,Consumer Discretionary,0,22,2024Q4,Second wave,0.8578
+CL,Colgate-Palmolive,Consumer Staples,0,22,2024Q4,Second wave,0.7849
+AMP,Ameriprise Financial,Financials,0,22,2024Q4,Second wave,0.7273
+GEV,GE Vernova,Industrials,0,10,2024Q4,Second wave,0.6988
+ESS,Essex Property Trust,Real Estate,0,22,2024Q4,Second wave,0.6621
+RL,Ralph Lauren Corporation,Consumer Discretionary,0,22,2024Q4,Second wave,0.6261
+KKR,KKR & Co.,Financials,0,22,2024Q4,Second wave,0.6245
+GWW,W. W. Grainger,Industrials,0,22,2024Q4,Second wave,0.5449
+FDX,FedEx,Industrials,0,22,2024Q4,Second wave,0.5319
+JCI,Johnson Controls,Industrials,0,22,2024Q4,Second wave,0.5232
+DHR,Danaher Corporation,Health Care,0,22,2024Q4,Second wave,0.4728
+ARES,Ares Management,Financials,0,22,2024Q4,Second wave,0.42
+OXY,Occidental Petroleum,Energy,0,22,2024Q4,Second wave,0.383
+PSA,Public Storage,Real Estate,0,22,2024Q4,Second wave,0.347
+CVX,Chevron Corporation,Energy,0,22,2024Q4,Second wave,0.2058
+SNDK,Sandisk,Information Technology,1,6,2025Q1,Second wave,2.8388
+NXPI,NXP Semiconductors,Information Technology,1,22,2025Q1,Second wave,0.7213
+CRL,Charles River Laboratories,Health Care,0,22,2025Q1,Second wave,0.6284
+PCG,PG&E Corporation,Utilities,0,22,2025Q1,Second wave,0.5617
+DVN,Devon Energy,Energy,0,22,2025Q1,Second wave,0.5596
+C,Citigroup,Financials,0,22,2025Q1,Second wave,0.5198
+FIS,Fidelity National Information Services,Financials,0,22,2025Q2,Second wave,2.0602
+WTW,Willis Towers Watson,Financials,0,22,2025Q2,Second wave,1.9398
+VRSN,Verisign,Information Technology,1,22,2025Q2,Second wave,1.7285
+FICO,Fair Isaac,Information Technology,1,22,2025Q2,Second wave,1.0944
+AON,Aon plc,Financials,0,22,2025Q2,Second wave,1.0478
+SYY,Sysco,Consumer Staples,0,22,2025Q2,Second wave,0.8969
+WFC,Wells Fargo,Financials,0,22,2025Q2,Second wave,0.6933
+MAR,Marriott International,Consumer Discretionary,0,22,2025Q2,Second wave,0.6789
+CI,Cigna,Health Care,0,22,2025Q2,Second wave,0.5534
+KR,Kroger,Consumer Staples,0,22,2025Q2,Second wave,0.5241
+UHS,Universal Health Services,Health Care,0,22,2025Q2,Second wave,0.5199
+LYV,Live Nation Entertainment,Communication Services,0,22,2025Q2,Second wave,0.5179
+AMGN,Amgen,Health Care,0,22,2025Q2,Second wave,0.5178
+LH,Labcorp,Health Care,0,22,2025Q2,Second wave,0.4301
+NDSN,Nordson Corporation,Industrials,0,22,2025Q2,Second wave,0.3953
+EXR,Extra Space Storage,Real Estate,0,22,2025Q2,Second wave,0.354
+CMCSA,Comcast,Communication Services,0,22,2025Q2,Second wave,0.25
+ZBH,Zimmer Biomet,Health Care,0,22,2025Q2,Second wave,0.2266
+KIM,Kimco Realty,Real Estate,0,22,2025Q2,Second wave,0.2247
+KVUE,Kenvue,Consumer Staples,0,10,2025Q2,Second wave,0.1607
+CTAS,Cintas,Industrials,0,22,2025Q2,Second wave,0.1421
+Q,Qnity Electronics,Information Technology,1,4,2025Q3,Second wave,4.3249
+SKYD,Skydance,Communication Services,0,4,2025Q3,Second wave,2.2988
+TRV,Travelers Companies (The),Financials,0,22,2025Q3,Second wave,1.0931
+DIS,Walt Disney Company (The),Communication Services,0,22,2025Q3,Second wave,0.9403
+COIN,Coinbase,Financials,0,22,2025Q3,Second wave,0.9198
+TTWO,Take-Two Interactive,Communication Services,0,22,2025Q3,Second wave,0.717
+ISRG,Intuitive Surgical,Health Care,0,22,2025Q3,Second wave,0.5031
+TT,Trane Technologies,Industrials,0,22,2025Q3,Second wave,0.4961
+ALL,Allstate,Financials,0,22,2025Q3,Second wave,0.4942
+CB,Chubb Limited,Financials,0,22,2025Q3,Second wave,0.489
+XEL,Xcel Energy,Utilities,0,22,2025Q3,Second wave,0.457
+A,Agilent Technologies,Health Care,0,22,2025Q3,Second wave,0.4051
+AME,Ametek,Industrials,0,22,2025Q3,Second wave,0.3781
+XYL,Xylem Inc.,Industrials,0,22,2025Q3,Second wave,0.3456
+O,Realty Income,Real Estate,0,22,2025Q3,Second wave,0.3322
+CARR,Carrier Global,Industrials,0,22,2025Q3,Second wave,0.302
+CVNA,Carvana,Consumer Discretionary,0,22,2025Q3,Second wave,0.2835
+DG,Dollar General,Consumer Staples,0,22,2025Q3,Second wave,0.2569
+VLTO,Veralto,Industrials,0,12,2025Q3,Second wave,0.2562
+PPG,PPG Industries,Materials,0,22,2025Q3,Second wave,0.2433
+PRU,Prudential Financial,Financials,0,22,2025Q3,Second wave,0.1965
+ALGN,Align Technology,Health Care,0,22,2025Q3,Second wave,0.1721
+ALB,Albemarle Corporation,Materials,0,22,2025Q3,Second wave,0.1709
+COO,Cooper Companies (The),Health Care,0,22,2025Q3,Second wave,0.1531
+CPAY,Corpay,Financials,0,22,2025Q3,Second wave,0.1513
+CHD,Church & Dwight,Consumer Staples,0,22,2025Q3,Second wave,0.1442
+ODFL,Old Dominion,Industrials,0,22,2025Q3,Second wave,0.1147
+CBRE,CBRE Group,Real Estate,0,22,2025Q4,Second wave,1.0613
+CVS,CVS Health,Health Care,0,22,2025Q4,Second wave,0.6867
+AXP,American Express,Financials,0,22,2025Q4,Second wave,0.6389
+PFE,Pfizer,Health Care,0,22,2025Q4,Second wave,0.5462
+APTV,Aptiv,Consumer Discretionary,0,22,2025Q4,Second wave,0.532
+CNC,Centene Corporation,Health Care,0,22,2025Q4,Second wave,0.5143
+SOLV,Solventum,Health Care,0,9,2025Q4,Second wave,0.4604
+COST,Costco,Consumer Staples,0,22,2025Q4,Second wave,0.4144
+UDR,"UDR, Inc.",Real Estate,0,22,2025Q4,Second wave,0.3944
+CME,CME Group,Financials,0,22,2025Q4,Second wave,0.3737
+ULTA,Ulta Beauty,Consumer Discretionary,0,22,2025Q4,Second wave,0.3712
+TPL,Texas Pacific Land Corporation,Energy,0,22,2025Q4,Second wave,0.3431
+CAT,Caterpillar Inc.,Industrials,0,22,2025Q4,Second wave,0.3197
+GD,General Dynamics,Industrials,0,22,2025Q4,Second wave,0.305
+APO,Apollo Global Management,Financials,0,22,2025Q4,Second wave,0.2752
+TPR,"Tapestry, Inc.",Consumer Discretionary,0,22,2025Q4,Second wave,0.2635
+ACGL,Arch Capital Group,Financials,0,22,2025Q4,Second wave,0.2314
+PG,Procter & Gamble,Consumer Staples,0,22,2025Q4,Second wave,0.2156
+IEX,IDEX Corporation,Industrials,0,22,2025Q4,Second wave,0.2024
+AVY,Avery Dennison,Materials,0,22,2025Q4,Second wave,0.1971
+PFG,Principal Financial Group,Financials,0,22,2025Q4,Second wave,0.1921
+CCL,Carnival Corporation,Consumer Discretionary,0,22,2025Q4,Second wave,0.186
+LII,Lennox International,Industrials,0,22,2025Q4,Second wave,0.1845
+OTIS,Otis Worldwide,Industrials,0,22,2025Q4,Second wave,0.1729
+WRB,W. R. Berkley Corporation,Financials,0,22,2025Q4,Second wave,0.1678
+ERIE,Erie Indemnity,Financials,0,21,2026Q1,Second wave,0.8846
+BRO,Brown & Brown,Financials,0,22,2026Q1,Second wave,0.5021
+EIX,Edison International,Utilities,0,22,2026Q1,Second wave,0.4123
+OKE,Oneok,Energy,0,22,2026Q1,Second wave,0.3993
+IDXX,Idexx Laboratories,Health Care,0,22,2026Q1,Second wave,0.3405
+GL,Globe Life,Financials,0,22,2026Q1,Second wave,0.3369
+DVA,DaVita,Health Care,0,22,2026Q1,Second wave,0.3158
+TKO,TKO Group Holdings,Communication Services,0,12,2026Q1,Second wave,0.2602
+WM,Waste Management,Industrials,0,22,2026Q1,Second wave,0.2323
+EXE,Expand Energy,Energy,0,22,2026Q1,Second wave,0.2295
+DRI,Darden Restaurants,Consumer Discretionary,0,22,2026Q1,Second wave,0.2016
+WELL,Welltower,Real Estate,0,22,2026Q1,Second wave,0.2003
+MMM,3M,Industrials,0,22,2026Q1,Second wave,0.1637
+DXCM,Dexcom,Health Care,0,22,2026Q1,Second wave,0.156
+CPT,Camden Property Trust,Real Estate,0,22,2026Q1,Second wave,0.1528
+BAX,Baxter International,Health Care,0,22,2026Q1,Second wave,0.1405
+UNP,Union Pacific Corporation,Industrials,0,22,2026Q1,Second wave,0.1197
+HST,Host Hotels & Resorts,Real Estate,0,22,2026Q1,Second wave,0.1193
+GE,GE Aerospace,Industrials,0,22,2026Q1,Second wave,0.1052
+IVZ,Invesco,Financials,0,22,2026Q1,Second wave,0.0863
+MRK,Merck & Co.,Health Care,0,22,2026Q1,Second wave,0.0451
+EL,Estée Lauder Companies (The),Consumer Staples,0,22,2026Q2,Second wave,0.4042
+KMB,Kimberly-Clark,Consumer Staples,0,22,2026Q2,Second wave,0.2224
+CCI,Crown Castle,Real Estate,0,22,2026Q2,Second wave,0.2135
+FAST,Fastenal,Industrials,0,22,2026Q2,Second wave,0.1857
+UPS,United Parcel Service,Industrials,0,22,2026Q2,Second wave,0.1735
+MTD,Mettler Toledo,Health Care,0,22,2026Q2,Second wave,0.1626
+FANG,Diamondback Energy,Energy,0,22,2026Q2,Second wave,0.1573
+AOS,A. O. Smith,Industrials,0,22,2026Q2,Second wave,0.1486
+SO,Southern Company,Utilities,0,22,2026Q2,Second wave,0.1415
+PSX,Phillips 66,Energy,0,22,2026Q2,Second wave,0.1336
+BMY,Bristol Myers Squibb,Health Care,0,22,2026Q2,Second wave,0.1161
+ROST,Ross Stores,Consumer Discretionary,0,22,2026Q2,Second wave,0.1121
+DAL,Delta Air Lines,Industrials,0,22,2026Q2,Second wave,0.0945
+STE,Steris,Health Care,0,22,2026Q2,Second wave,0.0861
+MDLZ,Mondelez International,Consumer Staples,0,22,2026Q2,Second wave,0.0785
+WY,Weyerhaeuser,Real Estate,0,22,2026Q2,Second wave,0.0462
+L,Loews Corporation,Financials,0,22,,Not yet,0.4968
+HD,Home Depot (The),Consumer Discretionary,0,22,,Not yet,0.481
+LIN,Linde plc,Materials,0,22,,Not yet,0.4324
+MRNA,Moderna,Health Care,0,22,,Not yet,0.4006
+CBOE,Cboe Global Markets,Financials,0,21,,Not yet,0.3892
+DOW,Dow Inc.,Materials,0,22,,Not yet,0.3756
+FIX,Comfort Systems USA,Industrials,0,22,,Not yet,0.3611
+KO,Coca-Cola Company (The),Consumer Staples,0,22,,Not yet,0.3438
+DOC,Healthpeak Properties,Real Estate,0,21,,Not yet,0.3253
+SBAC,SBA Communications,Real Estate,0,22,,Not yet,0.3156
+PPL,PPL Corporation,Utilities,0,22,,Not yet,0.2807
+EOG,EOG Resources,Energy,0,22,,Not yet,0.2805
+NRG,NRG Energy,Utilities,0,22,,Not yet,0.2749
+EQT,EQT Corporation,Energy,0,22,,Not yet,0.2709
+SRE,Sempra,Utilities,0,22,,Not yet,0.2508
+KHC,Kraft Heinz,Consumer Staples,0,20,,Not yet,0.2481
+HUM,Humana,Health Care,0,22,,Not yet,0.2429
+VST,Vistra Corp .,Utilities,0,21,,Not yet,0.2364
+RTX,RTX Corporation,Industrials,0,22,,Not yet,0.2352
+HAL,Halliburton,Energy,0,22,,Not yet,0.2336
+TSCO,Tractor Supply,Consumer Discretionary,0,22,,Not yet,0.2292
+DUK,Duke Energy,Utilities,0,22,,Not yet,0.2261
+HRL,Hormel Foods,Consumer Staples,0,22,,Not yet,0.2243
+FERG,Ferguson Enterprises,Industrials,0,22,,Not yet,0.2239
+WMB,Williams Companies,Energy,0,19,,Not yet,0.2217
+FCX,Freeport-McMoRan,Materials,0,22,,Not yet,0.2109
+AFL,Aflac,Financials,0,22,,Not yet,0.2095
+PM,Philip Morris International,Consumer Staples,0,22,,Not yet,0.2008
+F,Ford Motor Company,Consumer Discretionary,0,22,,Not yet,0.1947
+HII,Huntington Ingalls Industries,Industrials,0,22,,Not yet,0.1916
+HONA,Honeywell Aerospace,Industrials,0,1,,Not yet,0.1835
+APD,Air Products,Materials,0,22,,Not yet,0.1818
+HAS,Hasbro,Consumer Discretionary,0,22,,Not yet,0.174
+SNA,Snap-on,Industrials,0,22,,Not yet,0.1729
+LEN,Lennar,Consumer Discretionary,0,22,,Not yet,0.1654
+SPG,Simon Property Group,Real Estate,0,22,,Not yet,0.1634
+GNRC,Generac,Industrials,0,22,,Not yet,0.1563
+CINF,Cincinnati Financial,Financials,0,22,,Not yet,0.1556
+SW,Smurfit Westrock,Materials,0,9,,Not yet,0.1543
+COP,ConocoPhillips,Energy,0,22,,Not yet,0.1532
+EXC,Exelon,Utilities,0,21,,Not yet,0.1509
+WEC,WEC Energy Group,Utilities,0,22,,Not yet,0.1499
+D,Dominion Energy,Utilities,0,22,,Not yet,0.1477
+WYNN,Wynn Resorts,Consumer Discretionary,0,22,,Not yet,0.1448
+BIIB,Biogen,Health Care,0,22,,Not yet,0.1431
+TRGP,Targa Resources,Energy,0,22,,Not yet,0.1411
+AEP,American Electric Power,Utilities,0,22,,Not yet,0.1357
+NOC,Northrop Grumman,Industrials,0,22,,Not yet,0.1325
+CAH,Cardinal Health,Health Care,0,22,,Not yet,0.1308
+PEG,Public Service Enterprise Group,Utilities,0,22,,Not yet,0.1299
+GRMN,Garmin,Consumer Discretionary,0,22,,Not yet,0.1291
+LULU,Lululemon Athletica,Consumer Discretionary,0,22,,Not yet,0.126
+DOV,Dover Corporation,Industrials,0,22,,Not yet,0.1246
+TDY,Teledyne Technologies,Information Technology,1,22,,Not yet,0.1233
+FE,FirstEnergy,Utilities,0,22,,Not yet,0.1217
+KDP,Keurig Dr Pepper,Consumer Staples,0,22,,Not yet,0.1216
+JBHT,J.B. Hunt,Industrials,0,22,,Not yet,0.1177
+WST,West Pharmaceutical Services,Health Care,0,22,,Not yet,0.1149
+SBUX,Starbucks,Consumer Discretionary,0,22,,Not yet,0.1138
+FSLR,First Solar,Information Technology,1,22,,Not yet,0.1072
+CRH,CRH plc,Materials,0,15,,Not yet,0.1057
+GIS,General Mills,Consumer Staples,0,22,,Not yet,0.1034
+UAL,United Airlines Holdings,Industrials,0,22,,Not yet,0.1024
+TJX,TJX Companies,Consumer Discretionary,0,22,,Not yet,0.1001
+NUE,Nucor,Materials,0,22,,Not yet,0.0988
+IFF,International Flavors & Fragrances,Materials,0,22,,Not yet,0.0986
+NEM,Newmont,Materials,0,22,,Not yet,0.0978
+URI,United Rentals,Industrials,0,22,,Not yet,0.0971
+STLD,Steel Dynamics,Materials,0,22,,Not yet,0.0971
+NSC,Norfolk Southern,Industrials,0,21,,Not yet,0.0965
+VLO,Valero Energy,Energy,0,22,,Not yet,0.0958
+FRT,Federal Realty Investment Trust,Real Estate,0,22,,Not yet,0.0952
+MO,Altria,Consumer Staples,0,22,,Not yet,0.0934
+TSN,Tyson Foods,Consumer Staples,0,22,,Not yet,0.0926
+PNR,Pentair,Industrials,0,22,,Not yet,0.089
+ZTS,Zoetis,Health Care,0,22,,Not yet,0.0868
+MGM,MGM Resorts,Consumer Discretionary,0,22,,Not yet,0.0819
+CLX,Clorox,Consumer Staples,0,22,,Not yet,0.081
+MCD,McDonald's,Consumer Discretionary,0,22,,Not yet,0.0788
+MAA,Mid-America Apartment Communities,Real Estate,0,22,,Not yet,0.0734
+ETR,Entergy,Utilities,0,22,,Not yet,0.0731
+LUV,Southwest Airlines,Industrials,0,22,,Not yet,0.0719
+DPZ,Domino's,Consumer Discretionary,0,22,,Not yet,0.0716
+PNW,Pinnacle West Capital,Utilities,0,22,,Not yet,0.0703
+FOXA,Fox Corporation (Class A),Communication Services,0,22,,Not yet,0.0699
+CASY,Casey's,Consumer Staples,0,22,,Not yet,0.068
+NCLH,Norwegian Cruise Line Holdings,Consumer Discretionary,0,22,,Not yet,0.0651
+DE,Deere & Company,Industrials,0,22,,Not yet,0.0647
+PEP,PepsiCo,Consumer Staples,0,22,,Not yet,0.0628
+INVH,Invitation Homes,Real Estate,0,22,,Not yet,0.0626
+WAT,Waters Corporation,Health Care,0,22,,Not yet,0.062
+CNP,CenterPoint Energy,Utilities,0,22,,Not yet,0.0613
+EW,Edwards Lifesciences,Health Care,0,22,,Not yet,0.0611
+ES,Eversource Energy,Utilities,0,22,,Not yet,0.0607
+CMI,Cummins,Industrials,0,22,,Not yet,0.0603
+TXT,Textron,Industrials,0,22,,Not yet,0.0553
+BSX,Boston Scientific,Health Care,0,21,,Not yet,0.0542
+PCAR,Paccar,Industrials,0,22,,Not yet,0.0517
+EVRG,Evergy,Utilities,0,22,,Not yet,0.0503
+LNT,Alliant Energy,Utilities,0,22,,Not yet,0.047
+ABT,Abbott Laboratories,Health Care,0,22,,Not yet,0.0462
+COR,Cencora,Health Care,0,22,,Not yet,0.0443
+ADM,Archer Daniels Midland,Consumer Staples,0,22,,Not yet,0.0434
+PH,Parker Hannifin,Industrials,0,22,,Not yet,0.0425
+JNJ,Johnson & Johnson,Health Care,0,22,,Not yet,0.0409
+BALL,Ball Corporation,Materials,0,22,,Not yet,0.0382
+GPC,Genuine Parts Company,Consumer Discretionary,0,22,,Not yet,0.0382
+LLY,Lilly (Eli),Health Care,0,22,,Not yet,0.0345
+AWK,American Water Works,Utilities,0,21,,Not yet,0.0343
+ALLE,Allegion,Industrials,0,22,,Not yet,0.0342
+CMS,CMS Energy,Utilities,0,22,,Not yet,0.0317
+HUBB,Hubbell Incorporated,Industrials,0,22,,Not yet,0.0303
+SHW,Sherwin-Williams,Materials,0,22,,Not yet,0.0301
+ITW,Illinois Tool Works,Industrials,0,22,,Not yet,0.0292
+VTR,Ventas,Real Estate,0,22,,Not yet,0.0291
+LYB,LyondellBasell,Materials,0,22,,Not yet,0.0277
+DECK,Deckers Brands,Consumer Discretionary,0,22,,Not yet,0.0265
+CF,CF Industries,Materials,0,22,,Not yet,0.0264
+PODD,Insulet Corporation,Health Care,0,22,,Not yet,0.0254
+WAB,Wabtec,Industrials,0,22,,Not yet,0.0252
+TXN,Texas Instruments,Information Technology,1,22,,Not yet,0.025
+ATO,Atmos Energy,Utilities,0,22,,Not yet,0.0248
+PLD,Prologis,Real Estate,0,22,,Not yet,0.0248
+IR,Ingersoll Rand,Industrials,0,22,,Not yet,0.0245
+INCY,Incyte,Health Care,0,22,,Not yet,0.0226
+ABBV,AbbVie,Health Care,0,22,,Not yet,0.0224
+LVS,Las Vegas Sands,Consumer Discretionary,0,22,,Not yet,0.0223
+MKC,McCormick & Company,Consumer Staples,0,22,,Not yet,0.0208
+MAS,Masco,Industrials,0,22,,Not yet,0.0208
+DHI,D. R. Horton,Consumer Discretionary,0,22,,Not yet,0.0197
+VMC,Vulcan Materials Company,Materials,0,22,,Not yet,0.0175
+HSY,Hershey Company (The),Consumer Staples,0,20,,Not yet,0.017
+REG,Regency Centers,Real Estate,0,22,,Not yet,0.0165
+SJM,J.M. Smucker Company (The),Consumer Staples,0,22,,Not yet,0.0153
+SWK,Stanley Black & Decker,Industrials,0,22,,Not yet,0.0147
+REGN,Regeneron Pharmaceuticals,Health Care,0,22,,Not yet,0.0143
+CSX,CSX Corporation,Industrials,0,22,,Not yet,0.0143
+AEE,Ameren,Utilities,0,22,,Not yet,0.0139
+BF.B,Brown–Forman,Consumer Staples,0,22,,Not yet,0.0134
+GILD,Gilead Sciences,Health Care,0,22,,Not yet,0.0127
+BA,Boeing,Industrials,0,22,,Not yet,0.0127
+TDG,TransDigm Group,Industrials,0,22,,Not yet,0.0126
+DLTR,Dollar Tree,Consumer Staples,0,22,,Not yet,0.0118
+APA,APA Corporation,Energy,0,22,,Not yet,0.0117
+MPC,Marathon Petroleum,Energy,0,22,,Not yet,0.0112
+AMCR,Amcor,Materials,0,22,,Not yet,0.0
+AZO,AutoZone,Consumer Discretionary,0,22,,Not yet,0.0
+BG,Bunge Global,Consumer Staples,0,22,,Not yet,0.0
+DTE,DTE Energy,Utilities,0,22,,Not yet,0.0
+EG,Everest Group,Financials,0,22,,Not yet,0.0
+HWM,Howmet Aerospace,Industrials,0,22,,Not yet,0.0
+IP,International Paper,Materials,0,22,,Not yet,0.0
+MET,MetLife,Financials,0,22,,Not yet,0.0
+MNST,Monster Beverage,Consumer Staples,0,22,,Not yet,0.0
+MOS,Mosaic Company (The),Materials,0,22,,Not yet,0.0
+NKE,"Nike, Inc.",Consumer Discretionary,0,22,,Not yet,0.0
+ORLY,O'Reilly Automotive,Consumer Discretionary,0,22,,Not yet,0.0
+PHM,PulteGroup,Consumer Discretionary,0,22,,Not yet,0.0
+PKG,Packaging Corporation of America,Materials,0,22,,Not yet,0.0
+ROL,"Rollins, Inc.",Industrials,0,22,,Not yet,0.0
+RSG,Republic Services,Industrials,0,22,,Not yet,0.0
+STZ,Constellation Brands,Consumer Staples,0,22,,Not yet,0.0
+VICI,Vici Properties,Real Estate,0,22,,Not yet,0.0
+VRTX,Vertex Pharmaceuticals,Health Care,0,22,,Not yet,0.0
+VTRS,Viatris,Health Care,0,22,,Not yet,0.0
+TECH,Bio-Techne,Health Care,0,3,,Not yet,
