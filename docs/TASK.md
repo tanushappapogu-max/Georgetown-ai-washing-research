@@ -1,6 +1,6 @@
 # Tanush: task list for tonight (2026-11-05)
 
-Read `README_TANUSH.md` first (10 minutes) for the background. This file is only the to-do list.
+Read `docs/README_TANUSH.md` first (10 minutes) for the background. This file is only the to-do list.
 
 Work on the `sp493-full-coverage` branch. Part A is for you to do by hand. Part B is for Claude Code: paste the
 prompt into Claude Code from the repo root. The order below is the order that helps most; you don't have to finish everything.
@@ -221,7 +221,7 @@ We transcribed 34 official recordings with Whisper. A human spot check makes the
       `archive/` if unsure.
 
 ### A11. Methods write-up (1–2 hours, can run alongside B jobs)
-Draft the "Data" section of the paper in `sp493/DATA_SECTION_DRAFT.md`, using the ledger files. Cover:
+Draft the "Data" section of the paper in `sp493/docs/DATA_SECTION_DRAFT.md`, using the ledger files. Cover:
 - [ ] The sample: 493 firms × 22 quarters, eligibility (pre-IPO, not yet public, firms that hold no call).
 - [ ] The source hierarchy (official > official audio transcribed by machine > secondary verbatim), and the fact
       that most secondary text comes from Quartr.
@@ -242,7 +242,7 @@ Run each from the repo root in Claude Code. After **each** prompt that changes d
 > sp493-full-coverage. Don't force-push.
 
 ### B1. Ingest manually obtained transcripts (after A3/A5/A6)
-> Read README_TANUSH.md and TASK.md. Write sp493/full_coverage/ingest_manual.py. It reads
+> Read docs/README_TANUSH.md and docs/TASK.md. Write sp493/full_coverage/ingest_manual.py. It reads
 > sp493/full_coverage/manual_inbox/manual_log.csv and, for each row:
 > - extracts the text of the PDF/text file, wording unmodified;
 > - writes it to the right raw folder with the standard header (official_text for company documents,
@@ -281,7 +281,7 @@ Run each from the repo root in Claude Code. After **each** prompt that changes d
 > Fix defects the same way as the SYK ROIC case, then rebuild and validate.
 
 ### B4. Run the AI-washing measure on the full corpus (the main research step; needs the secondary folder)
-> Read README.md, sp493/ISEF_RESEARCH_PLAN_AND_AI_STATEMENT.md, sp493/METHODS_FACTS.md and filter_earnings_calls.py
+> Read README.md, sp493/docs/ISEF_RESEARCH_PLAN_AND_AI_STATEMENT.md, docs/METHODS_FACTS.md and filter_earnings_calls.py
 > (do not edit it). The filter has only been run on the 2,380 Fool transcripts (sp493/earnings_calls_ai_only/).
 > Run the same classifier, unchanged, over every complete canonical transcript in
 > sp493/coverage/full_transcript_coverage.csv, using the encoding-repaired copy where the ledger names one. Write
@@ -358,7 +358,7 @@ Run each from the repo root in Claude Code. After **each** prompt that changes d
 > sp493/coverage/readcheck_sample.md, with empty columns for Tanush's findings.
 
 ### B12. Keep the docs current (end of the night)
-> Update README_TANUSH.md and sp493/ISEF_RESEARCH_PLAN_AND_AI_STATEMENT.md with the current numbers from the ledger
+> Update docs/README_TANUSH.md and sp493/docs/ISEF_RESEARCH_PLAN_AND_AI_STATEMENT.md with the current numbers from the ledger
 > and anything done tonight (B1–B11). Then tick the finished items in TASK.md and push.
 
 ---

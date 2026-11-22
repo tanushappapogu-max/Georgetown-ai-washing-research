@@ -1,22 +1,39 @@
+# ---------------------------------------------------------------- secrets and local tool state
 credentials.json
 token.json
 .env
+.claude/
+.history/
+
+# ---------------------------------------------------------------- Python, OS and editor junk
 __pycache__/
 *.pyc
-.history/
-.claude/
+.pytest_cache/
+.venv/
+.DS_Store
+*.bak
+
+# ---------------------------------------------------------------- regenerable or large local outputs
 cache/
 output/
 derived/
 models/
-.venv/
-
 # regenerable sentence cache from analysis_calls/10_old_vernacular.py (32 MB)
 analysis_calls/out_vernacular/units_cache.csv.gz
 
-# Text- and label-bearing research files: local only, never committed
-sp493/analysis_full/sentences.csv.gz
+# ---------------------------------------------------------------- third-party transcript text: local only, never committed
+# (MarketBeat / ROIC / stockanalysis text, files set aside or repaired, manual drop-ins, and anything built from them)
+sp493/full_coverage/raw/secondary_verbatim/
+sp493/full_coverage/quarantine/
+sp493/full_coverage/raw_encoding_repaired/
+sp493/full_coverage/manual_inbox/
+sp493/analysis_full/agreement_raw/
+sp493/analysis_full/sentences*.csv.gz
+
+# ---------------------------------------------------------------- coder sheets and labels (hold transcript text)
 sp493/validation/sample.csv
-sp493/validation/sample_labels_*.csv
+sp493/validation/sample_labels*.csv
 sp493/validation/labels/
 sp493/validation/*adjudicat*.csv
+sp493/validation/ai_talk_sheet_*.csv
+sp493/validation/ai_talk_labels*.csv

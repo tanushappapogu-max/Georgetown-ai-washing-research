@@ -76,4 +76,4 @@ These are kept as a record and are not meant to be rerun from here (their paths 
   filter (`filter_earnings_calls.py`); the filter is built and its method is in
   `earnings_calls_ai_only/FILTER_METHOD.md`
 
-The current plain-language overview is `PROJECT_EXPLAINED_SIMPLE.md` in the repo root.
+The current plain-language overview is `docs/PROJECT_EXPLAINED_SIMPLE.md`.

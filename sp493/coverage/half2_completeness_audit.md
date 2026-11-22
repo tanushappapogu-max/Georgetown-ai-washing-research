@@ -2,7 +2,7 @@
 
 Audited 2026-10-29 on branch `sp493-half2-rebuild`. The audited data is the half-2 **rebuild** with
 the fixed script (`sp493_pull.py` blob `2afd9da`, identical to `origin/main` at c48bbdd). The rebuild
-followed the steps in `ADVIK_DATA.md` ("Rebuilding half 2"). This audit applies the checks in
+followed the steps in `sp493/docs/ADVIK_DATA.md` ("Rebuilding half 2"). This audit applies the checks in
 `half1_completeness_audit.md` to that data. Nothing in `cache/` or any script was changed. The audit
 added this file and three CSVs:
 

@@ -40,7 +40,7 @@ with bootstrap CIs, plus Rogan-Gladen corrected shares. Test: `tests/test_valida
 - `summary_for_prof.md` and `figures/source_mix_by_quarter.png` (B9)
 - `readcheck_sample.md` (B11)
 - `prof_update_draft.md` (A1: numbers re-checked, not sent)
-- `sp493/DATA_SECTION_DRAFT.md` (A11)
+- `sp493/docs/DATA_SECTION_DRAFT.md` (A11)
 
 **Not done (need a person or a decision):**
 - access to `ai-washing-transcripts`

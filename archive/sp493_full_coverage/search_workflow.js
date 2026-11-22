@@ -23,7 +23,7 @@ const RESULT_SCHEMA = {
 
 const PROMPT = (t) => `You are collecting earnings-call transcripts for ONE company, ${t}, as part of the S&P 493 corpus in the repository at C:\\Users\\advik\\Downloads\\gtown_research (Windows; use the Bash tool with the repo's .venv/Scripts/python for scripts).
 
-FIRST read, in this order: sp493/FULL_COVERAGE_PROMPT.md (the task rules; they are binding), then run:
+FIRST read, in this order: sp493/docs/FULL_COVERAGE_PROMPT.md (the task rules; they are binding), then run:
   .venv/Scripts/python sp493/full_coverage/firm_brief.py ${t}
 which lists every calendar quarter 2021 Q1 - 2026 Q2 for this firm and what we already hold.
 

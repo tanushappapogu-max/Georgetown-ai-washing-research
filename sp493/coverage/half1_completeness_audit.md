@@ -307,7 +307,7 @@ contrary to the expectation in the task.
   filed under 2025 Q4 and BAX/BEN Q4 2024 filed under 2026 Q1.
 - Half 2 also has all the bugs listed below.
 
-**Half 2 needs the rebuild described in `ADVIK_DATA.md` Step 3.**
+**Half 2 needs the rebuild described in `sp493/docs/ADVIK_DATA.md` Step 3.**
 
 ## 7. Mag 7
 
@@ -357,7 +357,7 @@ Fixes are listed in order of how much they matter.
    the one whose text fits its label. This fixes CME 2026 Q1, which then becomes missing.
 9. **Rebuild.** About 64 new fetches are needed: the 30 same-slug pages, 33 missed URLs and the
    EOG retry. Then run `write_raw`, `filter` and `report` for both halves.
-   - **The generated outputs must be deleted first** (the list in `ADVIK_DATA.md` Step 3), and
+   - **The generated outputs must be deleted first** (the list in `sp493/docs/ADVIK_DATA.md` Step 3), and
      this needs approval.
    - The never-overwrite rule would otherwise keep the wrong `tech_FY26_Q1.md`,
      `cme_2026_Q1.md`, `cost_FY22_Q3.md` and `cost_FY23_Q3.md` (whose headers say 2022 Q1 and

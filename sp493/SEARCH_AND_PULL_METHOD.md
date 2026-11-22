@@ -341,7 +341,7 @@ before/after firm counts (93 / 41 / 13 / 100) did not change.
 ```
 sp493/
 ├── SEARCH_AND_PULL_METHOD.md        this file
-├── ADVIK_DATA.md                    step-by-step task for the half-2 agent (Advik's laptop)
+├── docs/ADVIK_DATA.md                 step-by-step task for the half-2 agent (Advik's laptop)
 ├── sp493_pull.py                    the only script; both laptops run it unchanged
 ├── universe.csv                     493 firms, assigned_half 1 or 2 (built once, never rebuilt)
 ├── universe.sha256                  checked by selftest on both laptops

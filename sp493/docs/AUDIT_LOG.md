@@ -1,7 +1,7 @@
 # S&P 493 work: audit log
 
 A record of what was done, why, with what result, and what is still open. Newest session at the
-top. The method itself is in [SEARCH_AND_PULL_METHOD.md](SEARCH_AND_PULL_METHOD.md), and the
+top. The method itself is in [SEARCH_AND_PULL_METHOD.md](../SEARCH_AND_PULL_METHOD.md), and the
 other laptop's task list is in [ADVIK_DATA.md](ADVIK_DATA.md).
 
 ---
@@ -82,11 +82,11 @@ The cached source pages and the fetch log were never deleted.
   detected".
 - **Tier A ends at 2025 Q1** (5 calls that quarter, none after). 2023 Q1 is thin, with 55 calls.
 - **Half 2 must be rebuilt with the fixed script.** It runs from the cache on Advik's laptop,
-  with about 30–60 new pages. Steps are in `ADVIK_DATA.md` → "Rebuilding half 2".
+  with about 30–60 new pages. Steps are in `sp493/docs/ADVIK_DATA.md` → "Rebuilding half 2".
 
 ### 5. Completeness audit (half 1)
 
-Full report: [coverage/half1_completeness_audit.md](coverage/half1_completeness_audit.md).
+Full report: [coverage/half1_completeness_audit.md](../coverage/half1_completeness_audit.md).
 
 - **The sitemaps look complete.** Fool's own pages for 16 firms were checked: 83 transcript links
   were listed, and all were in the cached sitemaps. Firms such as SBAC, CDNS, USB and TRV really

@@ -4,7 +4,7 @@ This file is written for the Claude Code agent on Advik's laptop. Give it this w
 task. It covers everything for half 2: setup, finding transcripts, downloading, filtering,
 checking, and handing back. Tanush's laptop is doing half 1 with the same script at the same time.
 
-**Read [SEARCH_AND_PULL_METHOD.md](SEARCH_AND_PULL_METHOD.md) first.** It has the full method
+**Read [SEARCH_AND_PULL_METHOD.md](../SEARCH_AND_PULL_METHOD.md) first.** It has the full method
 and the reasons behind it. This file is the to-do list. If the two ever disagree, the method doc
 wins: stop and ask.
 
