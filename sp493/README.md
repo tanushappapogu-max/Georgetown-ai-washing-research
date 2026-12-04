@@ -22,7 +22,7 @@ filter as the Mag 7 study (`../filter_earnings_calls.py`, pinned by hash in `ENV
 | | `obsidian_meeting/` | Obsidian vault for the meeting (figures, sectors, topics) |
 | 7. Validation | `validation/` | Coding task 1 (900 sentences, AI or not): `build_sample.py`, `CODING_GUIDE.md`, `score.py`, `make_coder_copies.py`, `RA_TRAINING_CHECKLIST.md`. Coding task 2 (400 AI sentences: tone, specificity, actuality): `build_ai_talk_sample.py`, `AI_TALK_CODING_GUIDE.md`, `score_ai_talk.py` |
 | 8. Models | `classifier/` | Robustness check: pretrained sentence embeddings plus a small classifier, trained on the coded sample |
-| | `model/` | Our own tokenizer and planned transformer encoder (about AI, tone, specificity, actuality) |
+| | `model/` | Our own classifier: tokenizer, ~20M-parameter encoder, weak labels, training, scoring and bias correction; Colab notebook with crash-safe checkpoints on Drive. See `model/README.md` |
 | Notes | `docs/` | Audit log, data-section draft, task handoffs, the ISEF plan, and meeting notes (`docs/meetings/`) |
 
 ## Rebuilding the numbers

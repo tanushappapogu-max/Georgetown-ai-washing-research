@@ -59,7 +59,7 @@ class PretrainConfig:
     weight_decay: float = 0.01
     mask_prob: float = 0.15     # BERT recipe: 15% of tokens chosen; of those 80% -> [MASK], 10% random, 10% kept
     eval_every: int = 1000
-    save_every: int = 2000
+    save_every: int = 500       # ~5 min on a GPU: a crash loses at most this much
     holdout_frac: float = 0.005 # windows kept out of training to measure masked-word accuracy
     seed: int = 20261122
 

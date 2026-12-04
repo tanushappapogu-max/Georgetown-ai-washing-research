@@ -58,9 +58,15 @@ class MaskedLM(nn.Module):
         self.transform = nn.Sequential(nn.Linear(c.d_model, c.d_model), nn.GELU(), nn.LayerNorm(c.d_model))
         self.bias = nn.Parameter(torch.zeros(c.vocab_size))
 
-    def forward(self, ids, segments):
-        h = self.transform(self.encoder(ids, segments))
-        return h @ self.encoder.tok.weight.T + self.bias          # tied with the input embeddings: (b, t, vocab)
+    def forward(self, ids, segments, predict_at=None):
+        """predict_at: optional (batch, tokens) bool mask. When given, only those positions are scored against the
+        vocabulary (the masked ones), which is ~7x less work than scoring every token. Returns (n, vocab) then,
+        else (batch, tokens, vocab)."""
+        h = self.encoder(ids, segments)
+        if predict_at is not None:
+            h = h[predict_at]
+        h = self.transform(h)
+        return h @ self.encoder.tok.weight.T + self.bias          # tied with the input embeddings
 
 
 class AITalkClassifier(nn.Module):

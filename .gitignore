@@ -37,6 +37,7 @@ sp493/validation/labels/
 sp493/validation/*adjudicat*.csv
 sp493/validation/ai_talk_sheet_*.csv
 sp493/validation/ai_talk_labels*.csv
+sp493/validation/validation_sample_v2*.csv
 
 # ---------------------------------------------------------------- our model: token windows, weights and per-sentence scores
 # (token ids are the transcript text in another form; weights and scores are large and rebuildable)
@@ -44,3 +45,8 @@ sp493/model/out/windows/
 sp493/model/out/checkpoints/
 sp493/model/out/scores/
 sp493/model/out/weak_labels/
+sp493/model/out/*.log
+sp493/model/out/human_labels/
+sp493/model/out/human_labels_smoke/
+sp493/model/results/smoke_*
+sp493/model/out/*.tar

@@ -185,6 +185,6 @@ These are not the professor's words, but he heard them, so correct them with him
 - **The 487 vs. 493 explanation.** See the correction above.
 - **"AI wash score".** Retired: he asked for "AI diffusion" framing.
 - **A 20-million-parameter encoder producing tone, specificity and actuality scores.** Not until the
-  human labels are coded and adjudicated (see `TANUSH_NEXT_STEPS.md`). The current robustness check
+  human labels are coded and adjudicated (see "When the coded sheets come back" in `sp493/model/README.md`). The current robustness check
   is the smaller classifier in `sp493/classifier/`.
 - **Non-tech firms will use AI less, so their tone will differ.** A prediction, not a finding.
