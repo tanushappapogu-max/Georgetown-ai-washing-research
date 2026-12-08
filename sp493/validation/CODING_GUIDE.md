@@ -22,14 +22,11 @@ Each row of your file (`validation_sample_v2_coding.csv`) has:
 
 ## What to fill in
 
-Each of you has your own copy of the file. Please work through it on your own, without comparing
-answers until both files are back with us. We'd love to hear about the tricky ones afterward.
-
 - **about_AI:** `1` if the sentence is about artificial intelligence, `0` if it isn't, and
   `unclear` if you really can't tell.
 - **tone:** for every sentence you mark `1`: `positive`, `neutral` or `negative`. Leave it blank
   for sentences marked `0` or `unclear`.
-- **coder:** your initials, on every row (fill the first cell and copy it down).
+- **coder:** the initials of whoever marked the row.
 - **notes:** anything you'd like us to know, in a few words.
 
 ## Sentences that count as about AI
@@ -106,8 +103,7 @@ These are made up, just to show how we'd mark them.
 
 ## When you're finished
 
-Please save your copy with your initials in the file name (for example
-`validation_sample_v2_coding_JS.csv`) and email it back to us. Leaving the other columns as they are helps us
-match your answers up. Afterward, we'll go through any sentences where the two of you differ.
+Please save the file and email it back to us. Leaving the other columns as they are helps us
+match your answers up.
 
 If anything is unclear along the way, we're always happy to help. Thank you again!

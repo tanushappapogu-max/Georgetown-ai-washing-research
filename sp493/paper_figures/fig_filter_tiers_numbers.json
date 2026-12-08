@@ -1,0 +1,12 @@
+{
+  "non_tech": {
+    "firms": 415,
+    "weak_only_share_of_flagged_pre_pct": 85.6,
+    "weak_only_share_of_flagged_post_pct": 46.3
+  },
+  "tech": {
+    "firms": 72,
+    "weak_only_share_of_flagged_pre_pct": 63.3,
+    "weak_only_share_of_flagged_post_pct": 19.7
+  }
+}
