@@ -1,5 +1,7 @@
 <div align="center">
 
+<p><img src="docs/assets/georgetown-header.png" width="430" alt="Georgetown Hoyas G and Georgetown University wordmark"></p>
+
 <h1>AI Diffusion in Corporate Earnings Calls</h1>
 
 <p><strong>Evidence from the Magnificent Seven and the S&amp;P 493, 2021–2026</strong></p>
