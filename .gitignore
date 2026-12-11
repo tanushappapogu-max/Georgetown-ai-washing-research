@@ -50,3 +50,4 @@ sp493/model/out/human_labels/
 sp493/model/out/human_labels_smoke/
 sp493/model/results/smoke_*
 sp493/model/out/*.tar
+sp493/model/out/*.tar.gz

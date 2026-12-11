@@ -137,15 +137,27 @@ Tests: `tests/test_model.py`, `tests/test_v2_labels.py`, `tests/test_tokenizer.p
 Only pretraining is heavy. On this Mac it takes about 6.6 hours on the GPU and slows everything else down, so use
 Google Colab:
 
-1. Laptop: `python sp493/model/pack_for_colab.py`. This writes `out/colab_bundle.tar` (1.39 GB: code, tokenizer,
+1. Laptop: `python sp493/model/pack_for_colab.py`. This writes `out/colab_bundle.tar.gz` (0.26 GB: code, tokenizer,
    windows, weak and human labels, and the sampling keys; no raw text). Rebuild it whenever code or labels change.
 2. Upload it to Google Drive > **Georgetown Research > model_training**. "Georgetown Research" is shared from
    Advik's Drive, so add a shortcut to it in My Drive (right-click > Organize > Add shortcut) or Colab cannot see it.
-   Keep about 10 GB of Drive free. Delete the local tar afterwards; the laptop disk is nearly full.
+   Keep about 10 GB of Drive free.
 3. Open `colab_train.ipynb` in Colab, pick a GPU runtime, and **Run all**.
-   - The free T4 should take about 2-3 hours, Colab Pro's L4 or A100 an hour or less (estimates; not yet run).
+   - A T4 should take about 3 hours; an L4 or A100 is faster.
    - Every output goes to the Drive folder: `checkpoints/`, `labels/`, `logs/`, `results/`, `scores/`.
      `checkpoints/run_history.jsonl` records each run's settings, GPU and library versions.
+
+**Or from the Mac's terminal,** with Google's own command-line tool and no browser notebook. One command uploads the
+bundle and runs the same notebook on a Colab GPU:
+
+```bash
+uv tool install google-colab-cli                         # once
+python3 sp493/model/train_on_colab.py --check            # proves checkpoints survive on Drive (passed Dec 11)
+python3 sp493/model/train_on_colab.py                    # trains; run it again to resume
+```
+
+Every new Colab machine asks in the browser to use Drive: allow it, then press Enter in the terminal, within two
+minutes. On a T4, 1,000 pretraining steps took 3.2 minutes, so pretraining takes about 2 hours and everything about 3.
 
 **Nothing is lost if training breaks.** Run all again: finished steps are skipped and the rest resume.
 - Checkpoints are written to a temporary file and then swapped in, and the previous one is kept as `*_prev.pt`. If

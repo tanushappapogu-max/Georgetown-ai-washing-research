@@ -12,7 +12,7 @@ Not included: sentences.csv.gz (training does not need the raw text) and anythin
 
 The token windows are the transcripts in another form, so keep the folder private to the team: never make it
 public, and don't commit the bundle.
-Writes  sp493/model/out/colab_bundle.tar (local only)
+Writes  sp493/model/out/colab_bundle.tar.gz (local only)
 Usage:  python sp493/model/pack_for_colab.py [--no-windows]   (--no-windows: code + labels only, a few MB, for
         sending new code to a Colab session that already has the windows)
 """
@@ -40,8 +40,8 @@ def main():
     missing = [str(p.relative_to(ROOT)) for p in files if not p.exists()]
     if missing:
         sys.exit("missing (run windows.py, weak_labels.py and labels.py first): " + ", ".join(missing))
-    out = OUT / ("colab_code_and_labels.tar" if a.no_windows else "colab_bundle.tar")
-    with tarfile.open(out, "w") as tar:
+    out = OUT / ("colab_code_and_labels.tar" if a.no_windows else "colab_bundle.tar.gz")
+    with tarfile.open(out, "w" if a.no_windows else "w:gz", **({} if a.no_windows else {"compresslevel": 1})) as tar:
         for p in files:
             tar.add(p, arcname=str(p.relative_to(ROOT)))
     print(f"wrote {out.relative_to(ROOT)} ({out.stat().st_size / 1e9:.2f} GB, {len(files)} files). "
