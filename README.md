@@ -109,8 +109,9 @@ Explore the [complete S&P 493 figure set](sp493/figures_nov13), [figure notes](s
 
 The secondary model is a custom **20.4-million-parameter transformer**, trained in the planned protocol using earnings-call language rather than relying solely on a general-purpose pretrained classifier. Its architecture and training pipeline are implemented; full training has not yet run (December 10, 2026 status).
 
-<table>
-<tr><td width="54%"><a href="sp493/model/figures/architecture_model.png"><img src="sp493/model/figures/architecture_model.png" width="100%" alt="Transformer encoder and classification heads"></a></td><td>
+<p align="center">
+  <a href="sp493/model/figures/architecture_model.png"><img src="sp493/model/figures/architecture_model.png" width="78%" alt="Transformer encoder and classification heads"></a>
+</p>
 
 | Component | Configuration |
 | --- | --- |
@@ -120,9 +121,6 @@ The secondary model is a custom **20.4-million-parameter transformer**, trained 
 | Attention heads | 6 |
 | Input | Target sentence + neighboring context |
 | Prepared windows | 5,169,766 |
-
-</td></tr>
-</table>
 
 The architecture implements heads for AI relevance, tone, specificity and actuality. Only AI relevance is the primary planned model endpoint; tone is exploratory, and specificity and actuality have no human labels yet.
 
