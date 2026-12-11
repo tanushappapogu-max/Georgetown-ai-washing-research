@@ -6,8 +6,6 @@
 
 <p><strong>Evidence from the Magnificent Seven and the S&amp;P 493, 2021–2026</strong></p>
 
-<p>Research project with Prof. Jason Schloetzer · Georgetown University</p>
-
 <p>
   <a href="sp493/README.md"><img src="https://img.shields.io/badge/S%26P_493-Study-041E42" alt="S&amp;P 493 study"></a>
   <a href="EARNINGS_CALL_SCOPE.md"><img src="https://img.shields.io/badge/Mag_7-Study-041E42" alt="Magnificent Seven study"></a>
