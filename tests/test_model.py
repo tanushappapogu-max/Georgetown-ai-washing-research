@@ -114,6 +114,19 @@ class TestWeakLabels(unittest.TestCase):
         self.assertEqual(self.label("ai", "0", "generative",
                                     "We will launch generative AI features next quarter.")["actuality"], "planned")
         self.assertIsNone(self.label("out", "0", "", "Revenue grew 4%.")["tone"])     # content heads only for AI
+        self.assertIsNone(self.label("ai", "0", "named AI product", "NIM was a highlight.")["about_ai"])
+        c = self.label("ai", "0", "AI", "Our risk management team uses AI for regulatory reports.")
+        self.assertEqual(c["tone"], "neutral")
+
+    def test_neighbors(self):
+        import weak_labels as WL
+        plain = {"uncertain": "0", "terms": ""}
+        model = {"uncertain": "1", "terms": "model (bare)"}
+        driving = {"uncertain": "1", "terms": "autonomous driving"}
+        self.assertEqual(WL.use_neighbors([plain] * 4, [0, 0, 1, 0]), [0, -1, 1, -1])      # a "no" beside a "yes"
+        self.assertEqual(WL.use_neighbors([model, plain], [-1, 0]), [0, 0])                # everyday word, no AI near
+        self.assertEqual(WL.use_neighbors([model, plain], [-1, 1]), [-1, 1])               # everyday word beside AI
+        self.assertEqual(WL.use_neighbors([driving, plain], [-1, 0]), [-1, 0])             # not an everyday word
 
 
 class TestLabelLinking(unittest.TestCase):

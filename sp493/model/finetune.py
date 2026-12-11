@@ -2,18 +2,19 @@
 
 Stage 1 (weak)   start from the pretrained encoder; train on a class-balanced sample of weak labels (weak_labels.py).
                  Every human-coded sentence is left out, so stage 2's evaluation stays honest. Saves stage1.pt.
-                 Runs before any human label exists.
+                 Run labels.py first, so it knows which sentences were coded.
 Stage 2 (human)  5-fold cross-validation grouped by firm: for each fold, start from stage1.pt, fine-tune on the other
                  four folds' human labels, and predict the held-out fold. Every coded sentence thus gets a prediction
                  from a model that never saw it (out-of-fold). Those predictions give the evaluation (evaluate.py)
                  and a temperature per head that calibrates the probabilities. Then one final model is trained on
-                 all human labels: final.pt (with the temperatures).
+                 all human labels: final.pt (with the temperatures). The five fold models are kept too: scoring the
+                 corpus uses, for each firm, the fold model that never trained on that firm (score_corpus.py).
 A sentence labeled for only some heads (task 1 gives about_ai only) trains only those heads.
 
 Reads   out/checkpoints/encoder_pretrained.pt (pretrain.py), out/windows/, out/weak_labels/, out/human_labels/
 Writes  out/checkpoints/stage1.pt, final.pt; out/human_labels/oof_predictions.csv          local only
-Usage:  python sp493/model/finetune.py --stage weak        (now)
-        python sp493/model/finetune.py --stage human       (after labels.py)
+Usage:  python sp493/model/finetune.py --stage weak        (after pretrain.py and labels.py)
+        python sp493/model/finetune.py --stage human
         add --smoke for a quick end-to-end check with a tiny model
 """
 import argparse
@@ -75,8 +76,23 @@ def make_model(c, dev, from_path=None):
         else:
             m.load_state_dict(st["model"])
     elif from_path:
-        print(f"WARNING: {from_path} not found; starting from random weights")
+        sys.exit(f"{from_path} not found: run the stage before this one first")
     return m
+
+
+def need_finished_pretraining():
+    """Stage 1 must start from the finished encoder; a half-trained one is on disk from step 2,000 on."""
+    st = ck.load(CHECKPOINTS / "pretrain_latest.pt")
+    if st is not None and st["step"] < st["pretrain"]["steps"]:
+        sys.exit(f"pretraining is at step {st['step']:,} of {st['pretrain']['steps']:,}: finish it first (rerun "
+                 "pretrain.py), or pass --unfinished-encoder to go on with what there is")
+
+
+def fingerprint(*paths):
+    h = hashlib.sha256()
+    for p in paths:
+        h.update(Path(p).read_bytes())
+    return h.hexdigest()
 
 
 def optimizer(m, f: FinetuneConfig):
@@ -156,17 +172,32 @@ def load_human(folder=HUMAN):
     return np.array(rows), {h: np.array(v, dtype=np.int64) for h, v in labels.items()}, meta
 
 
-def stage_weak(c, f, dev, smoke, fresh=False):
+def stage_weak(c, f, dev, smoke, fresh=False, unfinished_ok=False):
     """Resumable: checkpoints every 1,000 steps (stage1_latest.pt) with the exact training sample, so a rerun after
-    a crash continues where it stopped."""
+    a crash continues where it stopped. It starts over if the pretrained encoder changed, or if its training sample
+    holds a sentence that a person has since coded (that sentence must stay unseen until stage 2 tests on it)."""
     pre = "smoke_" if smoke else ""
     latest, done = CHECKPOINTS / f"{pre}stage1_latest.pt", CHECKPOINTS / f"{pre}stage1.pt"
     steps = 20 if smoke else f.weak_steps
+    if not smoke and not (HUMAN / "human_labels.csv").exists():
+        sys.exit("out/human_labels/human_labels.csv not found: run labels.py first, so stage 1 can leave out the "
+                 "sentences people coded")
+    if not smoke and not unfinished_ok:
+        need_finished_pretraining()
     ids_mm, _ = W.load()
     sec = sections()
-    m = make_model(c, dev, CHECKPOINTS / f"{'smoke_encoder' if smoke else 'encoder_pretrained'}.pt")
+    enc_path = CHECKPOINTS / f"{'smoke_encoder' if smoke else 'encoder_pretrained'}.pt"
+    m = make_model(c, dev, enc_path)
     opt = optimizer(m, f)
-    st = None if fresh else ck.load(latest, map_location=dev)
+    src = fingerprint(enc_path)
+    exclude = load_human()[0] if (HUMAN / "human_labels.csv").exists() else np.array([], dtype=np.int64)
+    st = None if fresh else ck.load(latest)
+    if st is not None and st.get("encoder_sha256") != src:
+        print("stage 1: the pretrained encoder changed since the last run; starting over")
+        st = None
+    elif st is not None and np.isin(st["rows"], exclude).any():
+        print("stage 1: the last run trained on sentences that are now human-coded; starting over")
+        st = None
     if st is not None and st["step"] >= steps and done.exists():
         print(f"stage 1 already finished ({done.name}); use --fresh to redo it")
         return
@@ -178,34 +209,38 @@ def stage_weak(c, f, dev, smoke, fresh=False):
         rng.bit_generator.state = st["rng"]
         print(f"stage 1: resumed at step {start}")
     else:
-        exclude = load_human()[0] if (HUMAN / "human_labels.csv").exists() else np.array([], dtype=np.int64)
         rows, labels = weak_sample(f, exclude, rng)
         start = 0
+        print(f"stage 1: {len(exclude):,} human-coded sentences left out")
     print(f"stage 1: {len(rows):,} weakly labeled windows; "
           + ", ".join(f"{h} {int((labels[h] >= 0).sum()):,}" for h in HEADS))
     ck.run_info(CHECKPOINTS, "finetune.py --stage weak", resumed_from=start, steps=steps, windows=len(rows))
 
     def save(step, scaler):
         ck.save({"model": m.state_dict(), "optimizer": opt.state_dict(), "step": step, "rows": rows,
-                 "labels": labels, "rng": rng.bit_generator.state, "config": c.to_dict()}, latest)
+                 "labels": labels, "rng": rng.bit_generator.state, "config": c.to_dict(), "encoder_sha256": src}, latest)
     train_steps(m, opt, ids_mm, sec, rows, labels, steps, f.batch_size, dev, rng, start=start, save=save)
     ck.save({"model": m.state_dict(), "config": c.to_dict()}, done)
     print(f"saved {done.name}")
 
 
 def stage_human(c, f, dev, smoke, fresh=False):
-    """Resumable: each fold's out-of-fold predictions are saved as soon as the fold finishes (human_fold<k>.pt,
-    tagged with a fingerprint of human_labels.csv); a rerun skips finished folds unless the labels changed."""
+    """Resumable: each fold's model and out-of-fold predictions are saved as soon as the fold finishes
+    (human_fold<k>.pt, tagged with a fingerprint of human_labels.csv and stage1.pt); a rerun skips finished folds
+    unless either changed."""
     ids_mm, _ = W.load()
     sec = sections()
     folder = HUMAN_SMOKE if smoke else HUMAN
     pre = "smoke_" if smoke else ""
     rows, labels, meta = load_human(folder)
-    labels_sha = hashlib.sha256((folder / "human_labels.csv").read_bytes()).hexdigest()
-    ck.run_info(CHECKPOINTS, "finetune.py --stage human", labels_sha256=labels_sha, coded=len(rows))
-    folds = np.array([int(r["fold"]) for r in meta])
     start = CHECKPOINTS / ("smoke_stage1.pt" if smoke else "stage1.pt")
-    rng = np.random.default_rng(f.seed)
+    if not start.exists():
+        sys.exit(f"{start} not found: run finetune.py --stage weak first")
+    inputs_sha = fingerprint(folder / "human_labels.csv", start)
+    ck.run_info(CHECKPOINTS, "finetune.py --stage human", inputs_sha256=inputs_sha, coded=len(rows))
+    coded = {h: int((labels[h] >= 0).sum()) for h in HEADS}
+    print(f"stage 2: {len(rows)} human-coded sentences; labels per head: {coded}")
+    folds = np.array([int(r["fold"]) for r in meta])
     oof = {h: torch.zeros(len(rows), len(HEADS[h])) for h in HEADS}
     epochs = 1 if smoke else f.human_epochs
     for k in range(f.folds):
@@ -214,11 +249,13 @@ def stage_human(c, f, dev, smoke, fresh=False):
             continue
         fold_path = CHECKPOINTS / f"{pre}human_fold{k}.pt"
         saved = None if fresh else ck.load(fold_path)
-        if saved is not None and saved.get("labels_sha256") == labels_sha:
+        if saved is not None and saved.get("inputs_sha256") == inputs_sha:
             for h in HEADS:
                 oof[h][te] = saved["logits"][h]
             print(f"fold {k}: already done, loaded")
             continue
+        torch.manual_seed(f.seed + k)                       # each fold's randomness is its own, whatever ran before
+        rng = np.random.default_rng([f.seed, k])
         m = make_model(c, dev, start)
         steps = max(1, epochs * len(tr) // f.batch_size)
         train_steps(m, optimizer(m, f), ids_mm, sec, rows[tr], {h: labels[h][tr] for h in HEADS}, steps,
@@ -226,7 +263,7 @@ def stage_human(c, f, dev, smoke, fresh=False):
         lg = predict_logits(m, ids_mm, sec, rows[te], dev)
         for h in HEADS:
             oof[h][te] = lg[h]
-        ck.save({"logits": lg, "labels_sha256": labels_sha, "te": te}, fold_path)
+        ck.save({"model": m.state_dict(), "logits": lg, "inputs_sha256": inputs_sha, "te": te}, fold_path)
         print(f"fold {k}: trained on {len(tr)}, predicted {len(te)} (saved)")
     temps = {h: fit_temperature(oof[h], torch.from_numpy(labels[h])) for h in HEADS}
     with open(folder / "oof_predictions.csv", "w", newline="", encoding="utf-8") as fh:
@@ -238,11 +275,18 @@ def stage_human(c, f, dev, smoke, fresh=False):
             w.writerow([r["row"], r["task"], r["item"], r["ticker"], r["weight"], r["cell"], r["fold"]]
                        + [r[h] for h in HEADS] + [round(float(probs[h][i, j]), 5) for h in HEADS
                                                   for j in range(len(HEADS[h]))])
+    final = CHECKPOINTS / f"{pre}final.pt"
+    saved = None if fresh else ck.load(final)
+    if saved is not None and saved.get("inputs_sha256") == inputs_sha and saved["temperatures"] == temps:
+        print("final model: already done")
+        return
+    torch.manual_seed(f.seed + f.folds)
+    rng = np.random.default_rng([f.seed, f.folds])
     m = make_model(c, dev, start)
     train_steps(m, optimizer(m, f), ids_mm, sec, rows, labels, max(1, epochs * len(rows) // f.batch_size),
                 f.batch_size, dev, rng)
-    ck.save({"model": m.state_dict(), "config": c.to_dict(), "temperatures": temps, "labels_sha256": labels_sha},
-            CHECKPOINTS / f"{pre}final.pt")
+    ck.save({"model": m.state_dict(), "config": c.to_dict(), "temperatures": temps, "inputs_sha256": inputs_sha,
+             "human_labels_per_head": coded}, final)
     print("temperatures:", {h: round(t, 3) for h, t in temps.items()}, "| saved final model; run evaluate.py next")
 
 
@@ -251,6 +295,7 @@ def main():
     ap.add_argument("--stage", choices=["weak", "human"], required=True)
     ap.add_argument("--smoke", action="store_true")
     ap.add_argument("--fresh", action="store_true", help="ignore saved progress for this stage and redo it")
+    ap.add_argument("--unfinished-encoder", action="store_true", help="stage weak: accept unfinished pretraining")
     a = ap.parse_args()
     c, f = ModelConfig(), FinetuneConfig()
     if a.smoke:
@@ -258,7 +303,10 @@ def main():
         f = FinetuneConfig(weak_per_class={"about_ai": 200, "content": 50})
     torch.manual_seed(f.seed)
     CHECKPOINTS.mkdir(parents=True, exist_ok=True)
-    (stage_weak if a.stage == "weak" else stage_human)(c, f, device(), a.smoke, a.fresh)
+    if a.stage == "weak":
+        stage_weak(c, f, device(), a.smoke, a.fresh, a.unfinished_encoder)
+    else:
+        stage_human(c, f, device(), a.smoke, a.fresh)
 
 
 if __name__ == "__main__":

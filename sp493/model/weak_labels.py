@@ -5,8 +5,13 @@ majority vote; a tie or no votes means "no label" (-1), and that sentence is not
 samples later correct whatever these rules get wrong, so they only need to be roughly right and to abstain when unsure.
 
 about_ai      yes: the frozen filter found a core AI term. no: the filter found nothing, or only automation /
-              infrastructure terms, or a known false alarm: "NIM" at a bank (net interest margin, not NVIDIA's NIM),
-              "model" in a business sense, "agent" meaning a person. Weak-only hits are left unlabeled.
+              infrastructure terms, or a known false alarm: "NIM" at a bank (net interest margin, not NVIDIA's NIM;
+              a bare "NIM" with no sign either way is left unlabeled), "model" in a business sense, "agent" meaning a
+              person. Other weak-only hits are left unlabeled.
+              Then the neighbors (use_neighbors), because the coding guide lets them decide what "it" or "this" means:
+              a "no" right next to a "yes" becomes unlabeled, and a sentence whose only hit is an everyday word
+              (model, agent, inference, tokens) with no AI next to it becomes "no".
+              These rules come from the coding guide, not from the human labels the model is later tested on.
 tone          (AI sentences only) positive / negative cue words; a sentence with neither is neutral; a tie abstains.
 specificity   (AI sentences only) a number with a unit -> quantified; a named product, customer, deployment or
               use case -> concrete; generic talk ("AI opportunity", "leverage AI") -> vague.
@@ -46,8 +51,8 @@ AGENT_PERSON = R(r"\b(insurance|real estate|independent|transfer|paying|travel|l
 POS = R(r"\b(opportunit\w*|excit\w*|strong\w*|growth|grow\w*|benefit\w*|accelerat\w*|transform\w*|lead\w*|momentum|"
         r"exceptional|proud|confident|record|unlock\w*|enhanc\w*|improv\w*|efficien\w*|productiv\w*|win\w*|"
         r"great|tremendous|powerful|differentiat\w*|tailwind\w*|demand|success\w*|innovat\w*)\b")
-NEG = R(r"\b(risk\w*|concern\w*|challeng\w*|uncertain\w*|headwind\w*|cautious\w*|threat\w*|disappoint\w*|"
-        r"slow\w*|declin\w*|regulat\w*|lawsuit\w*|delay\w*|pressure\w*|disrupt\w*|weak\w*|loss\w*|costly|"
+NEG = R(r"\b(risks?(?! manage)|risky|concern\w*|challeng\w*|uncertain\w*|headwind\w*|cautious\w*|threat\w*|disappoint\w*|"
+        r"slow\w*|declin\w*|lawsuit\w*|delay\w*|pressure\w*|disrupt\w*|weak\w*|loss\w*|costly|"
         r"expensive|hype|bubble|skeptic\w*|careful|not yet|haven't seen|no meaningful)\b")
 QUANT = R(r"\d[\d,.]*\s*(%|percent|basis points|bps|x\b|times|million|billion|thousand|hours|days|customers|"
           r"users|agents|models|use cases|deployments|employees|engineers|points|gigawatts?|megawatts?)|\$\s?\d")
@@ -62,7 +67,7 @@ REALIZED = R(r"\b(deployed|launched|rolled out|implemented|introduced|delivered|
              r"is now (live|available)|went live|we (have|'ve) (built|deployed|launched|seen|added)|are (using|seeing|"
              r"deploying)|already|last quarter|this quarter|in the quarter|during the quarter|achieved|completed)\b")
 PLANNED = R(r"\b(will (launch|deploy|roll|introduce|invest|expand|begin|start|add|bring|release)|plan(ning|s)? to|"
-            r"expect to (launch|deploy|roll|introduce)|next (quarter|year)|later this year|in 20\d\d|"
+            r"expect to (launch|deploy|roll|introduce)|next (quarter|year)|later this year|"
             r"are building|in the process of|on track to|intend\w* to|preparing to|we'll be (launching|rolling))\b")
 HYPO = R(r"\b(could|may|might|would|potential\w*|possib\w*|believe|hope|opportunit\w*|over time|long[- ]term|"
          r"eventually|someday|if\b|imagine|envision|we think|we see a (big|huge|significant)|has the ability)\b")
@@ -74,7 +79,10 @@ def about_ai_votes(r, text):
     if kind == "ai" and unc == "0":
         nim_only = (all(t in ("named AI product", "named AI product (any case)") for t in terms)
                     and NIM.search(text) and not OTHER_AI.search(text))
-        v.append(0 if nim_only and BANK_NIM.search(text) else 1)
+        if not nim_only:
+            v.append(1)
+        elif BANK_NIM.search(text):
+            v.append(0)
     elif kind in ("out", "auto", "infra"):
         v.append(0)
     elif kind == "ai" and unc == "1":                         # weak-only: vote "no" only on a known false alarm
@@ -130,6 +138,23 @@ def label_row(r, text):
     return out
 
 
+EVERYDAY = {"model (bare)", "agent", "inference", "tokens"}         # filter terms that are usually not about AI
+
+
+def use_neighbors(rows, about):
+    """about_ai labels of one call's sentences, in order, adjusted for the sentences next to them."""
+    yes = [a == 1 for a in about]
+    out = list(about)
+    for i, r in enumerate(rows):
+        ai_next_door = any(yes[max(0, i - 1):i]) or any(yes[i + 1:i + 2])
+        if about[i] == 0 and ai_next_door:
+            out[i] = -1
+        elif about[i] == -1 and r["uncertain"] == "1" and not ai_next_door:
+            if {t for t in r["terms"].split(";") if t} <= EVERYDAY:
+                out[i] = 0
+    return out
+
+
 def main():
     info = W.load()[1]
     if info["sentences_sha256"] != W.file_sha256(SENTENCES):
@@ -138,12 +163,14 @@ def main():
     arrays = {h: np.full(n, -1, dtype=np.int8) for h in HEADS}
     i = 0
     for _, rows in W.calls(SENTENCES):
-        for r in rows:
-            text = W.clean(r["text"])
-            if not W.keep(text):
-                continue
-            for h, v in label_row(r, text).items():
+        kept = [(r, W.clean(r["text"])) for r in rows]
+        kept = [(r, t) for r, t in kept if W.keep(t)]
+        labels = [label_row(r, t) for r, t in kept]
+        about = use_neighbors([r for r, _ in kept], [lab["about_ai"] for lab in labels])
+        for lab, a in zip(labels, about):
+            for h, v in lab.items():
                 arrays[h][i] = v
+            arrays["about_ai"][i] = a
             i += 1
     assert i == n, f"row count {i} does not match the windows ({n})"
     OUTDIR.mkdir(parents=True, exist_ok=True)

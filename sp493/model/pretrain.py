@@ -9,7 +9,7 @@ Writes  out/checkpoints/pretrain_latest.pt   full state (model, optimizer, step)
         out/checkpoints/encoder_pretrained.pt encoder weights from the best held-out loss, for finetune.py
         out/checkpoints/pretrain_log.csv      step, train loss, learning rate, held-out loss and accuracy
 A held-out 0.5% of windows is never trained on; masked-word accuracy on it is the progress check.
-Runs on the Mac's GPU (MPS) when available. Safe to stop at any time: rerunning continues from the last checkpoint (saved every 500 steps,
+Runs on the Mac's GPU (MPS) when available. Safe to stop at any time: rerunning continues from the last checkpoint (saved every 2,000 steps,
 crash-safe, previous one kept as a backup); --fresh starts over.
 Usage: python sp493/model/pretrain.py [--steps 40000] [--fresh] [--batch-size 64] [--smoke]
 """
@@ -48,7 +48,8 @@ def amp_dtype(dev):
     if dev.type == "mps":
         return torch.bfloat16
     if dev.type == "cuda":
-        return torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16
+        # a T4 "supports" bfloat16 only in slow software emulation, so do not count that
+        return torch.bfloat16 if torch.cuda.is_bf16_supported(including_emulation=False) else torch.float16
     return None
 
 
@@ -174,7 +175,7 @@ def main():
     enc_path = CHECKPOINTS / ("encoder_pretrained.pt" if tag == "pretrain" else "smoke_encoder.pt")
     gen = torch.Generator().manual_seed(p.seed)
     rng = np.random.default_rng(p.seed)
-    st = None if a.fresh else ck.load(latest, map_location=dev)
+    st = None if a.fresh else ck.load(latest)              # on the CPU; load_state_dict moves it to the GPU
     if st is not None:                                   # resume: weights, optimizer, scaler, step, random streams
         model.load_state_dict(st["model"])
         opt.load_state_dict(st["optimizer"])
@@ -196,7 +197,7 @@ def main():
         w = csv.writer(fh)
         if new_log:
             w.writerow(["step", "train_loss", "lr", "heldout_loss", "heldout_acc", "seconds"])
-        t0, run_loss = time.time(), 0.0
+        t0, run_loss, run_n = time.time(), 0.0, 0
         model.train()
         while step < p.steps:
             x, seg = batch(ids_mm, train[rng.integers(0, len(train), size=p.batch_size)])   # fast random batch
@@ -208,15 +209,15 @@ def main():
             optimizer_step(model, opt, scaler, loss)
             step += 1
             run_loss += loss.item()
+            run_n += 1
             if step % p.eval_every == 0 or step == p.steps:
                 hl, ha = evaluate(model, ids_mm, hold, c, p, dev)
-                n = p.eval_every if step % p.eval_every == 0 else step % p.eval_every
-                w.writerow([step, round(run_loss / n, 4), f"{lr_at(step, p):.2e}", round(hl, 4), round(ha, 4),
+                w.writerow([step, round(run_loss / run_n, 4), f"{lr_at(step, p):.2e}", round(hl, 4), round(ha, 4),
                             round(time.time() - t0)])
                 fh.flush()
-                print(f"step {step}: train {run_loss / n:.3f}  held-out {hl:.3f} (acc {ha:.1%})  "
+                print(f"step {step}: train {run_loss / run_n:.3f}  held-out {hl:.3f} (acc {ha:.1%})  "
                       f"{(time.time() - t0) / 60:.1f} min", flush=True)
-                run_loss = 0.0
+                run_loss, run_n = 0.0, 0
                 if hl < best:
                     best = hl
                     ck.save({"encoder": model.encoder.state_dict(), "config": c.to_dict(), "step": step,

@@ -2,6 +2,8 @@
 
 Reads   one or more label files (copies of sample.csv with coder columns filled; values are merged by unit_id)
         and sp493/validation/sample_key.csv (hidden strata, filter tier, sampling weights).
+        Or the v2 sheet (columns sample_id, about_AI): the first one given is coder 1, a second is coder 2. Use
+        --key sample_v2_key.csv. With one coder there is no agreement to report: the estimates rest on that coder alone.
 Writes  sp493/validation/validation_results.csv and prints a summary.
 
 Gold label per unit: `adjudicated_about_ai` when filled, otherwise the coders' label when they agree.
@@ -42,9 +44,13 @@ def norm(v):
 
 
 def load_labels(paths):
-    merged = collections.defaultdict(dict)
+    merged, v2_sheets = collections.defaultdict(dict), 0
     for p in paths:
-        for r in csv.DictReader(open(p, encoding="utf-8")):
+        rows = list(csv.DictReader(open(p, encoding="utf-8-sig", newline="")))
+        if rows and "sample_id" in rows[0]:                          # the v2 sheet: one coder per file
+            v2_sheets += 1
+            rows = [{"unit_id": r["sample_id"], f"coder{v2_sheets}_about_ai": r["about_AI"]} for r in rows]
+        for r in rows:
             for col in ("coder1_about_ai", "coder2_about_ai", "adjudicated_about_ai"):
                 v = norm(r.get(col))
                 if v is not None:
@@ -113,6 +119,8 @@ def boot(cells, rng):
 def score(key_rows, gold):
     cells_all = collections.defaultdict(lambda: [0, []])
     for r in key_rows:
+        if not r["cell_population"]:                                 # v2's Mag 7 sentences: outside the population
+            continue
         c = (r["period"], r["source_tier"], r["filter_tier"])
         cells_all[c][0] = int(r["cell_population"])
         if r["unit_id"] in gold:
@@ -165,6 +173,8 @@ def main():
         w = csv.DictWriter(f, fieldnames=["group", "measure", "estimate", "ci_lo", "ci_hi", "labeled_units"])
         w.writeheader()
         w.writerows(rows)
+    if not gold:
+        raise SystemExit("no usable labels in those files")
     print(f"double-coded {len(both)}; gold {len(gold)}; unresolved disagreements {unresolved}; unclear {unclear}")
     for r in rows:
         if r["group"] in ("agreement", "overall") and isinstance(r["estimate"], float):

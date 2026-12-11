@@ -17,32 +17,55 @@ running, planned or hypothetical?) is the head that adds texture to the waves.
 
 Diagrams: `figures/architecture_pipeline.png` (the whole pipeline) and `figures/architecture_model.png` (the model).
 
-## Where it stands (Dec 3, 2026)
+## Where it stands (Dec 10, 2026)
+
+**Ready to train.** Nothing is waiting on anyone: build the bundle, upload it, and Run all in Colab.
 
 | | State |
 |---|---|
-| Tokenizer, windows, weak labels | Done and checked on the full corpus |
-| Training, evaluation, scoring and bias-correction code | Done. 105 repository tests pass, and the smoke run goes end to end |
-| Pretraining (stage 0) | **Not run yet.** The Colab bundle is built; upload it and run the notebook (below) |
-| Weak-label stage (stage 1) | Not run yet; runs right after pretraining |
-| Human labels (task 1, 900 sentences) | **Being coded** by Prof. Schloetzer and an RA; not expected before Dec 4 |
-| Human stage, evaluation, corpus scores (stages 2-3) | Waiting for the human labels |
+| Tokenizer, windows, weak labels | Done. All 5,169,766 windows, their metadata and their weak labels were re-derived from the corpus and matched |
+| Human labels | **Done.** Prof. Schloetzer coded all 900 sentences by hand; 888 are in our corpus and linked to their windows |
+| Training, evaluation, scoring and bias-correction code | Done and tested; the whole notebook was rehearsed with the real labels and a tiny model |
+| Pretraining and everything after it | **Not run yet** |
 
-**Read before using the returned sheets.** The sheet the coders received, `validation_sample_v2_coding.csv` (built by
-Advik, sent Nov 21), is **not** our `sp493/validation/sample.csv`:
+### The human labels
 
-- Only 529 of its 900 sentences are in `sample.csv`. Rebuilding our sample from today's corpus matches 599.
-- Its sampling design differs: post-ChatGPT cells get about twice the pre-ChatGPT count, so the weights in
-  `sample_key.csv` do not apply to it.
-- About 20 of its sentences are not in our S&P 493 corpus at all (at least one is from a Mag 7 call).
-- Its layout differs: `S0001`-style ids, one `about_AI` / `tone` / `coder` column per sheet, no ticker.
+The coders' sheet, `validation_sample_v2_coding.csv` ("v2"), is not our `sample.csv`, and it came without its key.
+`sp493/validation/build_v2_key.py` rebuilds the key by finding each sentence in the corpus. The draw turned out to be
+our own seed and hash rule, with 300 sentences from each of three eras: before ChatGPT, ChatGPT to 2024Q3, and 2024Q4
+on. Two independent reconstructions agree on every sentence and weight.
 
-So `labels.py` and `sp493/validation/score.py` cannot read the returned sheets yet. **We need Advik's v2 key**: each
-`S####` id with its source unit id, stratum cell, cell population and sampling weight, plus the script or seed that
-built it. It holds no transcript text, so it can be committed. Once it is here, both scripts get a v2 reader.
+| Filter tier | Coded | Prof. Schloetzer says AI |
+|---|---:|---:|
+| core | 177 | 160 (90%) |
+| weak | 267 | 15 (6%) |
+| borderline | 132 | 7 (5%) |
+| none | 312 | 1 (0.3%) |
 
-Labels must be coded by hand. A sheet made with AI help, even one reviewed afterwards, is not a human label and
-cannot train or evaluate this model.
+183 are about AI: 90 positive, 86 neutral, 7 negative. The other 12 of the 900 (4 of them AI) are from Mag 7 calls,
+outside our population, and are left out.
+
+**One coder.** The second coder's sheet was made with AI help, so it is not a human label and is not used. Until a
+second person codes some of these sentences, every write-up must say: *labels from a single expert coder, who is also
+an author; no inter-coder reliability.* The cheapest fix is one teammate coding about 200 of them blind, by hand (about
+an hour): roughly 75 that Prof. Schloetzer marked AI and 125 that were not, shuffled.
+
+### The plan, fixed before training
+
+- **Main result:** the model's F1 on about_ai over the 888 sentences, out of fold, unweighted, at a 0.5 cutoff.
+- **Baseline:** the filter's core terms, which score **F1 0.889** on the same sentences. (Core + weak terms score 0.558;
+  beating that proves nothing.)
+- **Better or worse** only if the 95% interval of the F1 difference, resampling firms, leaves out 0. Otherwise the model
+  *agrees with* the filter, which is also worth reporting.
+- **Tone** is exploratory, as positive or not. Seven negatives are too few for a category.
+- **Specificity, actuality and washing** are not reported: they have no human labels (coding task 2 was never sent). The
+  scripts leave them out of the results.
+- The settings in `config.py` are not tuned on these labels. One run counts; any rerun is disclosed.
+- The keyword filter stays the study's main measure.
+
+**Careful with corpus-wide recall.** Only one of 312 unflagged sentences was marked AI, but it stands for about 16,000
+sentences, nearly a quarter of all the AI talk we estimate after ChatGPT. `corrected_estimates.csv` therefore gives
+the AI share both with and without that correction.
 
 ## The model
 
@@ -58,9 +81,10 @@ cannot train or evaluate this model.
 - **Training** happens in four stages:
   0. Masked-word pretraining on all 5,169,766 windows (no labels).
   1. The heads learn from rule-based weak labels.
-  2. Five-fold cross-validation on the human labels, grouped by firm, so a firm is never in both training and test.
-     It also calibrates a temperature per head.
-  3. Score every sentence, roll up per call, and correct the estimates with the human sample (DSL).
+  2. Five-fold cross-validation on the human labels, grouped by firm, so a firm's human labels are never in both training
+     and test. It also calibrates a temperature per head.
+  3. Score every sentence with the fold model that never trained on its firm, roll up per call, and correct the estimates
+     with the human sample (DSL).
 
 ## The pipeline
 
@@ -70,22 +94,23 @@ cannot train or evaluate this model.
 | Windows | `windows.py` | sentences, tokenizer | `out/windows/` (5,169,766 windows) | done |
 | Weak labels | `weak_labels.py` | sentences | `out/weak_labels/` | done |
 | 0. Pretrain | `pretrain.py` | windows | `out/checkpoints/encoder_pretrained.pt` | to run on Colab |
-| 1. Weak stage | `finetune.py --stage weak` | pretrained encoder, weak labels | `out/checkpoints/stage1.pt` | to run (minutes) |
-| Human labels | `labels.py` | the returned sheets, the v2 key | `out/human_labels/human_labels.csv` | waiting (see above) |
-| 2. Human stage | `finetune.py --stage human` | stage 1, human labels | `final.pt`, out-of-fold predictions | waiting |
-| Evaluate | `evaluate.py` | out-of-fold predictions | `results/eval_report.md`, `eval_metrics.json` (committed) | waiting |
-| 3. Score | `score_corpus.py` | final model | `out/scores/probs.npy`; `results/call_scores.csv`, `corrected_estimates.csv` (committed) | waiting |
+| Human labels | `build_v2_key.py`, `labels.py --v2` | the coded sheet | `sample_v2_key.csv` (committed), `out/human_labels/human_labels.csv` | done |
+| 1. Weak stage | `finetune.py --stage weak` | pretrained encoder, weak labels, human labels (to leave those sentences out) | `out/checkpoints/stage1.pt` | to run on Colab |
+| 2. Human stage | `finetune.py --stage human` | stage 1, human labels | five fold models, `final.pt`, out-of-fold predictions | to run on Colab |
+| Evaluate | `evaluate.py` | out-of-fold predictions | `results/eval_report.md`, `eval_metrics.json` (committed) | to run on Colab |
+| 3. Score | `score_corpus.py` | the fold models | `out/scores/probs.npy`; `results/call_scores.csv`, `corrected_estimates.csv` (committed) | to run on Colab |
 
 What the weak labels cover (`out/weak_labels/summary.json`):
 
 | Head | Windows labeled | Split |
 |---|---|---|
-| about_ai | 5,137,186 | 51,390 yes, 5,085,796 no |
-| tone | 50,851 | 20,951 positive, 28,589 neutral, 1,311 negative |
-| specificity | 38,379 | 3,556 quantified, 11,894 concrete, 22,929 vague |
-| actuality | 14,233 | 4,117 realized, 1,170 planned, 8,946 hypothetical |
+| about_ai | 5,094,858 | 50,623 yes, 5,044,235 no |
+| tone | 50,136 | 20,878 positive, 28,108 neutral, 1,150 negative |
+| specificity | 37,831 | 3,450 quantified, 11,888 concrete, 22,493 vague |
+| actuality | 13,713 | 4,123 realized, 766 planned, 8,824 hypothetical |
 
-They only need to be roughly right: the human labels correct them, and the rules abstain when unsure.
+They only need to be roughly right: the human labels correct them, and the rules abstain when unsure. The rules come from
+the coding guide, never from the human labels the model is tested on.
 
 ## Files
 
@@ -105,7 +130,7 @@ They only need to be roughly right: the human labels correct them, and the rules
 | `checkpoint.py` | Crash-safe saving and loading, and a record of every run's settings |
 | `pack_for_colab.py`, `colab_train.ipynb` | Training on Google Colab |
 
-Tests: `tests/test_model.py`, `tests/test_tokenizer.py`, `tests/test_check_tokenizer.py`.
+Tests: `tests/test_model.py`, `tests/test_v2_labels.py`, `tests/test_tokenizer.py`, `tests/test_check_tokenizer.py`.
 
 ## Training on Colab
 
@@ -113,47 +138,38 @@ Only pretraining is heavy. On this Mac it takes about 6.6 hours on the GPU and s
 Google Colab:
 
 1. Laptop: `python sp493/model/pack_for_colab.py`. This writes `out/colab_bundle.tar` (1.39 GB: code, tokenizer,
-   windows, weak labels and the sampling keys; no raw text).
+   windows, weak and human labels, and the sampling keys; no raw text). Rebuild it whenever code or labels change.
 2. Upload it to Google Drive > **Georgetown Research > model_training**. "Georgetown Research" is shared from
    Advik's Drive, so add a shortcut to it in My Drive (right-click > Organize > Add shortcut) or Colab cannot see it.
-   Delete the local tar afterwards; the laptop disk is nearly full.
-3. Open `colab_train.ipynb` in Colab with a GPU runtime. Run cells 1-3 (Drive, unpack, GPU check), then stage 0 and
-   stage 1. The stage 2 and 3 cells wait for the human labels.
-   - The free T4 works (a few hours of pretraining). Colab Pro's L4 or A100 takes about an hour.
-   - Every output goes straight to the Drive folder: `checkpoints/`, `logs/`, `results/`, `scores/`.
+   Keep about 10 GB of Drive free. Delete the local tar afterwards; the laptop disk is nearly full.
+3. Open `colab_train.ipynb` in Colab, pick a GPU runtime, and **Run all**.
+   - The free T4 should take about 2-3 hours, Colab Pro's L4 or A100 an hour or less (estimates; not yet run).
+   - Every output goes to the Drive folder: `checkpoints/`, `labels/`, `logs/`, `results/`, `scores/`.
      `checkpoints/run_history.jsonl` records each run's settings, GPU and library versions.
 
-**Nothing is lost if training breaks.**
+**Nothing is lost if training breaks.** Run all again: finished steps are skipped and the rest resume.
 - Checkpoints are written to a temporary file and then swapped in, and the previous one is kept as `*_prev.pt`. If
-  the newest is damaged, the scripts load the backup.
-- Every stage resumes by default. After a disconnect, rerun cells 1-3 and then the cell you were on.
-  - Pretraining saves every 500 steps.
-  - The weak stage saves every 1,000 steps, with its exact training sample.
-  - The human stage saves each fold as it finishes.
-  - Scoring records its progress as it goes.
-- Starting over takes a deliberate `--fresh`.
+  the newest is damaged, the scripts load the backup; if neither can be read, they stop rather than start over.
+- Pretraining saves every 2,000 steps, the weak stage every 1,000 (with its exact training sample), and the human stage
+  after each fold. Only scoring (minutes) starts over after a disconnect.
+- A step that fails stops the notebook. A step whose inputs changed (a new encoder, new labels) redoes itself.
+- Starting over on purpose takes `--fresh`.
 
 The weak and human stages also run on the laptop (minutes to under an hour).
 
-## When the coded sheets come back
+## If more labels come back
 
-1. **Get Advik's v2 key first** (see "Where it stands"). Without it the labels cannot be weighted or checked.
-2. Save each returned sheet as CSV (not .xlsx) in `sp493/validation/labels/`. That folder is git-ignored, because
-   the sheets hold transcript text.
-3. Add the v2 reader to `sp493/validation/score.py` and `labels.py`, then check agreement between the two coders
-   before anything else. Disagreements get adjudicated into a separate file; `labels.py` takes it with
-   `--task1-adjudicated`.
-4. Run `labels.py`. It links each item to its window by the text the coders saw and prints how each one matched.
-   Every item should match; look at anything listed as unmatched.
-5. Upload `out/human_labels/human_labels.csv` to Drive > model_training > `labels/`. In Colab, rerun cells 1-3 (cell
-   2 copies the labels in), then the stage 2 and 3 cells. The human stage notices when the labels changed and redoes
-   the folds.
-6. Commit `results/` only: numbers, no text.
+1. Save the sheet as CSV (not .xlsx) in `sp493/validation/labels/`. That folder is git-ignored, because the sheets hold
+   transcript text. Labels must be coded by hand: a sheet made with AI help, even one reviewed afterwards, is not a human
+   label.
+2. Run `labels.py --v2` with every v2 sheet there is. With two or more coders, only the labels they agree on are used, so
+   check their agreement first (`sp493/validation/score.py SHEET1 SHEET2 --key sp493/validation/sample_v2_key.csv`).
+3. Replace `human_labels.csv` in Drive > model_training > `labels/` with the new `out/human_labels/human_labels.csv`, and
+   Run all in Colab. The stages that depend on the labels redo themselves.
+4. Commit `results/` only: numbers, no text.
 
-Task 2 (400 AI sentences coded for tone, specificity and actuality; `sp493/validation/AI_TALK_CODING_GUIDE.md`) is
-drafted but not sent. Until it is coded, the tone, specificity and actuality heads are trained on weak labels only,
-so treat them as provisional. The v2 sheet does have a `tone` column; once the v2 reader exists, the coders' tone
-labels on AI sentences can train the tone head too.
+Task 2 (400 AI sentences coded for tone, specificity and actuality; `sp493/validation/AI_TALK_CODING_GUIDE.md`) is drafted
+but was never sent. Without it, specificity, actuality and washing stay unreported.
 
 ## Smoke test (seconds, tiny model)
 
