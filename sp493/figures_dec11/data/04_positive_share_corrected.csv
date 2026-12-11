@@ -1,0 +1,7 @@
+group,period,corrected_pct,ci_lo_pct,ci_hi_pct,model_only_pct,coded_sentences
+all,before ChatGPT,48.837,33.12,64.38,39.078,59
+all,after ChatGPT,37.661,27.182,47.958,43.057,118
+tech,before ChatGPT,65.362,47.841,78.921,47.17,22
+tech,after ChatGPT,42.359,33.646,51.744,44.716,56
+non-tech,before ChatGPT,32.497,8.858,57.727,31.077,37
+non-tech,after ChatGPT,31.219,12.112,51.446,40.783,62
