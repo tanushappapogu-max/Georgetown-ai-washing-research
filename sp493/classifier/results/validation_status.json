@@ -1,0 +1,73 @@
+{
+  "class_weight": "none",
+  "context_max_words": 64,
+  "created_utc": "2026-12-11T05:19:00+00:00",
+  "embedding_dim": 768,
+  "encoder": "sentence-transformers/all-mpnet-base-v2",
+  "encoder_revision": "unpinned",
+  "feature_format": "ctx1",
+  "final_C": 10.0,
+  "final_threshold": 0.33,
+  "inner_folds": 4,
+  "label_counts": {
+    "coder_disagreements": 0,
+    "double_coded": 0,
+    "eligible": 900,
+    "eligible_negative": 713,
+    "eligible_positive": 187,
+    "excluded": 0,
+    "labels_available": 900,
+    "missing": 0,
+    "sample_units": 900,
+    "unclear_not_excluded": 0,
+    "unresolved": 0
+  },
+  "label_rules": {
+    "accept_coder_agreement": false,
+    "exclude_unclear": false
+  },
+  "labels_sha256": "b3ec8d532c149ab0d80a8fe508e0dfeb1c7df376b8a479221e61e990b2227852",
+  "min_kappa": 0.6,
+  "min_youden": 0.5,
+  "model_sha256": "01b6efc16ded737b2f6c3fbc18656219b0874a022a65cd882bb5770c1af0fd13",
+  "n_firms": 369,
+  "n_labels": 900,
+  "n_negative": 713,
+  "n_positive": 187,
+  "oof_kappa": 0.6318979810811785,
+  "oof_youden": 0.8634081865133654,
+  "outer_folds": 5,
+  "passed_quality_gate": true,
+  "reportable": true,
+  "reportable_reason": "adjudicated human labels",
+  "sens_spec_population": {
+    "classifier": {
+      "pooled": {
+        "n": 900,
+        "sensitivity": 0.879838855875792,
+        "specificity": 0.9835693306375732
+      },
+      "post": {},
+      "pre": {
+        "n": 300,
+        "sensitivity": 0.6407416262144274,
+        "specificity": 0.9801995682838327
+      }
+    },
+    "keyword_filter": {
+      "pooled": {
+        "n": 900,
+        "sensitivity": 0.7533871499134744,
+        "specificity": 0.9911478526946859
+      },
+      "post": {},
+      "pre": {
+        "n": 300,
+        "sensitivity": 1.0,
+        "specificity": 0.9935239620225148
+      }
+    }
+  },
+  "status_label": "robustness check; pending/conditional on adjudicated human validation",
+  "validation_completed": true
+}
