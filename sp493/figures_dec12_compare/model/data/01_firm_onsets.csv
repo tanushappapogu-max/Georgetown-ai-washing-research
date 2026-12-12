@@ -1,0 +1,488 @@
+ticker,name,sector,tech,onset,bucket,post_mean,onset_quarter
+ADBE,Adobe Inc.,Information Technology,True,0.0,pre,24.856086666666666,2021Q1
+NOW,ServiceNow,Information Technology,True,0.0,pre,24.499846666666667,2021Q1
+CTSH,Cognizant,Information Technology,True,0.0,pre,24.174066666666665,2021Q1
+HPE,Hewlett Packard Enterprise,Information Technology,True,0.0,pre,24.044146666666666,2021Q1
+DELL,Dell Technologies,Information Technology,True,0.0,pre,23.149533333333334,2021Q1
+AMD,Advanced Micro Devices,Information Technology,True,0.0,pre,20.355866666666667,2021Q1
+IBM,IBM,Information Technology,True,0.0,pre,19.804526666666668,2021Q1
+ACN,Accenture,Information Technology,True,0.0,pre,19.325953333333334,2021Q1
+CRWD,CrowdStrike,Information Technology,True,0.0,pre,17.82956,2021Q1
+PLTR,Palantir Technologies,Information Technology,True,0.0,pre,17.607513333333333,2021Q1
+ANET,Arista Networks,Information Technology,True,0.0,pre,16.889946666666667,2021Q1
+DDOG,Datadog,Information Technology,True,0.0,pre,16.597486666666665,2021Q1
+PANW,Palo Alto Networks,Information Technology,True,0.0,pre,16.461646666666667,2021Q1
+QCOM,Qualcomm,Information Technology,True,0.0,pre,16.198433333333334,2021Q1
+SNPS,Synopsys,Information Technology,True,0.0,pre,15.618974999999999,2021Q1
+NTAP,NetApp,Information Technology,True,0.0,pre,13.88198,2021Q1
+INTU,Intuit,Information Technology,True,0.0,pre,13.672213333333334,2021Q1
+INTC,Intel,Information Technology,True,0.0,pre,12.313013333333334,2021Q1
+MU,Micron Technology,Information Technology,True,0.0,pre,11.927753333333333,2021Q1
+SMCI,Supermicro,Information Technology,True,0.0,pre,11.69772,2021Q1
+DLR,Digital Realty,Real Estate,False,0.0,pre,11.060233333333334,2021Q1
+GDDY,GoDaddy,Information Technology,True,0.0,pre,10.344273333333335,2021Q1
+TER,Teradyne,Information Technology,True,0.0,pre,10.129053333333333,2021Q1
+MCO,Moody's Corporation,Financials,False,0.0,pre,9.951166666666667,2021Q1
+EBAY,eBay Inc.,Consumer Discretionary,False,0.0,pre,9.107186666666667,2021Q1
+SPGI,S&P Global,Financials,False,0.0,pre,8.163613333333334,2021Q1
+PTC,PTC Inc.,Information Technology,True,0.0,pre,8.054913333333333,2021Q1
+ROP,Roper Technologies,Information Technology,True,0.0,pre,8.017413333333334,2021Q1
+P,Everpure,Information Technology,True,0.0,pre,7.87819375,2021Q1
+IQV,IQVIA,Health Care,False,0.0,pre,7.407473333333333,2021Q1
+AMAT,Applied Materials,Information Technology,True,0.0,pre,7.0359066666666665,2021Q1
+EXPE,Expedia Group,Consumer Discretionary,False,0.0,pre,6.76318,2021Q1
+ZBRA,Zebra Technologies,Information Technology,True,0.0,pre,5.956426666666667,2021Q1
+SLB,Schlumberger,Energy,False,0.0,pre,5.228006666666667,2021Q1
+ICE,Intercontinental Exchange,Financials,False,0.0,pre,5.1972933333333335,2021Q1
+BBY,Best Buy,Consumer Discretionary,False,0.0,pre,4.984726666666666,2021Q1
+COHR,Coherent Corp.,Information Technology,True,0.0,pre,4.64992,2021Q1
+EFX,Equifax,Industrials,False,0.0,pre,4.24292,2021Q1
+APP,AppLovin,Communication Services,False,0.0,pre,4.207673333333333,2021Q1
+LRCX,Lam Research,Information Technology,True,0.0,pre,3.887633333333333,2021Q1
+BR,Broadridge Financial Solutions,Industrials,False,0.0,pre,3.65752,2021Q1
+FISV,Fiserv,Financials,False,0.0,pre,3.599353333333333,2021Q1
+KLAC,KLA Corporation,Information Technology,True,0.0,pre,2.9205466666666666,2021Q1
+FTV,Fortive,Industrials,False,0.0,pre,2.53274,2021Q1
+BDX,Becton Dickinson,Health Care,False,0.0,pre,1.9886799999999998,2021Q1
+COO,Cooper Companies (The),Health Care,False,0.0,pre,1.8770562499999999,2021Q1
+DECK,Deckers Brands,Consumer Discretionary,False,0.0,pre,1.8357533333333333,2021Q1
+MDT,Medtronic,Health Care,False,0.0,pre,1.6998933333333333,2021Q1
+JCI,Johnson Controls,Industrials,False,0.0,pre,1.6795933333333333,2021Q1
+CDNS,Cadence Design Systems,Information Technology,True,1.0,pre,22.488386666666667,2021Q2
+MRVL,Marvell Technology,Information Technology,True,1.0,pre,13.83343125,2021Q2
+AXON,Axon Enterprise,Industrials,False,1.0,pre,7.10648,2021Q2
+ADSK,Autodesk,Information Technology,True,1.0,pre,6.891953333333333,2021Q2
+J,Jacobs Solutions,Industrials,False,1.0,pre,3.042313333333333,2021Q2
+BAC,Bank of America,Financials,False,1.0,pre,2.5245,2021Q2
+APTV,Aptiv,Consumer Discretionary,False,1.0,pre,2.4632133333333335,2021Q2
+AVGO,Broadcom,Information Technology,True,2.0,pre,20.869475,2021Q3
+KEYS,Keysight Technologies,Information Technology,True,2.0,pre,9.823293333333334,2021Q3
+EQIX,Equinix,Real Estate,False,2.0,pre,9.646946666666667,2021Q3
+PAYX,Paychex,Industrials,False,2.0,pre,4.172246666666667,2021Q3
+IRM,Iron Mountain,Real Estate,False,2.0,pre,3.663186666666667,2021Q3
+AMT,American Tower,Real Estate,False,2.0,pre,3.3411199999999996,2021Q3
+MSI,Motorola Solutions,Information Technology,True,2.0,pre,2.78836,2021Q3
+WMT,Walmart,Consumer Staples,False,2.0,pre,2.7163333333333335,2021Q3
+HIG,Hartford (The),Financials,False,2.0,pre,1.6009866666666668,2021Q3
+ADP,Automatic Data Processing,Industrials,False,3.0,pre,6.69756,2021Q4
+YUM,Yum! Brands,Consumer Discretionary,False,3.0,pre,4.931813333333334,2021Q4
+MPWR,Monolithic Power Systems,Information Technology,True,3.0,pre,4.808113333333334,2021Q4
+OMC,Omnicom Group,Communication Services,False,3.0,pre,4.690273333333334,2021Q4
+JKHY,Jack Henry & Associates,Financials,False,3.0,pre,3.300073333333333,2021Q4
+DGX,Quest Diagnostics,Health Care,False,3.0,pre,2.9236,2021Q4
+SCHW,Charles Schwab Corporation,Financials,False,3.0,pre,2.5650733333333333,2021Q4
+UDR,"UDR, Inc.",Real Estate,False,3.0,pre,1.0567199999999999,2021Q4
+TEL,TE Connectivity,Information Technology,True,4.0,pre,7.128193333333333,2022Q1
+STX,Seagate Technology,Information Technology,True,4.0,pre,5.682313333333334,2022Q1
+MTD,Mettler Toledo,Health Care,False,4.0,pre,0.96462,2022Q1
+CRM,Salesforce,Information Technology,True,5.0,pre,18.63544375,2022Q2
+IDXX,Idexx Laboratories,Health Care,False,5.0,pre,1.9013133333333334,2022Q2
+NDSN,Nordson Corporation,Industrials,False,5.0,pre,1.6347733333333332,2022Q2
+ORCL,Oracle Corporation,Information Technology,True,6.0,pre,16.987000000000002,2022Q3
+CSCO,Cisco,Information Technology,True,6.0,pre,15.571720000000001,2022Q3
+TWLO,Twilio,Information Technology,True,6.0,pre,11.729273333333333,2022Q3
+FLEX,Flex Ltd.,Information Technology,True,6.0,pre,4.480593333333333,2022Q3
+V,Visa Inc.,Financials,False,6.0,pre,4.030073333333333,2022Q3
+WDAY,"Workday, Inc.",Information Technology,True,7.0,w1,19.427686666666666,2022Q4
+HPQ,HP Inc.,Information Technology,True,7.0,w1,9.72614,2022Q4
+BKNG,Booking Holdings,Consumer Discretionary,False,7.0,w1,9.637306666666666,2022Q4
+AKAM,Akamai Technologies,Information Technology,True,7.0,w1,7.6891799999999995,2022Q4
+ABNB,Airbnb,Consumer Discretionary,False,7.0,w1,7.192613333333333,2022Q4
+VEEV,Veeva Systems,Health Care,False,7.0,w1,6.353275,2022Q4
+NDAQ,"Nasdaq, Inc.",Financials,False,7.0,w1,6.09718,2022Q4
+CIEN,Ciena,Information Technology,True,7.0,w1,5.9939375,2022Q4
+LITE,Lumentum,Information Technology,True,7.0,w1,5.388279999999999,2022Q4
+MSCI,MSCI,Financials,False,7.0,w1,4.19738,2022Q4
+GEHC,GE HealthCare,Health Care,False,7.0,w1,3.87758,2022Q4
+LDOS,Leidos,Industrials,False,7.0,w1,3.51972,2022Q4
+DASH,DoorDash,Consumer Discretionary,False,7.0,w1,2.3128333333333333,2022Q4
+AON,Aon plc,Financials,False,7.0,w1,2.0817666666666663,2022Q4
+ISRG,Intuitive Surgical,Health Care,False,7.0,w1,1.8885800000000001,2022Q4
+CDW,CDW Corporation,Information Technology,True,8.0,w1,7.604673333333333,2023Q1
+APH,Amphenol,Information Technology,True,8.0,w1,7.4834000000000005,2023Q1
+VRSK,Verisk Analytics,Industrials,False,8.0,w1,7.440753333333333,2023Q1
+NWSA,News Corp (Class A),Communication Services,False,8.0,w1,6.8087333333333335,2023Q1
+TRMB,Trimble Inc.,Information Technology,True,8.0,w1,6.2100800000000005,2023Q1
+VRT,Vertiv,Industrials,False,8.0,w1,4.925426666666667,2023Q1
+IT,Gartner,Information Technology,True,8.0,w1,4.2408866666666665,2023Q1
+XYZ,"Block, Inc.",Financials,False,8.0,w1,4.0472,2023Q1
+MA,Mastercard,Financials,False,8.0,w1,2.9801133333333336,2023Q1
+UBER,Uber,Industrials,False,8.0,w1,2.9154199999999997,2023Q1
+PYPL,PayPal,Financials,False,8.0,w1,2.9023600000000003,2023Q1
+BX,Blackstone Inc.,Financials,False,8.0,w1,2.6563933333333334,2023Q1
+FICO,Fair Isaac,Information Technology,True,8.0,w1,1.8794866666666665,2023Q1
+HOOD,Robinhood Markets,Financials,False,8.0,w1,1.84674,2023Q1
+RMD,ResMed,Health Care,False,8.0,w1,1.81836,2023Q1
+ROK,Rockwell Automation,Industrials,False,8.0,w1,1.4570466666666668,2023Q1
+HSIC,Henry Schein,Health Care,False,8.0,w1,1.3562599999999998,2023Q1
+KR,Kroger,Consumer Staples,False,8.0,w1,1.2214,2023Q1
+FFIV,"F5, Inc.",Information Technology,True,9.0,w1,13.906026666666666,2023Q2
+GEN,Gen Digital,Information Technology,True,9.0,w1,9.503846666666668,2023Q2
+FDS,FactSet,Financials,False,9.0,w1,8.900813333333334,2023Q2
+JBL,Jabil,Information Technology,True,9.0,w1,7.8193399999999995,2023Q2
+CHRW,C.H. Robinson,Industrials,False,9.0,w1,6.718453333333333,2023Q2
+WDC,Western Digital,Information Technology,True,9.0,w1,6.29866,2023Q2
+FTNT,Fortinet,Information Technology,True,9.0,w1,6.2593266666666665,2023Q2
+TYL,Tyler Technologies,Information Technology,True,9.0,w1,5.00516,2023Q2
+SWKS,Skyworks Solutions,Information Technology,True,9.0,w1,4.65754,2023Q2
+GLW,Corning Inc.,Information Technology,True,9.0,w1,4.029746666666666,2023Q2
+BXP,"BXP, Inc.",Real Estate,False,9.0,w1,2.98284,2023Q2
+BEN,Franklin Resources,Financials,False,9.0,w1,2.2891266666666668,2023Q2
+ETN,Eaton Corporation,Industrials,False,9.0,w1,1.67832,2023Q2
+AES,AES Corporation,Utilities,False,9.0,w1,1.1353333333333333,2023Q2
+ADI,Analog Devices,Information Technology,True,10.0,mid,5.96112,2023Q3
+BE,Bloom Energy,Industrials,False,10.0,mid,5.00282,2023Q3
+DD,DuPont,Industrials,False,10.0,mid,4.1959800000000005,2023Q3
+MRSH,Marsh McLennan,Financials,False,10.0,mid,2.912313333333334,2023Q3
+TMUS,T-Mobile US,Communication Services,False,10.0,mid,2.53008,2023Q3
+GPN,Global Payments,Financials,False,10.0,mid,2.4846066666666666,2023Q3
+ECL,Ecolab,Materials,False,10.0,mid,1.843,2023Q3
+JPM,JPMorgan Chase,Financials,False,10.0,mid,1.6682533333333334,2023Q3
+BLK,BlackRock,Financials,False,10.0,mid,1.5393466666666666,2023Q3
+ELV,Elevance Health,Health Care,False,10.0,mid,1.4611466666666668,2023Q3
+ARE,Alexandria Real Estate Equities,Real Estate,False,10.0,mid,1.3345799999999999,2023Q3
+CFG,Citizens Financial Group,Financials,False,10.0,mid,1.00152,2023Q3
+HON,Honeywell Technologies,Industrials,False,10.0,mid,0.8693333333333333,2023Q3
+BNY,BNY Mellon,Financials,False,11.0,mid,4.182526666666667,2023Q4
+UNH,UnitedHealth Group,Health Care,False,11.0,mid,3.3985266666666667,2023Q4
+LMT,Lockheed Martin,Industrials,False,11.0,mid,1.7234733333333334,2023Q4
+MCK,McKesson,Health Care,False,11.0,mid,1.6657733333333333,2023Q4
+AJG,Arthur J. Gallagher & Co.,Financials,False,11.0,mid,1.3112066666666669,2023Q4
+RDDT,Reddit,Communication Services,False,12.0,mid,8.4992,2024Q1
+ON,ON Semiconductor,Information Technology,True,12.0,mid,5.458073333333333,2024Q1
+VZ,Verizon,Communication Services,False,12.0,mid,4.957046666666667,2024Q1
+CSGP,CoStar Group,Real Estate,False,12.0,mid,3.016586666666667,2024Q1
+WSM,"Williams-Sonoma, Inc.",Consumer Discretionary,False,12.0,mid,2.6150666666666664,2024Q1
+BKR,Baker Hughes,Energy,False,12.0,mid,2.233566666666667,2024Q1
+IBKR,Interactive Brokers,Financials,False,12.0,mid,2.170846666666667,2024Q1
+VMRK,Vivmark Residential,Real Estate,False,12.0,mid,1.993264285714286,2024Q1
+GS,Goldman Sachs,Financials,False,12.0,mid,1.9323733333333333,2024Q1
+EMR,Emerson Electric,Industrials,False,12.0,mid,1.8403066666666668,2024Q1
+MCHP,Microchip Technology,Information Technology,True,12.0,mid,1.8319666666666667,2024Q1
+TMO,Thermo Fisher Scientific,Health Care,False,12.0,mid,1.5139266666666666,2024Q1
+PGR,Progressive Corporation,Financials,False,12.0,mid,1.3741333333333332,2024Q1
+KMI,Kinder Morgan,Energy,False,12.0,mid,1.24004,2024Q1
+CI,Cigna,Health Care,False,12.0,mid,0.9837666666666666,2024Q1
+EME,Emcor,Industrials,False,12.0,mid,0.8716666666666666,2024Q1
+SYK,Stryker Corporation,Health Care,False,12.0,mid,0.5603933333333333,2024Q1
+RVTY,Revvity,Health Care,False,13.0,mid,3.2792533333333336,2024Q2
+AIG,American International Group,Financials,False,13.0,mid,3.2689133333333333,2024Q2
+SYY,Sysco,Consumer Staples,False,13.0,mid,2.05178,2024Q2
+NFLX,Netflix,Communication Services,False,13.0,mid,2.0450266666666668,2024Q2
+PCG,PG&E Corporation,Utilities,False,13.0,mid,1.3174866666666667,2024Q2
+T,AT&T,Communication Services,False,13.0,mid,1.2864866666666666,2024Q2
+GM,General Motors,Consumer Discretionary,False,13.0,mid,0.8617733333333334,2024Q2
+MS,Morgan Stanley,Financials,False,14.0,mid,1.93186,2024Q3
+CL,Colgate-Palmolive,Consumer Staples,False,14.0,mid,1.8647,2024Q3
+AMP,Ameriprise Financial,Financials,False,14.0,mid,1.7314666666666667,2024Q3
+AIZ,Assurant,Financials,False,14.0,mid,1.4318866666666668,2024Q3
+RCL,Royal Caribbean Group,Consumer Discretionary,False,14.0,mid,1.3596666666666666,2024Q3
+CEG,Constellation Energy,Utilities,False,14.0,mid,1.3491071428571428,2024Q3
+CBOE,Cboe Global Markets,Financials,False,14.0,mid,1.2672,2024Q3
+NI,NiSource,Utilities,False,14.0,mid,1.1490666666666667,2024Q3
+LHX,L3Harris,Industrials,False,14.0,mid,1.05734,2024Q3
+CNC,Centene Corporation,Health Care,False,14.0,mid,1.01586,2024Q3
+ARES,Ares Management,Financials,False,14.0,mid,0.9094333333333334,2024Q3
+XOM,ExxonMobil,Energy,False,14.0,mid,0.7868666666666667,2024Q3
+HCA,HCA Healthcare,Health Care,False,14.0,mid,0.7044400000000001,2024Q3
+USB,U.S. Bancorp,Financials,False,14.0,mid,0.64542,2024Q3
+HLT,Hilton Worldwide,Consumer Discretionary,False,15.0,w2,1.9145866666666669,2024Q4
+STT,State Street Corporation,Financials,False,15.0,w2,1.6352000000000002,2024Q4
+GEV,GE Vernova,Industrials,False,15.0,w2,1.58651,2024Q4
+RL,Ralph Lauren Corporation,Consumer Discretionary,False,15.0,w2,1.4893133333333333,2024Q4
+SOLV,Solventum,Health Care,False,15.0,w2,1.478622222222222,2024Q4
+ILMN,"Illumina, Inc.",Health Care,False,15.0,w2,1.43712,2024Q4
+CHTR,Charter Communications,Communication Services,False,15.0,w2,1.3536000000000001,2024Q4
+DHR,Danaher Corporation,Health Care,False,15.0,w2,1.33754,2024Q4
+ESS,Essex Property Trust,Real Estate,False,15.0,w2,1.2364533333333334,2024Q4
+GWW,W. W. Grainger,Industrials,False,15.0,w2,1.1852533333333333,2024Q4
+C,Citigroup,Financials,False,15.0,w2,1.0395933333333334,2024Q4
+FDX,FedEx,Industrials,False,15.0,w2,1.0138800000000001,2024Q4
+APO,Apollo Global Management,Financials,False,15.0,w2,0.99898,2024Q4
+TGT,Target Corporation,Consumer Staples,False,15.0,w2,0.9668666666666667,2024Q4
+KKR,KKR & Co.,Financials,False,15.0,w2,0.9649599999999999,2024Q4
+OXY,Occidental Petroleum,Energy,False,15.0,w2,0.8516733333333334,2024Q4
+CAT,Caterpillar Inc.,Industrials,False,15.0,w2,0.83266,2024Q4
+PSA,Public Storage,Real Estate,False,15.0,w2,0.7964933333333334,2024Q4
+CVNA,Carvana,Consumer Discretionary,False,15.0,w2,0.7500933333333334,2024Q4
+KVUE,Kenvue,Consumer Staples,False,15.0,w2,0.4204800000000001,2024Q4
+DXCM,Dexcom,Health Care,False,15.0,w2,0.36534,2024Q4
+SNDK,Sandisk,Information Technology,True,16.0,w2,6.602483333333333,2025Q1
+RJF,Raymond James Financial,Financials,False,16.0,w2,2.4216866666666665,2025Q1
+LOW,Lowe's,Consumer Discretionary,False,16.0,w2,1.8517333333333332,2025Q1
+NXPI,NXP Semiconductors,Information Technology,True,16.0,w2,1.5590733333333333,2025Q1
+DVN,Devon Energy,Energy,False,16.0,w2,1.21422,2025Q1
+CRL,Charles River Laboratories,Health Care,False,16.0,w2,1.1449933333333333,2025Q1
+HAL,Halliburton,Energy,False,16.0,w2,0.9054933333333334,2025Q1
+IVZ,Invesco,Financials,False,16.0,w2,0.7962333333333333,2025Q1
+CARR,Carrier Global,Industrials,False,16.0,w2,0.7004933333333334,2025Q1
+ZBH,Zimmer Biomet,Health Care,False,16.0,w2,0.5538266666666666,2025Q1
+FIS,Fidelity National Information Services,Financials,False,17.0,w2,4.05032,2025Q2
+WTW,Willis Towers Watson,Financials,False,17.0,w2,3.8471666666666664,2025Q2
+VRSN,Verisign,Information Technology,True,17.0,w2,2.68114,2025Q2
+TROW,T. Rowe Price,Financials,False,17.0,w2,2.0489785714285715,2025Q2
+NTRS,Northern Trust,Financials,False,17.0,w2,1.2305866666666667,2025Q2
+COF,Capital One,Financials,False,17.0,w2,1.1676866666666668,2025Q2
+CPRT,Copart,Industrials,False,17.0,w2,1.1418266666666665,2025Q2
+MAR,Marriott International,Consumer Discretionary,False,17.0,w2,1.1222533333333333,2025Q2
+UHS,Universal Health Services,Health Care,False,17.0,w2,1.0599533333333333,2025Q2
+LYV,Live Nation Entertainment,Communication Services,False,17.0,w2,1.02134,2025Q2
+AMGN,Amgen,Health Care,False,17.0,w2,0.8468133333333333,2025Q2
+LH,Labcorp,Health Care,False,17.0,w2,0.7569133333333333,2025Q2
+CMCSA,Comcast,Communication Services,False,17.0,w2,0.6822933333333333,2025Q2
+WMB,Williams Companies,Energy,False,17.0,w2,0.6384000000000001,2025Q2
+PNC,PNC Financial Services,Financials,False,17.0,w2,0.60168,2025Q2
+EXR,Extra Space Storage,Real Estate,False,17.0,w2,0.5860333333333334,2025Q2
+SYF,Synchrony Financial,Financials,False,17.0,w2,0.5517733333333333,2025Q2
+KIM,Kimco Realty,Real Estate,False,17.0,w2,0.41552,2025Q2
+Q,Qnity Electronics,Information Technology,True,18.0,w2,9.56655,2025Q3
+TRV,Travelers Companies (The),Financials,False,18.0,w2,2.0323266666666666,2025Q3
+COIN,Coinbase,Financials,False,18.0,w2,1.67708,2025Q3
+DIS,Walt Disney Company (The),Communication Services,False,18.0,w2,1.3992600000000002,2025Q3
+TTWO,Take-Two Interactive,Communication Services,False,18.0,w2,1.3835333333333333,2025Q3
+GIS,General Mills,Consumer Staples,False,18.0,w2,1.15554,2025Q3
+ALL,Allstate,Financials,False,18.0,w2,1.1535333333333333,2025Q3
+XEL,Xcel Energy,Utilities,False,18.0,w2,1.1185266666666667,2025Q3
+TT,Trane Technologies,Industrials,False,18.0,w2,0.9790133333333333,2025Q3
+AME,Ametek,Industrials,False,18.0,w2,0.9779466666666666,2025Q3
+XYL,Xylem Inc.,Industrials,False,18.0,w2,0.87148,2025Q3
+ABT,Abbott Laboratories,Health Care,False,18.0,w2,0.8483666666666667,2025Q3
+CB,Chubb Limited,Financials,False,18.0,w2,0.8403466666666667,2025Q3
+A,Agilent Technologies,Health Care,False,18.0,w2,0.8315666666666668,2025Q3
+TFC,Truist Financial,Financials,False,18.0,w2,0.8168400000000001,2025Q3
+NEE,NextEra Energy,Utilities,False,18.0,w2,0.7184133333333332,2025Q3
+O,Realty Income,Real Estate,False,18.0,w2,0.71338,2025Q3
+PPG,PPG Industries,Materials,False,18.0,w2,0.59398,2025Q3
+VLTO,Veralto,Industrials,False,18.0,w2,0.5578166666666666,2025Q3
+DUK,Duke Energy,Utilities,False,18.0,w2,0.5372066666666666,2025Q3
+ALB,Albemarle Corporation,Materials,False,18.0,w2,0.46247333333333335,2025Q3
+OTIS,Otis Worldwide,Industrials,False,18.0,w2,0.44152,2025Q3
+ALGN,Align Technology,Health Care,False,18.0,w2,0.43223333333333336,2025Q3
+AOS,A. O. Smith,Industrials,False,18.0,w2,0.39163333333333333,2025Q3
+CVX,Chevron Corporation,Energy,False,18.0,w2,0.3726066666666667,2025Q3
+CHD,Church & Dwight,Consumer Staples,False,18.0,w2,0.3525466666666667,2025Q3
+CPAY,Corpay,Financials,False,18.0,w2,0.29716666666666663,2025Q3
+ODFL,Old Dominion,Industrials,False,18.0,w2,0.24809333333333333,2025Q3
+SKYD,Skydance,Communication Services,False,19.0,w2,4.24975,2025Q4
+CBRE,CBRE Group,Real Estate,False,19.0,w2,2.30808,2025Q4
+CVS,CVS Health,Health Care,False,19.0,w2,1.5216333333333334,2025Q4
+AXP,American Express,Financials,False,19.0,w2,1.3954866666666668,2025Q4
+PFE,Pfizer,Health Care,False,19.0,w2,1.0210599999999999,2025Q4
+TKO,TKO Group Holdings,Communication Services,False,19.0,w2,0.825325,2025Q4
+COST,Costco,Consumer Staples,False,19.0,w2,0.7850933333333333,2025Q4
+CME,CME Group,Financials,False,19.0,w2,0.7559133333333333,2025Q4
+ULTA,Ulta Beauty,Consumer Discretionary,False,19.0,w2,0.74794375,2025Q4
+FITB,Fifth Third Bancorp,Financials,False,19.0,w2,0.6426866666666666,2025Q4
+GD,General Dynamics,Industrials,False,19.0,w2,0.60638,2025Q4
+IEX,IDEX Corporation,Industrials,False,19.0,w2,0.5594866666666667,2025Q4
+TPR,"Tapestry, Inc.",Consumer Discretionary,False,19.0,w2,0.52844,2025Q4
+PG,Procter & Gamble,Consumer Staples,False,19.0,w2,0.5214466666666666,2025Q4
+MMM,3M,Industrials,False,19.0,w2,0.5000133333333333,2025Q4
+DG,Dollar General,Consumer Staples,False,19.0,w2,0.48919375000000004,2025Q4
+PFG,Principal Financial Group,Financials,False,19.0,w2,0.4819133333333333,2025Q4
+KEY,KeyCorp,Financials,False,19.0,w2,0.4591733333333333,2025Q4
+CCL,Carnival Corporation,Consumer Discretionary,False,19.0,w2,0.4215733333333333,2025Q4
+AVY,Avery Dennison,Materials,False,19.0,w2,0.41606666666666664,2025Q4
+LII,Lennox International,Industrials,False,19.0,w2,0.37131333333333333,2025Q4
+WRB,W. R. Berkley Corporation,Financials,False,19.0,w2,0.30383333333333334,2025Q4
+HBAN,Huntington Bancshares,Financials,False,19.0,w2,0.26670000000000005,2025Q4
+ERIE,Erie Indemnity,Financials,False,20.0,w2,2.9996133333333335,2026Q1
+WST,West Pharmaceutical Services,Health Care,False,20.0,w2,1.0950466666666665,2026Q1
+BRO,Brown & Brown,Financials,False,20.0,w2,0.9561466666666667,2026Q1
+OKE,Oneok,Energy,False,20.0,w2,0.8149533333333333,2026Q1
+GL,Globe Life,Financials,False,20.0,w2,0.792,2026Q1
+UAL,United Airlines Holdings,Industrials,False,20.0,w2,0.7815066666666667,2026Q1
+EIX,Edison International,Utilities,False,20.0,w2,0.6817533333333333,2026Q1
+TXT,Textron,Industrials,False,20.0,w2,0.6532066666666666,2026Q1
+DVA,DaVita,Health Care,False,20.0,w2,0.48895999999999995,2026Q1
+EXE,Expand Energy,Energy,False,20.0,w2,0.4859466666666667,2026Q1
+FCX,Freeport-McMoRan,Materials,False,20.0,w2,0.48074,2026Q1
+WELL,Welltower,Real Estate,False,20.0,w2,0.44324,2026Q1
+DRI,Darden Restaurants,Consumer Discretionary,False,20.0,w2,0.4061666666666667,2026Q1
+WM,Waste Management,Industrials,False,20.0,w2,0.38804,2026Q1
+RF,Regions Financial Corporation,Financials,False,20.0,w2,0.36489999999999995,2026Q1
+ACGL,Arch Capital Group,Financials,False,20.0,w2,0.34256,2026Q1
+UNP,Union Pacific Corporation,Industrials,False,20.0,w2,0.32483333333333336,2026Q1
+CPT,Camden Property Trust,Real Estate,False,20.0,w2,0.30568666666666666,2026Q1
+BMY,Bristol Myers Squibb,Health Care,False,20.0,w2,0.2716533333333333,2026Q1
+BAX,Baxter International,Health Care,False,20.0,w2,0.22335333333333332,2026Q1
+EL,Estée Lauder Companies (The),Consumer Staples,False,21.0,w2,0.9316733333333332,2026Q2
+TPL,Texas Pacific Land Corporation,Energy,False,21.0,w2,0.7970333333333334,2026Q2
+WFC,Wells Fargo,Financials,False,21.0,w2,0.7468533333333334,2026Q2
+KMB,Kimberly-Clark,Consumer Staples,False,21.0,w2,0.5279266666666668,2026Q2
+CCI,Crown Castle,Real Estate,False,21.0,w2,0.49273333333333336,2026Q2
+UPS,United Parcel Service,Industrials,False,21.0,w2,0.4358866666666667,2026Q2
+GNRC,Generac,Industrials,False,21.0,w2,0.4128733333333333,2026Q2
+MDLZ,Mondelez International,Consumer Staples,False,21.0,w2,0.3635333333333334,2026Q2
+FAST,Fastenal,Industrials,False,21.0,w2,0.2954666666666667,2026Q2
+GE,GE Aerospace,Industrials,False,21.0,w2,0.2530466666666667,2026Q2
+FANG,Diamondback Energy,Energy,False,21.0,w2,0.2529666666666667,2026Q2
+DAL,Delta Air Lines,Industrials,False,21.0,w2,0.24689333333333335,2026Q2
+PSX,Phillips 66,Energy,False,21.0,w2,0.2288933333333333,2026Q2
+ROST,Ross Stores,Consumer Discretionary,False,21.0,w2,0.22215333333333334,2026Q2
+SO,Southern Company,Utilities,False,21.0,w2,0.19932,2026Q2
+WY,Weyerhaeuser,Real Estate,False,21.0,w2,0.10792,2026Q2
+KO,Coca-Cola Company (The),Consumer Staples,False,,never,1.1744733333333335,
+HD,Home Depot (The),Consumer Discretionary,False,,never,1.0123466666666667,
+MRNA,Moderna,Health Care,False,,never,0.9325466666666666,
+ECHO,EchoStar,Communication Services,False,,never,0.8998142857142858,
+LIN,Linde plc,Materials,False,,never,0.8919533333333333,
+SBAC,SBA Communications,Real Estate,False,,never,0.8381866666666666,
+TSCO,Tractor Supply,Consumer Discretionary,False,,never,0.8027133333333333,
+PWR,Quanta Services,Industrials,False,,never,0.79522,
+NRG,NRG Energy,Utilities,False,,never,0.7396733333333334,
+NSC,Norfolk Southern,Industrials,False,,never,0.7206357142857144,
+HUM,Humana,Health Care,False,,never,0.6733066666666667,
+PPL,PPL Corporation,Utilities,False,,never,0.6640266666666667,
+DOW,Dow Inc.,Materials,False,,never,0.6606266666666667,
+CMG,Chipotle Mexican Grill,Consumer Discretionary,False,,never,0.6478866666666666,
+FIX,Comfort Systems USA,Industrials,False,,never,0.6300866666666667,
+CTAS,Cintas,Industrials,False,,never,0.6019866666666667,
+EQT,EQT Corporation,Energy,False,,never,0.6011866666666666,
+DOC,Healthpeak Properties,Real Estate,False,,never,0.5928785714285715,
+CAH,Cardinal Health,Health Care,False,,never,0.58168,
+VST,Vistra Corp .,Utilities,False,,never,0.5771200000000001,
+HONA,Honeywell Aerospace,Industrials,False,,never,0.5639,
+L,Loews Corporation,Financials,False,,never,0.5637000000000001,
+MKC,McCormick & Company,Consumer Staples,False,,never,0.5630666666666666,
+KHC,Kraft Heinz,Consumer Staples,False,,never,0.5308866666666667,
+MLM,Martin Marietta Materials,Materials,False,,never,0.5293599999999999,
+RTX,RTX Corporation,Industrials,False,,never,0.5237066666666667,
+EOG,EOG Resources,Energy,False,,never,0.51726,
+MCD,McDonald's,Consumer Discretionary,False,,never,0.51596,
+HII,Huntington Ingalls Industries,Industrials,False,,never,0.47316,
+F,Ford Motor Company,Consumer Discretionary,False,,never,0.4442333333333333,
+GRMN,Garmin,Consumer Discretionary,False,,never,0.43495333333333336,
+SRE,Sempra,Utilities,False,,never,0.41586000000000006,
+EXC,Exelon,Utilities,False,,never,0.3952333333333333,
+PEG,Public Service Enterprise Group,Utilities,False,,never,0.39046000000000003,
+APD,Air Products,Materials,False,,never,0.38414000000000004,
+HAS,Hasbro,Consumer Discretionary,False,,never,0.3769133333333333,
+PRU,Prudential Financial,Financials,False,,never,0.37197333333333327,
+FERG,Ferguson Enterprises,Industrials,False,,never,0.34753125,
+BIIB,Biogen,Health Care,False,,never,0.3440533333333333,
+TDY,Teledyne Technologies,Information Technology,True,,never,0.3397466666666667,
+PEP,PepsiCo,Consumer Staples,False,,never,0.3374133333333333,
+HRL,Hormel Foods,Consumer Staples,False,,never,0.33502499999999996,
+LULU,Lululemon Athletica,Consumer Discretionary,False,,never,0.32415625,
+NOC,Northrop Grumman,Industrials,False,,never,0.31736,
+COP,ConocoPhillips,Energy,False,,never,0.3162,
+SW,Smurfit Westrock,Materials,False,,never,0.3101888888888889,
+CINF,Cincinnati Financial,Financials,False,,never,0.3082466666666666,
+WEC,WEC Energy Group,Utilities,False,,never,0.3044733333333333,
+SNA,Snap-on,Industrials,False,,never,0.29077333333333333,
+SPG,Simon Property Group,Real Estate,False,,never,0.2900466666666667,
+EVRG,Evergy,Utilities,False,,never,0.2897866666666667,
+DOV,Dover Corporation,Industrials,False,,never,0.28328666666666663,
+IFF,International Flavors & Fragrances,Materials,False,,never,0.2715333333333333,
+MAS,Masco,Industrials,False,,never,0.26926666666666665,
+AFL,Aflac,Financials,False,,never,0.26716,
+ZTS,Zoetis,Health Care,False,,never,0.26175333333333334,
+LEN,Lennar,Consumer Discretionary,False,,never,0.25808666666666663,
+WYNN,Wynn Resorts,Consumer Discretionary,False,,never,0.25795999999999997,
+FE,FirstEnergy,Utilities,False,,never,0.25572666666666666,
+ABBV,AbbVie,Health Care,False,,never,0.24504,
+CSX,CSX Corporation,Industrials,False,,never,0.24414666666666665,
+PM,Philip Morris International,Consumer Staples,False,,never,0.23725333333333334,
+GILD,Gilead Sciences,Health Care,False,,never,0.23276,
+PNR,Pentair,Industrials,False,,never,0.23056000000000001,
+SBUX,Starbucks,Consumer Discretionary,False,,never,0.22610666666666665,
+FSLR,First Solar,Information Technology,True,,never,0.21866,
+LUV,Southwest Airlines,Industrials,False,,never,0.2185,
+AEP,American Electric Power,Utilities,False,,never,0.21778,
+D,Dominion Energy,Utilities,False,,never,0.21640666666666666,
+TSN,Tyson Foods,Consumer Staples,False,,never,0.21638,
+BF.B,Brown–Forman,Consumer Staples,False,,never,0.21535625,
+STLD,Steel Dynamics,Materials,False,,never,0.2126,
+DPZ,Domino's,Consumer Discretionary,False,,never,0.21037333333333336,
+IP,International Paper,Materials,False,,never,0.21014666666666668,
+VLO,Valero Energy,Energy,False,,never,0.20618666666666666,
+AMCR,Amcor,Materials,False,,never,0.19888666666666666,
+ADM,Archer Daniels Midland,Consumer Staples,False,,never,0.19392666666666666,
+CRH,CRH plc,Materials,False,,never,0.1895090909090909,
+ETR,Entergy,Utilities,False,,never,0.18885333333333335,
+WAB,Wabtec,Industrials,False,,never,0.18804666666666667,
+STZ,Constellation Brands,Consumer Staples,False,,never,0.18792,
+HST,Host Hotels & Resorts,Real Estate,False,,never,0.1832133333333333,
+FRT,Federal Realty Investment Trust,Real Estate,False,,never,0.1805733333333333,
+WAT,Waters Corporation,Health Care,False,,never,0.17678666666666665,
+CLX,Clorox,Consumer Staples,False,,never,0.17486666666666664,
+PNW,Pinnacle West Capital,Utilities,False,,never,0.17465333333333335,
+CMI,Cummins,Industrials,False,,never,0.16994666666666666,
+SJM,J.M. Smucker Company (The),Consumer Staples,False,,never,0.16959333333333332,
+BSX,Boston Scientific,Health Care,False,,never,0.1695142857142857,
+MAA,Mid-America Apartment Communities,Real Estate,False,,never,0.16946666666666665,
+PCAR,Paccar,Industrials,False,,never,0.16903999999999997,
+KDP,Keurig Dr Pepper,Consumer Staples,False,,never,0.16739999999999997,
+FOXA,Fox Corporation (Class A),Communication Services,False,,never,0.16721333333333332,
+DHI,D. R. Horton,Consumer Discretionary,False,,never,0.16646666666666665,
+NUE,Nucor,Materials,False,,never,0.16571333333333332,
+EW,Edwards Lifesciences,Health Care,False,,never,0.16527333333333333,
+TJX,TJX Companies,Consumer Discretionary,False,,never,0.16386,
+DE,Deere & Company,Industrials,False,,never,0.16218666666666667,
+JBHT,J.B. Hunt,Industrials,False,,never,0.15836666666666666,
+PH,Parker Hannifin,Industrials,False,,never,0.15684,
+INVH,Invitation Homes,Real Estate,False,,never,0.15623333333333334,
+ES,Eversource Energy,Utilities,False,,never,0.15504,
+NCLH,Norwegian Cruise Line Holdings,Consumer Discretionary,False,,never,0.1507933333333333,
+MGM,MGM Resorts,Consumer Discretionary,False,,never,0.15000666666666665,
+STE,Steris,Health Care,False,,never,0.14902,
+MOS,Mosaic Company (The),Materials,False,,never,0.14145333333333332,
+ALLE,Allegion,Industrials,False,,never,0.13317333333333334,
+CNP,CenterPoint Energy,Utilities,False,,never,0.13238,
+MTB,M&T Bank,Financials,False,,never,0.12725333333333333,
+URI,United Rentals,Industrials,False,,never,0.12377333333333332,
+COR,Cencora,Health Care,False,,never,0.12357333333333334,
+IR,Ingersoll Rand,Industrials,False,,never,0.11908666666666666,
+NKE,"Nike, Inc.",Consumer Discretionary,False,,never,0.11907333333333332,
+GPC,Genuine Parts Company,Consumer Discretionary,False,,never,0.11879333333333333,
+ORLY,O'Reilly Automotive,Consumer Discretionary,False,,never,0.11808666666666667,
+ITW,Illinois Tool Works,Industrials,False,,never,0.11657333333333335,
+MO,Altria,Consumer Staples,False,,never,0.11283333333333334,
+JNJ,Johnson & Johnson,Health Care,False,,never,0.11270000000000001,
+VTR,Ventas,Real Estate,False,,never,0.09934666666666667,
+AWK,American Water Works,Utilities,False,,never,0.09157857142857143,
+TXN,Texas Instruments,Information Technology,True,,never,0.09144666666666668,
+PLD,Prologis,Real Estate,False,,never,0.09136000000000001,
+MRK,Merck & Co.,Health Care,False,,never,0.08992666666666667,
+SWK,Stanley Black & Decker,Industrials,False,,never,0.08965333333333333,
+LLY,Lilly (Eli),Health Care,False,,never,0.08528666666666668,
+CF,CF Industries,Materials,False,,never,0.08275333333333332,
+TRGP,Targa Resources,Energy,False,,never,0.07866,
+PODD,Insulet Corporation,Health Care,False,,never,0.07807333333333334,
+CASY,Casey's,Consumer Staples,False,,never,0.074675,
+LNT,Alliant Energy,Utilities,False,,never,0.07191333333333333,
+SHW,Sherwin-Williams,Materials,False,,never,0.06341333333333334,
+REGN,Regeneron Pharmaceuticals,Health Care,False,,never,0.05772666666666667,
+AEE,Ameren,Utilities,False,,never,0.057593333333333344,
+BALL,Ball Corporation,Materials,False,,never,0.055606666666666665,
+HSY,Hershey Company (The),Consumer Staples,False,,never,0.05507692307692307,
+PHM,PulteGroup,Consumer Discretionary,False,,never,0.048600000000000004,
+CMS,CMS Energy,Utilities,False,,never,0.04430666666666667,
+NEM,Newmont,Materials,False,,never,0.043686666666666665,
+DLTR,Dollar Tree,Consumer Staples,False,,never,0.03602,
+INCY,Incyte,Health Care,False,,never,0.03575333333333333,
+LVS,Las Vegas Sands,Consumer Discretionary,False,,never,0.03457999999999999,
+MPC,Marathon Petroleum,Energy,False,,never,0.03407333333333333,
+ROL,"Rollins, Inc.",Industrials,False,,never,0.03292666666666667,
+HUBB,Hubbell Incorporated,Industrials,False,,never,0.032073333333333336,
+VMC,Vulcan Materials Company,Materials,False,,never,0.030106666666666667,
+LYB,LyondellBasell,Materials,False,,never,0.028046666666666664,
+BA,Boeing,Industrials,False,,never,0.02715333333333333,
+APA,APA Corporation,Energy,False,,never,0.023766666666666665,
+REG,Regency Centers,Real Estate,False,,never,0.017313333333333333,
+VRTX,Vertex Pharmaceuticals,Health Care,False,,never,0.014153333333333332,
+TDG,TransDigm Group,Industrials,False,,never,0.013773333333333334,
+VTRS,Viatris,Health Care,False,,never,0.012873333333333332,
+DTE,DTE Energy,Utilities,False,,never,0.0121,
+ATO,Atmos Energy,Utilities,False,,never,0.0,
+AZO,AutoZone,Consumer Discretionary,False,,never,0.0,
+BG,Bunge Global,Consumer Staples,False,,never,0.0,
+EG,Everest Group,Financials,False,,never,0.0,
+HWM,Howmet Aerospace,Industrials,False,,never,0.0,
+MET,MetLife,Financials,False,,never,0.0,
+MNST,Monster Beverage,Consumer Staples,False,,never,0.0,
+PKG,Packaging Corporation of America,Materials,False,,never,0.0,
+RSG,Republic Services,Industrials,False,,never,0.0,
+VICI,Vici Properties,Real Estate,False,,never,0.0,
+TECH,Bio-Techne,Health Care,False,,never,,

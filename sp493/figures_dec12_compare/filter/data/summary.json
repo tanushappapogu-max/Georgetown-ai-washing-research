@@ -1,0 +1,129 @@
+{
+ "mode": "filter",
+ "TH": 3,
+ "glance": {
+  "S&P 493 tech": {
+   "pre_pct": 0.47123436853002065,
+   "post_pct": 5.292153095684802,
+   "ratio": 11.230405609406773,
+   "ci_lo_pp": 4.0469903104691145,
+   "ci_hi_pp": 5.600092267383823,
+   "share_up": 0.9857142857142858,
+   "firms_both": 70.0
+  },
+  "S&P 493 non-tech": {
+   "pre_pct": 0.07593946428571428,
+   "post_pct": 0.6496751221100618,
+   "ratio": 8.555171256749023,
+   "ci_lo_pp": 0.49003063791414647,
+   "ci_hi_pp": 0.6703008772511493,
+   "share_up": 0.8957816377171216,
+   "firms_both": 403.0
+  }
+ },
+ "talk_now_pre": [
+  4.357142857142858,
+  48.292682926829265
+ ],
+ "buckets": {
+  "never": 166,
+  "w2": 134,
+  "pre": 72,
+  "w1": 62,
+  "mid": 53
+ },
+ "ripple": {
+  "lag_nontech_vs_tech_years": 3.103098788672572,
+  "lag_tech_vs_mag7_years": 3.172153851283686,
+  "tech_last4_pct": 7.629600694444445,
+  "nontech_last4_pct": 1.3008975136079521
+ },
+ "sectors_last4_pct": {
+  "Communication Services": 80.69852941176471,
+  "Consumer Discretionary": 42.61363636363636,
+  "Consumer Staples": 27.510233382209186,
+  "Energy": 34.88095238095238,
+  "Financials": 81.66666666666667,
+  "Health Care": 43.39567504383402,
+  "Industrials": 43.30632716049382,
+  "Information Technology": 94.44444444444446,
+  "Materials": 16.666666666666664,
+  "Real Estate": 47.01149425287356,
+  "Utilities": 14.655172413793103
+ },
+ "sectors_now_pct": {
+  "Communication Services": 94.11764705882352,
+  "Consumer Discretionary": 38.63636363636363,
+  "Consumer Staples": 32.25806451612903,
+  "Energy": 38.095238095238095,
+  "Financials": 88.0,
+  "Health Care": 47.45762711864407,
+  "Industrials": 41.9753086419753,
+  "Information Technology": 95.83333333333334,
+  "Materials": 12.5,
+  "Real Estate": 41.37931034482759,
+  "Utilities": 13.793103448275861
+ },
+ "who_median_pct": {
+  "Information Technology": 6.776725000000001,
+  "Communication Services": 2.183975,
+  "Financials": 2.1701,
+  "Real Estate": 0.5801875000000001,
+  "Health Care": 0.441025,
+  "Consumer Discretionary": 0.4232625,
+  "Industrials": 0.38775,
+  "Energy": 0.37112500000000004,
+  "Consumer Staples": 0.251675,
+  "Utilities": 0.1772875,
+  "Materials": 0.144775
+ },
+ "who_top_nontech": [
+  [
+   "FactSet",
+   10.086125
+  ],
+  [
+   "Verisk",
+   9.9167
+  ],
+  [
+   "IQVIA",
+   8.889175
+  ],
+  [
+   "C.H. Robinson",
+   8.859575
+  ],
+  [
+   "Booking",
+   8.57635
+  ],
+  [
+   "Airbnb",
+   8.33755
+  ],
+  [
+   "Moody's",
+   7.755025000000001
+  ],
+  [
+   "News",
+   7.415575
+  ],
+  [
+   "Expedia",
+   7.22315
+  ],
+  [
+   "Veeva",
+   7.21805
+  ]
+ ],
+ "within_source_ratio": {
+  "fool": 8.901725386266648,
+  "secondary": 10.272885691809915,
+  "official": 18.329031196702417
+ },
+ "n_calls": 10491,
+ "n_firms": 487
+}
