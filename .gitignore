@@ -37,6 +37,8 @@ sp493/validation/labels/
 sp493/validation/*adjudicat*.csv
 sp493/validation/ai_talk_sheet_*.csv
 sp493/validation/ai_talk_labels*.csv
+sp493/validation/tone_sheet_*.csv
+sp493/validation/tone_labels*.csv
 sp493/validation/validation_sample_v2*.csv
 
 # ---------------------------------------------------------------- our model: token windows, weights and per-sentence scores
