@@ -1,0 +1,7 @@
+stage 2: 888 human-coded sentences; labels per head: {'about_ai': 888, 'tone': 183, 'specificity': 0, 'actuality': 0}
+fold 0: trained on 721, predicted 167 (saved)
+fold 1: trained on 687, predicted 201 (saved)
+fold 2: trained on 718, predicted 170 (saved)
+fold 3: trained on 708, predicted 180 (saved)
+fold 4: trained on 718, predicted 170 (saved)
+temperatures: {'about_ai': 1.557, 'tone': 2.479, 'specificity': 1.0, 'actuality': 1.0} | saved final model; run evaluate.py next

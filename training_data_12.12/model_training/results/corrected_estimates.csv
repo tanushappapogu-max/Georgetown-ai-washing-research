@@ -1,0 +1,19 @@
+measure,group,period,model_only,corrected,ci_lo,ci_hi,coded_sentences,population_sentences
+ai_share,all,before ChatGPT,0.00407,0.00371,0.00238,0.00464,296,1632614
+ai_share,all,after ChatGPT,0.02726,0.02258,0.01288,0.02799,592,3537152
+ai_share,tech,before ChatGPT,0.01484,0.01582,0.01484,0.0176,55,234023
+ai_share,tech,after ChatGPT,0.10757,0.10808,0.10282,0.11323,145,518083
+ai_share,non-tech,before ChatGPT,0.00227,0.00169,0.00016,0.00272,241,1398591
+ai_share,non-tech,after ChatGPT,0.01348,0.0079,-0.00339,0.01385,447,3019069
+ai_share_unflagged_uncorrected,all,before ChatGPT,0.00407,0.00371,0.00232,0.00468,192,1632614
+ai_share_unflagged_uncorrected,all,after ChatGPT,0.02726,0.02711,0.0259,0.02831,384,3537152
+ai_share_unflagged_uncorrected,tech,before ChatGPT,0.01484,0.01582,0.01484,0.0176,45,234023
+ai_share_unflagged_uncorrected,tech,after ChatGPT,0.10757,0.10808,0.10274,0.11329,121,518083
+ai_share_unflagged_uncorrected,non-tech,before ChatGPT,0.00227,0.00169,0.00016,0.00272,147,1398591
+ai_share_unflagged_uncorrected,non-tech,after ChatGPT,0.01348,0.01321,0.01226,0.01395,263,3019069
+positive_ai_share_of_core,all,before ChatGPT,0.39078,0.48837,0.3312,0.6438,59,2315
+positive_ai_share_of_core,all,after ChatGPT,0.43057,0.37661,0.27182,0.47958,118,49669
+positive_ai_share_of_core,tech,before ChatGPT,0.4717,0.65362,0.47841,0.78921,22,1151
+positive_ai_share_of_core,tech,after ChatGPT,0.44716,0.42359,0.33646,0.51744,56,28721
+positive_ai_share_of_core,non-tech,before ChatGPT,0.31077,0.32497,0.08858,0.57727,37,1164
+positive_ai_share_of_core,non-tech,after ChatGPT,0.40783,0.31219,0.12112,0.51446,62,20948

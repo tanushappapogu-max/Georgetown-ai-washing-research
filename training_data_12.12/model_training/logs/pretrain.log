@@ -1,0 +1,22 @@
+20.6M parameters on cuda; 5,143,918 training windows, 25,848 held out; 40000 steps of 128; checkpoint every 2000 steps
+step 2000: train 5.507  held-out 3.671 (acc 38.1%)  6.6 min
+step 4000: train 3.475  held-out 3.104 (acc 44.5%)  13.5 min
+step 6000: train 3.132  held-out 2.861 (acc 47.2%)  20.3 min
+step 8000: train 2.949  held-out 2.715 (acc 49.0%)  27.2 min
+step 10000: train 2.822  held-out 2.597 (acc 50.5%)  34.1 min
+step 12000: train 2.718  held-out 2.506 (acc 51.8%)  41.0 min
+step 14000: train 2.630  held-out 2.438 (acc 52.9%)  47.9 min
+step 16000: train 2.562  held-out 2.379 (acc 53.6%)  54.8 min
+step 18000: train 2.502  held-out 2.330 (acc 54.3%)  61.6 min
+step 20000: train 2.446  held-out 2.283 (acc 55.0%)  68.4 min
+step 22000: train 2.395  held-out 2.237 (acc 55.6%)  75.2 min
+step 24000: train 2.352  held-out 2.196 (acc 56.3%)  82.1 min
+step 26000: train 2.314  held-out 2.157 (acc 56.8%)  88.9 min
+step 28000: train 2.280  held-out 2.124 (acc 57.3%)  95.7 min
+step 30000: train 2.249  held-out 2.100 (acc 57.6%)  102.6 min
+step 32000: train 2.223  held-out 2.072 (acc 58.2%)  109.5 min
+step 34000: train 2.201  held-out 2.055 (acc 58.5%)  116.4 min
+step 36000: train 2.180  held-out 2.038 (acc 58.7%)  123.2 min
+step 38000: train 2.167  held-out 2.027 (acc 58.9%)  130.0 min
+step 40000: train 2.158  held-out 2.016 (acc 59.0%)  136.9 min
+done: 40000 steps, best held-out loss 2.016

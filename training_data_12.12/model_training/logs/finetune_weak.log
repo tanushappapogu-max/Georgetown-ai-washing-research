@@ -1,0 +1,15 @@
+stage 1: 888 human-coded sentences left out
+stage 1: 110,454 weakly labeled windows; about_ai 110,454, tone 49,970, specificity 37,705, actuality 13,674
+  step 500/6000 loss 1.347
+  step 1000/6000 loss 0.431
+  step 1500/6000 loss 0.432
+  step 2000/6000 loss 0.027
+  step 2500/6000 loss 0.477
+  step 3000/6000 loss 0.097
+  step 3500/6000 loss 0.004
+  step 4000/6000 loss 0.205
+  step 4500/6000 loss 0.267
+  step 5000/6000 loss 0.212
+  step 5500/6000 loss 0.174
+  step 6000/6000 loss 0.240
+saved stage1.pt
