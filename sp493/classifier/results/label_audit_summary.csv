@@ -1,0 +1,19 @@
+section,group,metric,value
+counts,all,sample_units,900
+counts,all,labels_available,900
+counts,all,excluded,0
+counts,all,unresolved,0
+counts,all,missing,0
+counts,all,unclear_not_excluded,0
+counts,all,eligible,900
+counts,all,eligible_positive,187
+counts,all,eligible_negative,713
+counts,all,double_coded,0
+counts,all,coder_disagreements,0
+coding,all,adjudicated_value_present,900
+coding,all,coder1_labeled,900
+coding,all,coder2_labeled,0
+coding,all,gold source: adjudicated,900
+agreement,all,percent_agreement,insufficient labeled observations
+agreement,all,kappa_3cat,insufficient labeled observations
+agreement,all,kappa_binary,insufficient labeled observations

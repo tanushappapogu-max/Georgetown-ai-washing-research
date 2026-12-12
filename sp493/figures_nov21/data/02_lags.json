@@ -1,0 +1,67 @@
+{
+ "mag7_to_sp493_tech": {
+  "follower_last4q_level_pct": 7.6296,
+  "leader_reached_it_in": "2022Q4",
+  "leader_crossing_index": 6.8114,
+  "lag_years": 3.172,
+  "ci95_years": [
+   2.56,
+   3.36
+  ],
+  "bootstrap_draws_with_a_crossing": 997,
+  "leader_firms": 6,
+  "follower_firms": 72,
+  "nov13_lag_years": 3.173,
+  "nov13_follower_level_pct": 7.6054
+ },
+ "sp493_tech_to_non_tech": {
+  "follower_last4q_level_pct": 1.3009,
+  "leader_reached_it_in": "2023Q1",
+  "leader_crossing_index": 7.0876,
+  "lag_years": 3.103,
+  "ci95_years": [
+   3.01,
+   3.18
+  ],
+  "bootstrap_draws_with_a_crossing": 1000,
+  "leader_firms": 72,
+  "follower_firms": 415,
+  "nov13_lag_years": 3.104,
+  "nov13_follower_level_pct": 1.2955
+ },
+ "bootstrap": {
+  "type": "firm-cluster, firms resampled within each group",
+  "draws": 1000,
+  "seed": 20261107
+ },
+ "today_index": 19.5,
+ "quarters": [
+  "2021Q1",
+  "2021Q2",
+  "2021Q3",
+  "2021Q4",
+  "2022Q1",
+  "2022Q2",
+  "2022Q3",
+  "2022Q4",
+  "2023Q1",
+  "2023Q2",
+  "2023Q3",
+  "2023Q4",
+  "2024Q1",
+  "2024Q2",
+  "2024Q3",
+  "2024Q4",
+  "2025Q1",
+  "2025Q2",
+  "2025Q3",
+  "2025Q4",
+  "2026Q1",
+  "2026Q2"
+ ],
+ "note": "Mag 7 series: the 6 firms with sentence-comparable calls (Amazon's Whisper units excluded), from 2021 Q4. Its interval rests on 6 clusters and is wide by construction.",
+ "figure_values": {
+  "lag_years_tech_vs_mag7": 3.172153851283686,
+  "lag_years_nontech_vs_tech": 3.103098788672572
+ }
+}

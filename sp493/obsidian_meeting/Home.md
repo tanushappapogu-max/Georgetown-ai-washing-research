@@ -19,6 +19,7 @@ Caveat to raise alongside these: the transcript source changes over the period (
 - [[Fig 3 - Generative vs agent vocabulary]]
 - [[Fig 4 - Core share by sector]]
 - [[Fig 5 - Source mix by quarter]]
+- [[Figure 2 - Filter hits by term strength]] (paper version of the "model problem" figure)
 
 Board for the meeting: [[Meeting.canvas]]
 
