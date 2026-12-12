@@ -1,5 +1,6 @@
-"""Quick tone coding: a short list of AI sentences for two coders (Tanush, Advik) to mark positive / neutral /
-negative in about 30 minutes each. Tone only; companion to build_ai_talk_sample.py (task 2, all four columns).
+"""Quick tone and timing coding: a short list of AI sentences for two coders (Tanush, Advik) to mark tone
+(positive / neutral / negative) and actuality (realized / planned / hypothetical, the codebook's categories) in
+about 40 minutes each. Companion to build_ai_talk_sample.py (task 2, which adds specificity).
 
 Reads   training_data_12.12/model_training/scores/probs.npy (Dec 12 model, one row per window; Git LFS)
         sp493/model/out/windows/meta.csv.gz (window row -> unit id), sp493/analysis_full/sentences.csv.gz (text)
@@ -21,7 +22,8 @@ sample) scale results back to the whole population. Selection is deterministic (
 
 Double coding: items run through a cycle of 7, one shared and three to each coder, so --total 175 gives 25 shared
 and 100 per coder. Each sheet is shuffled on its own and carries opaque ids, so a coder cannot tell which items are
-shared. The tone column takes positive / neutral / negative, or not_ai when the sentence is not really about AI.
+shared. The tone column takes positive / neutral / negative, or not_ai when the sentence is not really about AI
+(actuality is then left blank). The coders work in Google Sheets copies (Drive > Georgetown Research > Tone coding).
 Usage: python sp493/validation/build_tone_sample.py [--total 175] [--seed 20261212]
 """
 import argparse
@@ -50,7 +52,7 @@ HUMAN = ROOT / "training_data_12.12" / "model_training" / "labels" / "human_labe
 OUT = HERE
 TONES = ["positive", "neutral", "negative"]       # probs.npy columns 2-4 (config.HEADS order)
 CODERS = ["tanush", "advik"]
-SHEET_COLUMNS = ["item_id", "previous_unit", "text", "next_unit", "tone", "notes"]
+SHEET_COLUMNS = ["item_id", "previous_unit", "text", "next_unit", "tone", "actuality", "notes"]
 csv.field_size_limit(10 ** 7)
 
 
@@ -140,7 +142,7 @@ def main():
     key_rows, sheets = [], {c: [] for c in CODERS}
     for (c, r), a, iid in zip(picked, assigned, ids):
         prev_u, next_u = neighbours(r.unit_id)
-        row = [iid, text_of.get(prev_u, ""), r.text, text_of.get(next_u, ""), "", ""]
+        row = [iid, text_of.get(prev_u, ""), r.text, text_of.get(next_u, ""), "", "", ""]
         for coder in CODERS:
             if a in ("both", coder):
                 sheets[coder].append(row)
