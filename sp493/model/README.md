@@ -17,16 +17,17 @@ running, planned or hypothetical?) is the head that adds texture to the waves.
 
 Diagrams: `figures/architecture_pipeline.png` (the whole pipeline) and `figures/architecture_model.png` (the model).
 
-## Where it stands (Dec 10, 2026)
+## Where it stands (Dec 12, 2026)
 
-**Ready to train.** Nothing is waiting on anyone: build the bundle, upload it, and Run all in Colab.
+**Run 1 is trained** (Dec 11, on a Colab T4): its numbers are in `results/`. The v2 model (below) is set up and
+tested, and not trained yet.
 
 | | State |
 |---|---|
 | Tokenizer, windows, weak labels | Done. All 5,169,766 windows, their metadata and their weak labels were re-derived from the corpus and matched |
 | Human labels | **Done.** Prof. Schloetzer coded all 900 sentences by hand; 888 are in our corpus and linked to their windows |
 | Training, evaluation, scoring and bias-correction code | Done and tested; the whole notebook was rehearsed with the real labels and a tiny model |
-| Pretraining and everything after it | **Not run yet** |
+| Pretraining and everything after it | **Done Dec 11** (run 1): `results/`, and the trained model under `training_data_12.12/model_training/` |
 
 ### The human labels
 
@@ -93,12 +94,12 @@ the AI share both with and without that correction.
 | Tokenizer | `tokenizer.py`, `check_tokenizer.py` | sentences | `out/tokenizer.json` (committed) | done |
 | Windows | `windows.py` | sentences, tokenizer | `out/windows/` (5,169,766 windows) | done |
 | Weak labels | `weak_labels.py` | sentences | `out/weak_labels/` | done |
-| 0. Pretrain | `pretrain.py` | windows | `out/checkpoints/encoder_pretrained.pt` | to run on Colab |
+| 0. Pretrain | `pretrain.py` | windows | `out/checkpoints/encoder_pretrained.pt` | done Dec 11 (run 1) |
 | Human labels | `build_v2_key.py`, `labels.py --v2` | the coded sheet | `sample_v2_key.csv` (committed), `out/human_labels/human_labels.csv` | done |
-| 1. Weak stage | `finetune.py --stage weak` | pretrained encoder, weak labels, human labels (to leave those sentences out) | `out/checkpoints/stage1.pt` | to run on Colab |
-| 2. Human stage | `finetune.py --stage human` | stage 1, human labels | five fold models, `final.pt`, out-of-fold predictions | to run on Colab |
-| Evaluate | `evaluate.py` | out-of-fold predictions | `results/eval_report.md`, `eval_metrics.json` (committed) | to run on Colab |
-| 3. Score | `score_corpus.py` | the fold models | `out/scores/probs.npy`; `results/call_scores.csv`, `corrected_estimates.csv` (committed) | to run on Colab |
+| 1. Weak stage | `finetune.py --stage weak` | pretrained encoder, weak labels, human labels (to leave those sentences out) | `out/checkpoints/stage1.pt` | done Dec 11 (run 1) |
+| 2. Human stage | `finetune.py --stage human` | stage 1, human labels | five fold models, `final.pt`, out-of-fold predictions | done Dec 11 (run 1) |
+| Evaluate | `evaluate.py` | out-of-fold predictions | `results/eval_report.md`, `eval_metrics.json` (committed) | done Dec 11 (run 1) |
+| 3. Score | `score_corpus.py` | the fold models | `out/scores/probs.npy`; `results/call_scores.csv`, `corrected_estimates.csv` (committed) | done Dec 11 (run 1) |
 
 What the weak labels cover (`out/weak_labels/summary.json`):
 
@@ -129,8 +130,10 @@ the coding guide, never from the human labels the model is tested on.
 | `dsl.py` | The bias correction (design-based supervised learning, Egami et al. 2023), with a stratified bootstrap interval |
 | `checkpoint.py` | Crash-safe saving and loading, and a record of every run's settings |
 | `pack_for_colab.py`, `colab_train.ipynb` | Training on Google Colab |
+| `v2_labels.py`, `tone_time.py`, `colab_train_v2.ipynb` | The v2 model (below): its human labels, its report, and its Colab notebook |
 
-Tests: `tests/test_model.py`, `tests/test_v2_labels.py`, `tests/test_tokenizer.py`, `tests/test_check_tokenizer.py`.
+Tests: `tests/test_model.py`, `tests/test_v2_labels.py`, `tests/test_tokenizer.py`, `tests/test_check_tokenizer.py`,
+`tests/test_time_rules.py` (the time rules of the v2 model).
 
 ## Training on Colab
 
@@ -183,6 +186,98 @@ The weak and human stages also run on the laptop (minutes to under an hour).
 Task 2 (400 AI sentences coded for tone, specificity and actuality; `sp493/validation/AI_TALK_CODING_GUIDE.md`) is drafted
 but was never sent. Without it, specificity, actuality and washing stay unreported.
 
+## The v2 model (second run, added Dec 12, 2026)
+
+Run 1's four heads retrained with more human labels, plus a **time** head, on the **same pretrained encoder** (no new
+pretraining). It is trained and scored as its own model, so run 1 stays exactly as pre-registered. It was added after
+run 1's results were seen: report it as a disclosed second run, next to run 1, never as part of it or in its place.
+Choose it with `SP493_MODEL=v2`; every script then reads and writes `out/v2/` and `results_v2/` instead of run 1's
+files. ("v2" here means the second model. The "v2 coding sheet" that `labels.py` reads is Prof. Schloetzer's
+888-sentence sample, which both models train on; `v2_labels.py` builds the second model's labels from it and from
+the tone sample.)
+
+| Head | Categories | Asked of | Human labels (Dec 12) |
+|---|---|---|---|
+| about_ai | yes / no | every sentence | 1,063: Prof. Schloetzer's 888 and the tone sample's 175 |
+| tone | positive / neutral / negative | AI sentences | 347: his 183 and 164 from the tone sample |
+| actuality | realized / planned / hypothetical | AI sentences | 165, all from the tone sample |
+| specificity | quantified / concrete / vague | AI sentences | none: rules only, not reported |
+| time | future / present / past | every sentence | none yet: rules only, **exploratory** |
+
+**The tone sample** (`sp493/validation/build_tone_sample.py`, `TONE_CODING_GUIDE.md`): 175 sentences that both the
+keyword filter and run 1 call AI, drawn in six strata (before or after ChatGPT, by run 1's tone) and coded by hand by
+Advik and Tanush, 100 each with 25 coded by both. On those 25 they gave the same tone on 23 and the same actuality on
+all 25. A sentence coded twice keeps a value only where they agree. `v2_labels.py` reads the two returned sheets
+(.xlsx or .csv), checks them against `tone_key.csv`, and writes `out/v2/human_labels/`.
+
+**What it is for.** Is positive AI talk about things that are already real, or about the future?
+- *Inside AI talk, with human codes:* tone crossed with actuality. The coders alone already answer part of it
+  (`results_v2/tone_time.md`, view 1); the model extends it to every AI sentence, and `corrected_estimates.csv` corrects
+  the model with the coders (the `*_of_tone_frame` rows).
+- *Across the whole call, exploratory:* the time head reads every sentence as future, present or past, so calls can
+  be compared: does a call with more positive AI talk also talk more about the future in the rest of the call?
+  (`tone_time.md`, views 2 and 3). That is a correlation, not a cause.
+
+**How time is trained, and why it is exploratory.** Nobody has coded time yet. `weak_labels.py` labels 86% of
+sentences by rule. Of those, 17.3% are future (will, expect, plan to, guidance, next year, could become..., after
+taking out call logistics, the legal disclaimer and expectations looked back on), 22.7% past (results and events)
+and 59.9% present. In spot checks while the rules were written (50 to 70 sentences at a time, read by eye), roughly
+9 in 10 of the future labels were right; the usual misses are call logistics and a past sentence with a
+forward-looking clause. A present sentence built on a past participle ("AI is built into every product") is read as
+past. That is a spot check, not a validation.
+
+Stage 1 trains the head on a plain random sample of those labels (each step: run 1's batch of 64 from the balanced
+sample, plus 64 time sentences), so its probabilities come out at natural rates. Stage 2 keeps training it on rule
+labels while the human labels tune the other heads, because a head left alone there drifts: on run 1's saved models,
+specificity (whose rules cover most AI sentences) changed its answer on under 1% of sentences in stage 2, but
+actuality (whose rules cover few) changed on up to 1 in 5. `eval_report.md` shows how well the time head reproduces
+its rules on the 1,063 coded sentences, which it never trains on, and how its answers line up with the coders'
+actuality codes. Neither is validation.
+
+To validate it: `python sp493/model/v2_labels.py --make-time-sheet` writes the 888 sentences, shuffled, with an empty
+`time` column. Code at least 300 from the top by hand (`sp493/validation/TIME_CODING_GUIDE.md`), rerun `v2_labels.py`
+with `--time`, and train again. The reports then test time against those codes, drop the "exploratory" warnings and
+add a corrected `future_share`.
+
+**To run it** (under an hour on a free Colab T4, an estimate from run 1's timings):
+
+```bash
+python sp493/model/v2_labels.py --tone "<Advik's coded sheet>" "<Tanush's coded sheet>"   # out/v2/human_labels/
+SP493_MODEL=v2 python sp493/model/weak_labels.py                                          # ~20 min: time's rule labels
+python sp493/model/pack_for_colab.py --v2                                                 # out/colab_v2.tar.gz
+```
+
+Upload `colab_v2.tar.gz` to Drive > Georgetown Research > model_training, next to run 1's `colab_bundle.tar.gz`
+(v2 reads the windows from it), open `colab_train_v2.ipynb` in Colab with a GPU runtime, and Run all. Everything it
+writes goes to `model_training/v2/`; run 1's folders are only read. The notebook stops at the start if Drive's
+windows or encoder are not the ones the labels were built for. Then copy `v2/results/*` into `results_v2/`.
+
+The same steps by hand, on a machine with a GPU:
+
+```bash
+export SP493_MODEL=v2
+python sp493/model/finetune.py --stage weak     # starts from out/checkpoints/encoder_pretrained.pt (run 1's)
+python sp493/model/finetune.py --stage human
+python sp493/model/evaluate.py                  # results_v2/eval_report.md
+python sp493/model/score_corpus.py              # results_v2/call_scores.csv, corrected_estimates.csv
+python sp493/model/tone_time.py                 # results_v2/tone_time.md, tone_time.csv
+```
+
+**What v2 adds to the outputs.**
+- `call_scores.csv`, per call: `time_future_share`, `time_present_share`, `time_past_share` (all sentences),
+  `time_future_share_of_ai` and `_of_non_ai`, `positive_future_share_of_ai`, `positive_unrealized_share_of_ai`
+  (positive talk about something planned or hypothetical), and the actuality mix now that actuality has human labels.
+- `corrected_estimates.csv`: run 1's measures again, and for the population the tone sample was drawn from (48,711
+  sentences): the AI, positive, realized / planned / hypothetical, positive-and-realized and
+  positive-and-not-yet-realized shares, each corrected with the coders' labels.
+- `tone_time.md`: the three views above.
+
+**Where it stands (Dec 12).** Labels built from the two coded sheets; time's rule labels built. Tested: the whole
+pipeline end to end with a tiny model; both training stages at real size on a CPU for a few steps, starting from run
+1's encoder; the scoring roll-ups and the report at full size on made-up scores (all of those outputs deleted
+afterwards). With the edited scripts run 1 still draws exactly its stage 1 sample and rewrites `results/` byte for
+byte. Not trained yet: the notebook has not been run on Colab.
+
 ## Smoke test (seconds, tiny model)
 
 ```bash
@@ -195,9 +290,13 @@ python -m pytest tests                                 # from the repository roo
 ```
 
 Smoke runs resume like real ones; add `--fresh` to rerun from scratch. Smoke outputs (`smoke_*`) are git-ignored.
+For v2, set `SP493_MODEL=v2`, copy `out/v2/human_labels/human_labels.csv` into `out/v2/human_labels_smoke/`, and add
+`python sp493/model/tone_time.py --smoke` at the end.
 
 ## Keep it private
 
 The windows, the bundle, checkpoints, per-sentence scores and the coder sheets all come from third-party transcripts.
 They stay on the laptop and in the team's Drive folder, and never go in git or anywhere public. `.gitignore` covers
-them. Only the tokenizer, code, figures and `results/` (aggregate numbers) are committed.
+them. Only the tokenizer, code, figures, `results/` and `results_v2/` (aggregate numbers) are committed, with one
+exception made on purpose: run 1's trained model (`final.pt` and the five fold models) and its sentence scores
+(`scores/probs.npy`) are in git through Git LFS, under `training_data_12.12/model_training/` (see `.gitattributes`).

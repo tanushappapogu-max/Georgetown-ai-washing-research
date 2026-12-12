@@ -29,7 +29,7 @@ import numpy as np
 
 sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent))
 from config import CLS, PAD, SENTENCES, SEP, TOKENIZER, WINDOWS, ModelConfig  # noqa: E402
-from tokenizer import Tokenizer  # noqa: E402
+from tokenizer import MARK, Tokenizer  # noqa: E402
 
 TIMESTAMP = re.compile(r"\[?\b\d{1,2}:\d\d(?::\d\d)?\b\]?")
 WORD = re.compile(r"[A-Za-z]{2,}")
@@ -143,6 +143,26 @@ def load(mmap=True):
     info = json.loads((WINDOWS / "info.json").read_text())
     ids = np.memmap(WINDOWS / "ids.u16", dtype=np.uint16, mode="r", shape=(info["windows"], info["max_len"]))
     return (ids if mmap else np.array(ids)), info
+
+
+def target_texts(rows=None, chunk=250_000):
+    """Yield (row numbers, texts): each window's target sentence (between its first and second [SEP]) decoded back
+    to text. The tokenizer promises decode(encode(s)) == its normalized s, so this is the sentence exactly as the
+    model reads it, without needing sentences.csv.gz. rows: every window (None), or these row numbers."""
+    import warnings
+    with warnings.catch_warnings():                             # NFKC's Unicode version only matters for encoding
+        warnings.filterwarnings("ignore", message=".*trained with Unicode")
+        tok = Tokenizer.load(TOKENIZER)
+    table = np.array([t.replace(MARK, " ") for t in tok.id_to_token], dtype=object)
+    ids, info = load()
+    rows = np.arange(info["windows"]) if rows is None else np.asarray(rows, dtype=np.int64)
+    for i in range(0, len(rows), chunk):
+        part = rows[i:i + chunk]
+        x = np.asarray(ids[part])
+        is_sep = x == SEP
+        r, c = np.nonzero((is_sep.cumsum(1, dtype=np.int16) == 1) & ~is_sep)
+        pieces = np.split(table[x[r, c]], np.cumsum(np.bincount(r, minlength=len(x)))[:-1])
+        yield part, ["".join(p).strip() for p in pieces]
 
 
 if __name__ == "__main__":

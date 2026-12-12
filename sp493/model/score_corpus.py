@@ -19,8 +19,21 @@ Corrected estimates        before vs after ChatGPT, tech vs non-tech:
                                                Steadier; assumes the model is right about them.
                positive_ai_share_of_core       of sentences the filter's core terms flag: about AI and positive
                *_of_core_ai                    task 2's measures, if task 2 is ever coded
+v2 (SP493_MODEL=v2) adds, per call: time_<future|present|past>_share (mean probability over all the call's sentences),
+               time_future_share_of_ai and _of_non_ai, positive_future_share_of_ai (mean of P(positive) x P(future) over
+               AI sentences) and positive_unrealized_share_of_ai (P(positive) x (1 - P(realized)): positive talk about
+               something planned or hoped for). The time columns are written whether or not time has human labels,
+               because the head is asked of every sentence: eval_report.md says if it is validated.
+               And as corrected estimates, with the tone sample (v2_labels.py) over the population it was drawn from
+               (the "tone frame": sentences both the filter's core terms and run 1 call AI):
+               ai / positive_ai / realized_ai / planned_ai / hypothetical_ai / positive_realized_ai /
+               positive_unrealized_ai _share_of_tone_frame. Each item is weighted by its stratum's population / the
+               stratum's items that carry the labels the measure needs.
+               future_share (all sentences) is added once the time sheet is coded.
 Reads   out/checkpoints/human_fold*.pt and final.pt, out/windows/, out/human_labels/oof_predictions.csv, sp493/universe.csv
+        (v2: under out/v2/, plus out/v2/human_labels/human_labels.csv and tone_frame.npy)
 Writes  out/scores/probs.npy (+ progress.json, so a stopped run resumes); sp493/model/results/call_scores.csv, corrected_estimates.csv
+        (v2: out/v2/scores/ and results_v2/)
 Usage:  python sp493/model/score_corpus.py [--smoke]
 """
 import argparse
@@ -28,7 +41,7 @@ import csv
 import gzip
 import json
 import sys
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 
 import numpy as np
@@ -37,13 +50,13 @@ import torch
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import checkpoint as ck  # noqa: E402
 import windows as W  # noqa: E402
-from config import CHECKPOINTS, CONTENT_HEADS, HEADS, OUT, ROOT, SCORES, FinetuneConfig, ModelConfig  # noqa: E402
+from config import (CHECKPOINTS, CONTENT_HEADS, HEADS, HUMAN_LABELS, RESULTS, ROOT, SCORES,  # noqa: E402
+                    FinetuneConfig, ModelConfig)
 from dsl import dsl_ci  # noqa: E402
 from finetune import fingerprint, make_model, predict_logits, sections  # noqa: E402
 from labels import fold_of  # noqa: E402
 from pretrain import device  # noqa: E402
 
-RESULTS = Path(__file__).resolve().parent / "results"
 COLS = [f"{h}:{c}" for h in HEADS for c in HEADS[h]]
 
 
@@ -118,6 +131,9 @@ def call_rollup(probs, human, smoke):
         print("not written (no human labels, so not validated):", ", ".join(left_out + ["washing"]))
     U = {r["ticker"]: r for r in csv.DictReader(open(ROOT / "sp493/universe.csv", encoding="utf-8"))}
     j = {cname: i for i, cname in enumerate(COLS)}
+    timed = "time" in HEADS                                   # v2
+    crossed = [c for c, needs in (("positive_future", ["tone"]), ("positive_unrealized", ["tone", "actuality"]))
+               if timed and all(h in heads for h in needs)]
     agg = defaultdict(lambda: defaultdict(float))
     info = {}
     for i, r in meta_rows(len(probs)):
@@ -127,6 +143,10 @@ def call_rollup(probs, human, smoke):
         a["sentences"] += 1
         a["keyword_core"] += r["kind"] == "ai" and r["uncertain"] == "0"
         info[key] = (r["ticker"], r["calendar_year"], r["calendar_quarter"], r["post_chatgpt"])
+        if timed:
+            for cat in HEADS["time"]:
+                a[f"time:{cat}"] += p[j[f"time:{cat}"]]
+            a["future_ai" if p[j["about_ai:1"]] >= 0.5 else "future_rest"] += p[j["time:future"]]
         if p[j["about_ai:1"]] < 0.5:
             continue
         a["ai"] += 1
@@ -134,14 +154,21 @@ def call_rollup(probs, human, smoke):
             for cat in HEADS[h]:
                 a[f"{h}:{cat}"] += p[j[f"{h}:{cat}"]]
         a["washing"] += p[j["tone:positive"]] * p[j["specificity:vague"]] * (1 - p[j["actuality:realized"]])
+        if timed:
+            a["positive_future"] += p[j["tone:positive"]] * p[j["time:future"]]
+            a["positive_unrealized"] += p[j["tone:positive"]] * (1 - p[j["actuality:realized"]])
     RESULTS.mkdir(exist_ok=True)
     out_path = RESULTS / ("smoke_call_scores.csv" if smoke else "call_scores.csv")
+    share = lambda x, n: round(x / n, 4) if n else ""  # noqa: E731
     with open(out_path, "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
         w.writerow(["ticker", "calendar_year", "calendar_quarter", "post_chatgpt", "sector", "tech", "sentences",
                     "ai_sentences", "model_ai_share", "keyword_core_share"]
                    + [f"{h}_{c}_share_of_ai" for h in heads for c in HEADS[h]]
-                   + (["washing_share_of_ai"] if washing else []))
+                   + (["washing_share_of_ai"] if washing else [])
+                   + ([f"time_{c}_share" for c in HEADS["time"]] + ["time_future_share_of_ai",
+                                                                   "time_future_share_of_non_ai"] if timed else [])
+                   + [f"{c}_share_of_ai" for c in crossed])
         for key, a in agg.items():
             tk, y, q, post = info[key]
             sector = U.get(tk, {}).get("gics_sector", "")
@@ -149,13 +176,16 @@ def call_rollup(probs, human, smoke):
             mix = [f"{h}:{c}" for h in heads for c in HEADS[h]] + (["washing"] if washing else [])
             w.writerow([tk, y, q, post, sector, int(sector == "Information Technology"), int(a["sentences"]), int(ai),
                         round(ai / a["sentences"], 6), round(a["keyword_core"] / a["sentences"], 6)]
-                       + [round(a[m] / ai, 4) if ai else "" for m in mix])
+                       + [round(a[m] / ai, 4) if ai else "" for m in mix]
+                       + ([share(a[f"time:{c}"], a["sentences"]) for c in HEADS["time"]]
+                          + [share(a["future_ai"], ai), share(a["future_rest"], a["sentences"] - ai)] if timed else [])
+                       + [share(a[c], ai) for c in crossed])
     print("wrote", out_path)
 
 
 def corrected(probs):
     """DSL estimates by period x group. Needs oof_predictions.csv from finetune.py --stage human."""
-    oof_path = OUT / "human_labels" / "oof_predictions.csv"
+    oof_path = HUMAN_LABELS / "oof_predictions.csv"
     if not oof_path.exists():
         print("no human labels yet: skipping the corrected estimates")
         return
@@ -199,21 +229,67 @@ def corrected(probs):
     }
     groups = {"all": None, "tech": True, "non-tech": False}
     out = []
-    for name, (wanted, needed, core_only, score, gold, oof_score) in targets.items():
+
+    def estimate(name, used, population, score, gold, oof_score, weight):
+        """name's estimates by group and period. used: the coded items; population: bool per window, or True."""
         for gname, want_tech in groups.items():
             for period, is_post in (("before ChatGPT", False), ("after ChatGPT", True)):
-                mask = (post == is_post) & (core if core_only else True)
+                mask = (post == is_post) & population
                 if want_tech is not None:
                     mask &= is_tech == want_tech
-                items = [r for r in oof if wanted(r) and all(r[f"{h}_label"] for h in needed)
-                         and post[int(r["row"])] == is_post and (want_tech is None or tech(r["ticker"]) == want_tech)]
+                items = [r for r in used
+                         if post[int(r["row"])] == is_post and (want_tech is None or tech(r["ticker"]) == want_tech)]
                 if not mask.any() or len(items) < 5:
                     continue
                 est, lo, hi = dsl_ci(score[mask].sum(), mask.sum(), [gold(r) for r in items],
-                                     [oof_score(r) for r in items], [float(r["weight"]) for r in items],
+                                     [oof_score(r) for r in items], [weight(r) for r in items],
                                      [r["cell"] for r in items])
                 out.append([name, gname, period, round(float(score[mask].mean()), 5), round(float(est), 5),
                             round(float(lo), 5), round(float(hi), 5), len(items), int(mask.sum())])
+
+    for name, (wanted, needed, core_only, score, gold, oof_score) in targets.items():
+        estimate(name, [r for r in oof if wanted(r) and all(r[f"{h}_label"] for h in needed)],
+                 core if core_only else True, score, gold, oof_score, lambda r: float(r["weight"]))
+    if "time" in HEADS:                                          # v2: the tone sample, and time once it is coded
+        labels = {r["row"]: r for r in csv.DictReader(open(HUMAN_LABELS / "human_labels.csv", encoding="utf-8"))}
+
+        def reweighted(used):                                    # stratum population / the stratum's items used
+            n = Counter(r["cell"] for r in used)
+            return lambda r: float(labels[r["row"]]["cell_population"]) / n[r["cell"]]
+
+        not_ai = lambda r: r["about_ai_label"] == "0"  # noqa: E731
+        has = lambda *hs: lambda r: not_ai(r) or all(r[f"{h}_label"] for h in hs)  # noqa: E731
+        positive = lambda r: is_ai(r) and r["tone_label"] == "positive"  # noqa: E731
+        oof_pos = lambda r: oof_ai(r) * fp(r, "p_tone_positive")  # noqa: E731
+        frame_targets = {
+            "ai_share_of_tone_frame": (has(), ai, is_ai, oof_ai),
+            "positive_ai_share_of_tone_frame": (has("tone"), ai * pos, positive, oof_pos),
+            **{f"{c}_ai_share_of_tone_frame": (
+                has("actuality"), ai * p[:, j[f"actuality:{c}"]],
+                lambda r, c=c: is_ai(r) and r["actuality_label"] == c,
+                lambda r, c=c: oof_ai(r) * fp(r, f"p_actuality_{c}")) for c in HEADS["actuality"]},
+            "positive_realized_ai_share_of_tone_frame": (
+                has("tone", "actuality"), ai * pos * real,
+                lambda r: positive(r) and r["actuality_label"] == "realized",
+                lambda r: oof_pos(r) * fp(r, "p_actuality_realized")),
+            "positive_unrealized_ai_share_of_tone_frame": (
+                has("tone", "actuality"), ai * pos * (1 - real),
+                lambda r: positive(r) and r["actuality_label"] != "realized",
+                lambda r: oof_pos(r) * (1 - fp(r, "p_actuality_realized"))),
+        }
+        frame_path = HUMAN_LABELS / "tone_frame.npy"
+        if frame_path.exists():
+            frame = np.load(frame_path)[:len(probs)]
+            sample = [r for r in oof if r["task"] == "tone" and r["about_ai_label"]]
+            for name, (usable, score, gold, oof_score) in frame_targets.items():
+                used = [r for r in sample if usable(r)]
+                estimate(name, used, frame, score, gold, oof_score, reweighted(used))
+        else:
+            print("no tone_frame.npy (v2_labels.py writes it): the tone sample's corrected estimates are skipped")
+        timed = [r for r in oof if r["task"] == "1" and r["time_label"] and labels[r["row"]]["cell_population"]]
+        if timed:
+            estimate("future_share", timed, True, p[:, j["time:future"]], lambda r: r["time_label"] == "future",
+                     lambda r: fp(r, "p_time_future"), reweighted(timed))
     with open(RESULTS / "corrected_estimates.csv", "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
         w.writerow(["measure", "group", "period", "model_only", "corrected", "ci_lo", "ci_hi", "coded_sentences",

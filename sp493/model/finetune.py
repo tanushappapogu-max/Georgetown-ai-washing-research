@@ -1,19 +1,25 @@
-"""Stages 1 and 2: teach the four heads, first from the rule-based weak labels, then from the human labels.
+"""Stages 1 and 2: teach the heads, first from the rule-based weak labels, then from the human labels.
 
 Stage 1 (weak)   start from the pretrained encoder; train on a class-balanced sample of weak labels (weak_labels.py).
                  Every human-coded sentence is left out, so stage 2's evaluation stays honest. Saves stage1.pt.
                  Run labels.py first, so it knows which sentences were coded.
+                 v2's time head is a "natural" head (config.py): each step trains on run 1's batch of 64 from the
+                 balanced sample, plus 64 more from a plain random sample of the time labels that teach time alone.
 Stage 2 (human)  5-fold cross-validation grouped by firm: for each fold, start from stage1.pt, fine-tune on the other
                  four folds' human labels, and predict the held-out fold. Every coded sentence thus gets a prediction
                  from a model that never saw it (out-of-fold). Those predictions give the evaluation (evaluate.py)
                  and a temperature per head that calibrates the probabilities. Then one final model is trained on
                  all human labels: final.pt (with the temperatures). The five fold models are kept too: scoring the
                  corpus uses, for each firm, the fold model that never trained on that firm (score_corpus.py).
-A sentence labeled for only some heads (task 1 gives about_ai only) trains only those heads.
+A sentence labeled for only some heads (task 1 gives about_ai only) trains only those heads. A head with no human
+labels at all is not trained in stage 2: it stays as stage 1 left it, on an encoder that stage 2 has nudged. The
+exception is a natural head (v2's time): it keeps training on its weak labels through stage 2 (kept_up), so it
+still fits the encoder it is read from.
 
 Reads   out/checkpoints/encoder_pretrained.pt (pretrain.py), out/windows/, out/weak_labels/, out/human_labels/
 Writes  out/checkpoints/stage1.pt, final.pt; out/human_labels/oof_predictions.csv          local only
-Usage:  python sp493/model/finetune.py --stage weak        (after pretrain.py and labels.py)
+        (v2, SP493_MODEL=v2: the same encoder, and everything else under out/v2/)
+Usage:  python sp493/model/finetune.py --stage weak        (after pretrain.py and labels.py; for v2, v2_labels.py)
         python sp493/model/finetune.py --stage human
         add --smoke for a quick end-to-end check with a tiny model
 """
@@ -30,13 +36,14 @@ import torch
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import checkpoint as ck  # noqa: E402
 import windows as W  # noqa: E402
-from config import CHECKPOINTS, HEADS, OUT, PAD, FinetuneConfig, ModelConfig  # noqa: E402
+from config import (CHECKPOINTS, CONTENT_HEADS, HEADS, HUMAN_LABELS, MODEL, NATURAL_HEADS, PAD, PRETRAINED,  # noqa: E402
+                    RUN_DIR, WEAK_LABELS, FinetuneConfig, ModelConfig)
 from encoder import AITalkClassifier  # noqa: E402
 from pretrain import autocast, device, grad_scaler, optimizer_step  # noqa: E402
 
-WEAK = OUT / "weak_labels"
-HUMAN = OUT / "human_labels"
-HUMAN_SMOKE = OUT / "human_labels_smoke"          # --smoke: made-up labels, so the real folder is never touched
+WEAK = WEAK_LABELS
+HUMAN = HUMAN_LABELS
+HUMAN_SMOKE = RUN_DIR / "human_labels_smoke"      # --smoke: made-up labels, so the real folder is never touched
 
 
 def sections():
@@ -82,7 +89,7 @@ def make_model(c, dev, from_path=None):
 
 def need_finished_pretraining():
     """Stage 1 must start from the finished encoder; a half-trained one is on disk from step 2,000 on."""
-    st = ck.load(CHECKPOINTS / "pretrain_latest.pt")
+    st = ck.load(PRETRAINED / "pretrain_latest.pt")
     if st is not None and st["step"] < st["pretrain"]["steps"]:
         sys.exit(f"pretraining is at step {st['step']:,} of {st['pretrain']['steps']:,}: finish it first (rerun "
                  "pretrain.py), or pass --unfinished-encoder to go on with what there is")
@@ -101,16 +108,24 @@ def optimizer(m, f: FinetuneConfig):
                                "lr": f.lr_heads}], weight_decay=0.01)
 
 
-def train_steps(m, opt, ids_mm, sec, rows, labels, steps, bs, dev, rng, start=0, save=None, every=1000):
-    """Train for steps (counting from start). save(step, scaler), if given, is called every `every` steps."""
+def train_steps(m, opt, ids_mm, sec, rows, labels, steps, bs, dev, rng, start=0, save=None, every=1000, pools=None):
+    """Train for steps (counting from start). save(step, scaler), if given, is called every `every` steps.
+    pools (weak_pools), if given: each step draws a batch from every pool, and a pool's windows train only its heads."""
     m.train()
     scaler = grad_scaler(dev)
     for s in range(start, steps):
-        pick = rng.integers(0, len(rows), size=min(bs, len(rows)))
+        if pools is None:
+            pick = rng.integers(0, len(rows), size=min(bs, len(rows)))
+            y = {h: labels[h][pick] for h in HEADS}
+        else:
+            parts = [(heads, idx[rng.integers(0, len(idx), size=min(bs, len(idx)))]) for heads, idx in pools]
+            pick = np.concatenate([part for _, part in parts])
+            y = {h: np.concatenate([labels[h][part] if h in heads else np.full(len(part), -1, dtype=np.int64)
+                                    for heads, part in parts]) for h in HEADS}
         x, seg, sc = tensors(ids_mm, sec, rows[pick])
         with autocast(dev):
             out = m(x.to(dev), seg.to(dev), sc.to(dev))
-        loss = head_loss(out, {h: torch.from_numpy(labels[h][pick]) for h in HEADS}, dev)
+        loss = head_loss(out, {h: torch.from_numpy(y[h]) for h in HEADS}, dev)
         optimizer_step(m, opt, scaler, loss)
         if (s + 1) % 500 == 0:
             print(f"  step {s + 1}/{steps} loss {loss.item():.3f}", flush=True)
@@ -150,16 +165,79 @@ def fit_temperature(logits, y):
 
 
 def weak_sample(f: FinetuneConfig, exclude, rng):
+    """Up to a cap of weak labels per category of each head. A "natural" head (config.py) instead gets a plain
+    random draw of its labeled windows, and trains on that draw alone; a window drawn only for it trains no other
+    head (weak_pools), so the other heads see the same mix as in run 1."""
     arrays = {h: np.load(WEAK / f"{h}.npy") for h in HEADS}
     chosen = []
     for h, arr in arrays.items():
-        cap = f.weak_per_class["about_ai" if h == "about_ai" else "content"]
+        if h in NATURAL_HEADS:
+            continue
+        cap = f.weak_per_class["content" if h in CONTENT_HEADS else "about_ai"]   # every-sentence heads get the bigger cap
         for k in range(len(HEADS[h])):
             idx = np.flatnonzero(arr == k)
             idx = idx[~np.isin(idx, exclude)]
             chosen.append(rng.choice(idx, size=min(cap, len(idx)), replace=False) if len(idx) else idx)
     rows = np.unique(np.concatenate(chosen))
-    return rows, {h: arrays[h][rows].astype(np.int64) for h in HEADS}
+    if not NATURAL_HEADS:
+        return rows, {h: arrays[h][rows].astype(np.int64) for h in HEADS}
+    natural = {}
+    for h in NATURAL_HEADS:
+        idx = np.flatnonzero(arrays[h] >= 0)
+        idx = idx[~np.isin(idx, exclude)]
+        natural[h] = rng.choice(idx, size=min(f.weak_natural, len(idx)), replace=False) if len(idx) else idx
+    every = np.unique(np.concatenate([rows, *natural.values()]))
+    return every, {h: np.where(np.isin(every, natural.get(h, rows)), arrays[h][every], -1).astype(np.int64)
+                   for h in HEADS}
+
+
+def weak_pools(labels):
+    """What each stage 1 step draws from, as (heads, positions in the training sample): the balanced sample for the
+    heads run 1 has, and for each natural head its own random sample. None without natural heads: one batch from
+    the whole sample, exactly as run 1 trained."""
+    if not NATURAL_HEADS:
+        return None
+    balanced = [h for h in HEADS if h not in NATURAL_HEADS]
+    pools = [(balanced, np.flatnonzero(np.any([labels[h] >= 0 for h in balanced], axis=0)))]
+    pools += [([h], np.flatnonzero(labels[h] >= 0)) for h in NATURAL_HEADS]
+    return [(heads, idx) for heads, idx in pools if len(idx)]
+
+
+def kept_up(f: FinetuneConfig, labels, exclude):
+    """Stage 2 for a natural head that nobody has coded yet. Left alone it would sit untrained while the human labels
+    move the encoder under it: on run 1's saved models that changed a rule-only head's answer on up to 1 in 5 of the
+    sentences its rules do not cover. So such a head keeps training on its own weak labels through stage 2. Returns
+    that sample as (windows, labels per head), drawn like stage 1's and without the human-coded sentences, or None
+    when there is no such head (always, in run 1)."""
+    heads = [h for h in NATURAL_HEADS if not (labels[h] >= 0).any()]
+    if not heads:
+        return None
+    rng = np.random.default_rng([f.seed, 1000])
+    rows, own = [], {}
+    for h in heads:
+        arr = np.load(WEAK / f"{h}.npy")
+        idx = np.flatnonzero(arr >= 0)
+        idx = idx[~np.isin(idx, exclude)]
+        idx = rng.choice(idx, size=min(f.weak_natural, len(idx)), replace=False)
+        own[h] = (sum(len(r) for r in rows), idx, arr[idx].astype(np.int64))
+        rows.append(idx)
+    n = sum(len(r) for r in rows)
+    out = {h: np.full(n, -1, dtype=np.int64) for h in HEADS}
+    for h, (at, idx, lab) in own.items():
+        out[h][at:at + len(idx)] = lab
+    return np.concatenate(rows), out
+
+
+def with_kept_up(rows, labels, extra):
+    """(windows, labels, pools) for train_steps: the human-coded windows, then kept_up's sample if there is one. Each
+    step then draws a batch of human-coded windows, as in run 1, and a batch for each kept-up head."""
+    if extra is None:
+        return rows, labels, None
+    more, more_labels = extra
+    weak_only = [h for h in HEADS if (more_labels[h] >= 0).any()]
+    pools = [([h for h in HEADS if h not in weak_only], np.arange(len(rows)))]
+    pools += [([h], len(rows) + np.flatnonzero(more_labels[h] >= 0)) for h in weak_only]
+    return (np.concatenate([rows, more]), {h: np.concatenate([labels[h], more_labels[h]]) for h in HEADS}, pools)
 
 
 def load_human(folder=HUMAN):
@@ -180,20 +258,25 @@ def stage_weak(c, f, dev, smoke, fresh=False, unfinished_ok=False):
     latest, done = CHECKPOINTS / f"{pre}stage1_latest.pt", CHECKPOINTS / f"{pre}stage1.pt"
     steps = 20 if smoke else f.weak_steps
     if not smoke and not (HUMAN / "human_labels.csv").exists():
-        sys.exit("out/human_labels/human_labels.csv not found: run labels.py first, so stage 1 can leave out the "
+        where, script = ("out", "labels.py") if MODEL == "ai" else (f"out/{MODEL}", "v2_labels.py")
+        sys.exit(f"{where}/human_labels/human_labels.csv not found: run {script} first, so stage 1 can leave out the "
                  "sentences people coded")
     if not smoke and not unfinished_ok:
         need_finished_pretraining()
     ids_mm, _ = W.load()
     sec = sections()
-    enc_path = CHECKPOINTS / f"{'smoke_encoder' if smoke else 'encoder_pretrained'}.pt"
+    enc_path = PRETRAINED / f"{'smoke_encoder' if smoke else 'encoder_pretrained'}.pt"   # shared by both models
     m = make_model(c, dev, enc_path)
     opt = optimizer(m, f)
     src = fingerprint(enc_path)
+    weak_sha = fingerprint(*[WEAK / f"{h}.npy" for h in HEADS])
     exclude = load_human()[0] if (HUMAN / "human_labels.csv").exists() else np.array([], dtype=np.int64)
     st = None if fresh else ck.load(latest)
     if st is not None and st.get("encoder_sha256") != src:
         print("stage 1: the pretrained encoder changed since the last run; starting over")
+        st = None
+    elif st is not None and st.get("weak_sha256", weak_sha) != weak_sha:      # run 1's checkpoints do not record it
+        print("stage 1: the weak labels changed since the last run; starting over")
         st = None
     elif st is not None and np.isin(st["rows"], exclude).any():
         print("stage 1: the last run trained on sentences that are now human-coded; starting over")
@@ -218,8 +301,10 @@ def stage_weak(c, f, dev, smoke, fresh=False, unfinished_ok=False):
 
     def save(step, scaler):
         ck.save({"model": m.state_dict(), "optimizer": opt.state_dict(), "step": step, "rows": rows,
-                 "labels": labels, "rng": rng.bit_generator.state, "config": c.to_dict(), "encoder_sha256": src}, latest)
-    train_steps(m, opt, ids_mm, sec, rows, labels, steps, f.batch_size, dev, rng, start=start, save=save)
+                 "labels": labels, "rng": rng.bit_generator.state, "config": c.to_dict(), "encoder_sha256": src,
+                 "weak_sha256": weak_sha}, latest)
+    train_steps(m, opt, ids_mm, sec, rows, labels, steps, f.batch_size, dev, rng, start=start, save=save,
+                pools=weak_pools(labels))
     ck.save({"model": m.state_dict(), "config": c.to_dict()}, done)
     print(f"saved {done.name}")
 
@@ -236,10 +321,17 @@ def stage_human(c, f, dev, smoke, fresh=False):
     start = CHECKPOINTS / ("smoke_stage1.pt" if smoke else "stage1.pt")
     if not start.exists():
         sys.exit(f"{start} not found: run finetune.py --stage weak first")
-    inputs_sha = fingerprint(folder / "human_labels.csv", start)
-    ck.run_info(CHECKPOINTS, "finetune.py --stage human", inputs_sha256=inputs_sha, coded=len(rows))
     coded = {h: int((labels[h] >= 0).sum()) for h in HEADS}
     print(f"stage 2: {len(rows)} human-coded sentences; labels per head: {coded}")
+    if not any(coded.values()):
+        sys.exit("no head has a human label yet: build the labels first (labels.py; for v2, v2_labels.py)")
+    extra = kept_up(f, labels, rows)
+    rule_only = [h for h in HEADS if extra is not None and (extra[1][h] >= 0).any()]
+    if rule_only:
+        print(f"stage 2: {', '.join(rule_only)} has no human labels, so each step also trains it on a batch of its "
+              f"weak labels ({len(extra[0]):,} drawn; see kept_up)")
+    inputs_sha = fingerprint(folder / "human_labels.csv", start, *[WEAK / f"{h}.npy" for h in rule_only])
+    ck.run_info(CHECKPOINTS, "finetune.py --stage human", inputs_sha256=inputs_sha, coded=len(rows))
     folds = np.array([int(r["fold"]) for r in meta])
     oof = {h: torch.zeros(len(rows), len(HEADS[h])) for h in HEADS}
     epochs = 1 if smoke else f.human_epochs
@@ -258,8 +350,8 @@ def stage_human(c, f, dev, smoke, fresh=False):
         rng = np.random.default_rng([f.seed, k])
         m = make_model(c, dev, start)
         steps = max(1, epochs * len(tr) // f.batch_size)
-        train_steps(m, optimizer(m, f), ids_mm, sec, rows[tr], {h: labels[h][tr] for h in HEADS}, steps,
-                    f.batch_size, dev, rng)
+        tr_rows, tr_labels, pools = with_kept_up(rows[tr], {h: labels[h][tr] for h in HEADS}, extra)
+        train_steps(m, optimizer(m, f), ids_mm, sec, tr_rows, tr_labels, steps, f.batch_size, dev, rng, pools=pools)
         lg = predict_logits(m, ids_mm, sec, rows[te], dev)
         for h in HEADS:
             oof[h][te] = lg[h]
@@ -283,8 +375,9 @@ def stage_human(c, f, dev, smoke, fresh=False):
     torch.manual_seed(f.seed + f.folds)
     rng = np.random.default_rng([f.seed, f.folds])
     m = make_model(c, dev, start)
-    train_steps(m, optimizer(m, f), ids_mm, sec, rows, labels, max(1, epochs * len(rows) // f.batch_size),
-                f.batch_size, dev, rng)
+    all_rows, all_labels, pools = with_kept_up(rows, labels, extra)
+    train_steps(m, optimizer(m, f), ids_mm, sec, all_rows, all_labels, max(1, epochs * len(rows) // f.batch_size),
+                f.batch_size, dev, rng, pools=pools)
     ck.save({"model": m.state_dict(), "config": c.to_dict(), "temperatures": temps, "inputs_sha256": inputs_sha,
              "human_labels_per_head": coded}, final)
     print("temperatures:", {h: round(t, 3) for h, t in temps.items()}, "| saved final model; run evaluate.py next")
@@ -300,7 +393,7 @@ def main():
     c, f = ModelConfig(), FinetuneConfig()
     if a.smoke:
         c = ModelConfig(d_model=64, n_layers=2, n_heads=2, d_ff=128)
-        f = FinetuneConfig(weak_per_class={"about_ai": 200, "content": 50})
+        f = FinetuneConfig(weak_per_class={"about_ai": 200, "content": 50}, weak_natural=600)
     torch.manual_seed(f.seed)
     CHECKPOINTS.mkdir(parents=True, exist_ok=True)
     if a.stage == "weak":
