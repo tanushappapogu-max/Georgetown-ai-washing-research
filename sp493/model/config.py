@@ -8,7 +8,20 @@ the sentence before and after it as context, laid out as
 Each token also gets a segment id (0 = previous, 1 = target, 2 = next; [CLS] counts as target), so the model knows
 which sentence it is labeling. 96.7% of windows fit in 128 tokens (tokenizer_report.md); longer ones lose context
 first, never the target sentence.
+
+Two models share the one pretrained encoder. Pick one with the environment variable SP493_MODEL (default "ai"):
+  ai  the Dec 11, 2026 pre-registered run: about_ai, tone, specificity, actuality. Its files stay where they were.
+  v2  the second run (added Dec 12, 2026, so reported as a disclosed second run, never as part of run 1): run 1's
+      four heads retrained with the team's tone sample (tone and actuality, v2_labels.py) added to Prof.
+      Schloetzer's labels, plus
+        time  every sentence: about the future, the present or the past
+      Its files go under out/v2/ and results_v2/, so run 1's files are never touched.
+"Natural" heads are trained in stage 1 on a plain random sample of their weak labels, each category as common as the
+rules find it, instead of a class-balanced one: a head with no human labels gets no calibration in stage 2, so its
+probabilities have to start out at realistic rates. Until it has human labels it also keeps training on those weak
+labels through stage 2 (finetune.kept_up), so it does not drift while the human labels move the encoder.
 """
+import os
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
@@ -18,20 +31,40 @@ OUT = MODEL_DIR / "out"
 TOKENIZER = OUT / "tokenizer.json"
 SENTENCES = ROOT / "sp493" / "analysis_full" / "sentences.csv.gz"       # local only (third-party text)
 WINDOWS = OUT / "windows"                                                 # local only (token ids of that text)
-CHECKPOINTS = OUT / "checkpoints"                                         # local only
-SCORES = OUT / "scores"                                                   # local only (per-sentence outputs)
+PRETRAINED = OUT / "checkpoints"                                          # the shared pretrained encoder, local only
 
 PAD, UNK, CLS, SEP, MASK = 0, 1, 2, 3, 4                                  # fixed by tokenizer.py
 
-# The four questions the model answers about each sentence, and their categories (same names as the coding guides
-# and sp493/validation/score_ai_talk.py, so human labels plug in unchanged).
-HEADS = {
-    "about_ai": ["0", "1"],
-    "tone": ["positive", "neutral", "negative"],
-    "specificity": ["quantified", "concrete", "vague"],
-    "actuality": ["realized", "planned", "hypothetical"],
+# The questions each model answers about a sentence, and their categories (run 1 uses the same names as the coding
+# guides and sp493/validation/score_ai_talk.py, so human labels plug in unchanged). "content" heads are only asked
+# when the sentence is about AI; the others of every sentence.
+MODELS = {
+    "ai": {"heads": {"about_ai": ["0", "1"],
+                     "tone": ["positive", "neutral", "negative"],
+                     "specificity": ["quantified", "concrete", "vague"],
+                     "actuality": ["realized", "planned", "hypothetical"]},
+           "content": ["tone", "specificity", "actuality"]},
+    "v2": {"heads": {"about_ai": ["0", "1"],
+                     "tone": ["positive", "neutral", "negative"],
+                     "specificity": ["quantified", "concrete", "vague"],
+                     "actuality": ["realized", "planned", "hypothetical"],
+                     "time": ["future", "present", "past"]},
+           "content": ["tone", "specificity", "actuality"],
+           "natural": ["time"]},
 }
-CONTENT_HEADS = ["tone", "specificity", "actuality"]                     # only asked when the sentence is about AI
+MODEL = os.environ.get("SP493_MODEL", "ai")
+if MODEL not in MODELS:
+    raise SystemExit(f"SP493_MODEL={MODEL!r}: use one of {', '.join(MODELS)}")
+HEADS = MODELS[MODEL]["heads"]
+CONTENT_HEADS = MODELS[MODEL]["content"]
+NATURAL_HEADS = MODELS[MODEL].get("natural", [])
+
+RUN_DIR = OUT if MODEL == "ai" else OUT / MODEL                           # this model's local-only files
+CHECKPOINTS = RUN_DIR / "checkpoints"                                     # local only
+SCORES = RUN_DIR / "scores"                                               # local only (per-sentence outputs)
+WEAK_LABELS = RUN_DIR / "weak_labels"                                     # local only
+HUMAN_LABELS = RUN_DIR / "human_labels"                                   # local only
+RESULTS = MODEL_DIR / ("results" if MODEL == "ai" else f"results_{MODEL}")  # numbers only: safe to commit
 
 
 @dataclass
@@ -75,3 +108,5 @@ class FinetuneConfig:
     folds: int = 5              # grouped by firm, so a firm's sentences are never in both train and test
     seed: int = 20261122
     weak_per_class: dict = field(default_factory=lambda: {"about_ai": 60000, "content": 20000})
+    weak_natural: int = 360000  # stage 1 sample of a "natural" head (see the top of this file): about as many as
+                                # the 6,000 steps x 64 it is drawn from, so nearly every step sees new sentences

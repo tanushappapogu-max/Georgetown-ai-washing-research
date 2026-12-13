@@ -1,0 +1,184 @@
+view,group,subject,measure,value,ci_lo,ci_hi,n
+coders,all,all,about_ai_share_of_population,0.98143,0.94814,0.99922,175
+coders,all,positive,share_of_ai_talk,0.72719,0.61664,0.83101,113
+coders,all,positive,effective_n,44.95698,,,113
+coders,all,positive,realized_share,0.63993,0.50136,0.77756,113
+coders,all,positive,planned_share,0.14396,0.05153,0.24905,113
+coders,all,positive,hypothetical_share,0.21611,0.11406,0.319,113
+coders,all,positive,planned_or_hypothetical_share,0.36007,0.22244,0.49864,113
+coders,all,neutral,share_of_ai_talk,0.23166,0.12988,0.33502,37
+coders,all,neutral,effective_n,14.4274,,,37
+coders,all,neutral,realized_share,0.53895,0.26369,0.81027,37
+coders,all,neutral,planned_share,0.07621,0.0,0.2319,37
+coders,all,neutral,hypothetical_share,0.38485,0.12747,0.64866,37
+coders,all,neutral,planned_or_hypothetical_share,0.46105,0.18973,0.73631,37
+coders,all,negative,share_of_ai_talk,0.04116,0.00597,0.09247,13
+coders,all,negative,effective_n,2.9551,,,13
+coders,all,any,share_of_ai_talk,1.0,1.0,1.0,163
+coders,all,any,effective_n,62.28505,,,163
+coders,all,any,realized_share,0.59366,0.47981,0.70893,163
+coders,all,any,planned_share,0.12234,0.05346,0.20392,163
+coders,all,any,hypothetical_share,0.284,0.19435,0.37373,163
+coders,all,any,planned_or_hypothetical_share,0.40634,0.29107,0.52019,163
+coders,before ChatGPT,all,about_ai_share_of_population,0.94385,0.87488,0.99682,87
+coders,before ChatGPT,positive,share_of_ai_talk,0.7502,0.64625,0.84331,60
+coders,before ChatGPT,positive,effective_n,40.29696,,,60
+coders,before ChatGPT,positive,realized_share,0.75049,0.60704,0.87322,60
+coders,before ChatGPT,positive,planned_share,0.059,0.00232,0.14364,60
+coders,before ChatGPT,positive,hypothetical_share,0.19051,0.08505,0.31567,60
+coders,before ChatGPT,positive,planned_or_hypothetical_share,0.24951,0.12678,0.39296,60
+coders,before ChatGPT,neutral,share_of_ai_talk,0.23399,0.1418,0.33934,18
+coders,before ChatGPT,neutral,effective_n,14.26291,,,18
+coders,before ChatGPT,neutral,realized_share,0.48018,0.22627,0.74536,18
+coders,before ChatGPT,neutral,planned_share,0.08739,0.0,0.26625,18
+coders,before ChatGPT,neutral,hypothetical_share,0.43243,0.18114,0.70905,18
+coders,before ChatGPT,neutral,planned_or_hypothetical_share,0.51982,0.25464,0.77373,18
+coders,before ChatGPT,negative,share_of_ai_talk,0.01581,0.0,0.04913,1
+coders,before ChatGPT,negative,effective_n,1.0,,,1
+coders,before ChatGPT,any,share_of_ai_talk,1.0,1.0,1.0,79
+coders,before ChatGPT,any,effective_n,55.3863,,,79
+coders,before ChatGPT,any,realized_share,0.67538,0.55488,0.78489,79
+coders,before ChatGPT,any,planned_share,0.06471,0.00351,0.13186,79
+coders,before ChatGPT,any,hypothetical_share,0.25991,0.16344,0.37126,79
+coders,before ChatGPT,any,planned_or_hypothetical_share,0.32462,0.21511,0.44512,79
+coders,after ChatGPT,all,about_ai_share_of_population,0.98278,0.94903,1.0,88
+coders,after ChatGPT,positive,share_of_ai_talk,0.72639,0.61852,0.83335,53
+coders,after ChatGPT,positive,effective_n,41.96622,,,53
+coders,after ChatGPT,positive,realized_share,0.63598,0.49117,0.77784,53
+coders,after ChatGPT,positive,planned_share,0.14699,0.05032,0.25675,53
+coders,after ChatGPT,positive,hypothetical_share,0.21703,0.11049,0.32288,53
+coders,after ChatGPT,positive,planned_or_hypothetical_share,0.36402,0.22216,0.50883,53
+coders,after ChatGPT,neutral,share_of_ai_talk,0.23158,0.12731,0.33812,19
+coders,after ChatGPT,neutral,effective_n,13.48542,,,19
+coders,after ChatGPT,neutral,realized_share,0.541,0.26329,0.80611,19
+coders,after ChatGPT,neutral,planned_share,0.07582,0.0,0.24501,19
+coders,after ChatGPT,neutral,hypothetical_share,0.38318,0.12543,0.65753,19
+coders,after ChatGPT,neutral,planned_or_hypothetical_share,0.459,0.19389,0.73671,19
+coders,after ChatGPT,negative,share_of_ai_talk,0.04203,0.00563,0.09451,12
+coders,after ChatGPT,negative,effective_n,2.88111,,,12
+coders,after ChatGPT,any,share_of_ai_talk,1.0,1.0,1.0,84
+coders,after ChatGPT,any,effective_n,58.2649,,,84
+coders,after ChatGPT,any,realized_share,0.59083,0.4677,0.70914,84
+coders,after ChatGPT,any,planned_share,0.12433,0.05318,0.20834,84
+coders,after ChatGPT,any,hypothetical_share,0.28484,0.19354,0.38193,84
+coders,after ChatGPT,any,planned_or_hypothetical_share,0.40917,0.29086,0.5323,84
+model,all,positive AI talk,time_future_share,0.2162,,,48546
+model,all,positive AI talk,time_present_share,0.52664,,,48546
+model,all,positive AI talk,time_past_share,0.25715,,,48546
+model,all,positive AI talk,realized_share,0.50244,,,48546
+model,all,positive AI talk,planned_share,0.21471,,,48546
+model,all,positive AI talk,hypothetical_share,0.28285,,,48546
+model,all,neutral AI talk,time_future_share,0.16534,,,36627
+model,all,neutral AI talk,time_present_share,0.64581,,,36627
+model,all,neutral AI talk,time_past_share,0.18885,,,36627
+model,all,neutral AI talk,realized_share,0.44943,,,36627
+model,all,neutral AI talk,planned_share,0.18433,,,36627
+model,all,neutral AI talk,hypothetical_share,0.36625,,,36627
+model,all,negative AI talk,time_future_share,0.12924,,,7321
+model,all,negative AI talk,time_present_share,0.58308,,,7321
+model,all,negative AI talk,time_past_share,0.28767,,,7321
+model,all,negative AI talk,realized_share,0.46047,,,7321
+model,all,negative AI talk,planned_share,0.15413,,,7321
+model,all,negative AI talk,hypothetical_share,0.38541,,,7321
+model,all,all AI talk,time_future_share,0.18918,,,92494
+model,all,all AI talk,time_present_share,0.5783,,,92494
+model,all,all AI talk,time_past_share,0.23252,,,92494
+model,all,all AI talk,realized_share,0.47812,,,92494
+model,all,all AI talk,planned_share,0.19788,,,92494
+model,all,all AI talk,hypothetical_share,0.32399,,,92494
+model,all,everything else,time_future_share,0.15413,,,5077272
+model,all,everything else,time_present_share,0.64908,,,5077272
+model,all,everything else,time_past_share,0.19679,,,5077272
+model,before ChatGPT,positive AI talk,time_future_share,0.22461,,,3345
+model,before ChatGPT,positive AI talk,time_present_share,0.39343,,,3345
+model,before ChatGPT,positive AI talk,time_past_share,0.38196,,,3345
+model,before ChatGPT,positive AI talk,realized_share,0.55911,,,3345
+model,before ChatGPT,positive AI talk,planned_share,0.21237,,,3345
+model,before ChatGPT,positive AI talk,hypothetical_share,0.22853,,,3345
+model,before ChatGPT,neutral AI talk,time_future_share,0.1626,,,1822
+model,before ChatGPT,neutral AI talk,time_present_share,0.55315,,,1822
+model,before ChatGPT,neutral AI talk,time_past_share,0.28425,,,1822
+model,before ChatGPT,neutral AI talk,realized_share,0.50428,,,1822
+model,before ChatGPT,neutral AI talk,planned_share,0.18474,,,1822
+model,before ChatGPT,neutral AI talk,hypothetical_share,0.31098,,,1822
+model,before ChatGPT,negative AI talk,time_future_share,0.11383,,,365
+model,before ChatGPT,negative AI talk,time_present_share,0.47693,,,365
+model,before ChatGPT,negative AI talk,time_past_share,0.40925,,,365
+model,before ChatGPT,negative AI talk,realized_share,0.52466,,,365
+model,before ChatGPT,negative AI talk,planned_share,0.15156,,,365
+model,before ChatGPT,negative AI talk,hypothetical_share,0.32379,,,365
+model,before ChatGPT,all AI talk,time_future_share,0.19687,,,5532
+model,before ChatGPT,all AI talk,time_present_share,0.45154,,,5532
+model,before ChatGPT,all AI talk,time_past_share,0.35159,,,5532
+model,before ChatGPT,all AI talk,realized_share,0.53878,,,5532
+model,before ChatGPT,all AI talk,planned_share,0.19926,,,5532
+model,before ChatGPT,all AI talk,hypothetical_share,0.26197,,,5532
+model,before ChatGPT,everything else,time_future_share,0.15639,,,1627082
+model,before ChatGPT,everything else,time_present_share,0.64175,,,1627082
+model,before ChatGPT,everything else,time_past_share,0.20186,,,1627082
+model,after ChatGPT,positive AI talk,time_future_share,0.21558,,,45201
+model,after ChatGPT,positive AI talk,time_present_share,0.5365,,,45201
+model,after ChatGPT,positive AI talk,time_past_share,0.24792,,,45201
+model,after ChatGPT,positive AI talk,realized_share,0.49824,,,45201
+model,after ChatGPT,positive AI talk,planned_share,0.21488,,,45201
+model,after ChatGPT,positive AI talk,hypothetical_share,0.28688,,,45201
+model,after ChatGPT,neutral AI talk,time_future_share,0.16548,,,34805
+model,after ChatGPT,neutral AI talk,time_present_share,0.65066,,,34805
+model,after ChatGPT,neutral AI talk,time_past_share,0.18386,,,34805
+model,after ChatGPT,neutral AI talk,realized_share,0.44655,,,34805
+model,after ChatGPT,neutral AI talk,planned_share,0.18431,,,34805
+model,after ChatGPT,neutral AI talk,hypothetical_share,0.36914,,,34805
+model,after ChatGPT,negative AI talk,time_future_share,0.13005,,,6955
+model,after ChatGPT,negative AI talk,time_present_share,0.58866,,,6955
+model,after ChatGPT,negative AI talk,time_past_share,0.28129,,,6955
+model,after ChatGPT,negative AI talk,realized_share,0.45709,,,6955
+model,after ChatGPT,negative AI talk,planned_share,0.15426,,,6955
+model,after ChatGPT,negative AI talk,hypothetical_share,0.38865,,,6955
+model,after ChatGPT,all AI talk,time_future_share,0.18869,,,86962
+model,after ChatGPT,all AI talk,time_present_share,0.58636,,,86962
+model,after ChatGPT,all AI talk,time_past_share,0.22495,,,86962
+model,after ChatGPT,all AI talk,realized_share,0.47426,,,86962
+model,after ChatGPT,all AI talk,planned_share,0.19779,,,86962
+model,after ChatGPT,all AI talk,hypothetical_share,0.32794,,,86962
+model,after ChatGPT,everything else,time_future_share,0.15306,,,3450190
+model,after ChatGPT,everything else,time_present_share,0.65254,,,3450190
+model,after ChatGPT,everything else,time_past_share,0.1944,,,3450190
+calls,all,positive AI talk vs future talk elsewhere,pearson,-0.11154,-0.15599,-0.06241,10490
+calls,all,positive AI talk vs future talk elsewhere,within_firm,-0.05802,-0.08338,-0.03655,10490
+calls,all,positive AI talk vs future talk elsewhere,within_firm_and_quarter,-0.00616,-0.03034,0.01619,10490
+calls,all,positive AI talk vs future talk elsewhere,spearman,-0.12803,,,10490
+calls,before ChatGPT,positive AI talk vs future talk elsewhere,pearson,-0.08316,-0.13461,-0.02714,3283
+calls,before ChatGPT,positive AI talk vs future talk elsewhere,within_firm,-0.01944,-0.05586,0.01706,3283
+calls,before ChatGPT,positive AI talk vs future talk elsewhere,within_firm_and_quarter,-0.01997,-0.0545,0.01567,3283
+calls,before ChatGPT,positive AI talk vs future talk elsewhere,spearman,-0.09292,,,3283
+calls,after ChatGPT,positive AI talk vs future talk elsewhere,pearson,-0.12029,-0.17016,-0.06713,7207
+calls,after ChatGPT,positive AI talk vs future talk elsewhere,within_firm,-0.08369,-0.11533,-0.05557,7207
+calls,after ChatGPT,positive AI talk vs future talk elsewhere,within_firm_and_quarter,-0.02525,-0.05351,0.0034,7207
+calls,after ChatGPT,positive AI talk vs future talk elsewhere,spearman,-0.1396,,,7207
+calls,tech,positive AI talk vs future talk elsewhere,pearson,-0.13193,-0.23353,-0.02893,1549
+calls,tech,positive AI talk vs future talk elsewhere,within_firm,-0.09041,-0.1591,-0.02574,1549
+calls,tech,positive AI talk vs future talk elsewhere,within_firm_and_quarter,-0.05467,-0.11594,0.008,1549
+calls,tech,positive AI talk vs future talk elsewhere,spearman,-0.13487,,,1549
+calls,non-tech,positive AI talk vs future talk elsewhere,pearson,-0.08492,-0.13379,-0.02878,8941
+calls,non-tech,positive AI talk vs future talk elsewhere,within_firm,-0.06649,-0.09667,-0.03603,8941
+calls,non-tech,positive AI talk vs future talk elsewhere,within_firm_and_quarter,-0.01347,-0.04073,0.01697,8941
+calls,non-tech,positive AI talk vs future talk elsewhere,spearman,-0.08729,,,8941
+calls,no AI talk,bin means,positive_ai_talk_share,0.0,,,4617
+calls,no AI talk,bin means,future_share_rest_of_call,0.15635,,,4617
+calls,"AI talk, quarter 1 of positive AI talk",bin means,positive_ai_talk_share,0.00122,,,1469
+calls,"AI talk, quarter 1 of positive AI talk",bin means,future_share_rest_of_call,0.15791,,,1469
+calls,"AI talk, quarter 1 of positive AI talk",bin means,future_share_ai_talk,0.21154,,,1469
+calls,"AI talk, quarter 1 of positive AI talk",bin means,unrealized_share_of_positive_ai_talk,0.4722,,,1469
+calls,"AI talk, quarter 2 of positive AI talk",bin means,positive_ai_talk_share,0.00341,,,1468
+calls,"AI talk, quarter 2 of positive AI talk",bin means,future_share_rest_of_call,0.1538,,,1468
+calls,"AI talk, quarter 2 of positive AI talk",bin means,future_share_ai_talk,0.24224,,,1468
+calls,"AI talk, quarter 2 of positive AI talk",bin means,unrealized_share_of_positive_ai_talk,0.49066,,,1468
+calls,"AI talk, quarter 3 of positive AI talk",bin means,positive_ai_talk_share,0.01003,,,1468
+calls,"AI talk, quarter 3 of positive AI talk",bin means,future_share_rest_of_call,0.15208,,,1468
+calls,"AI talk, quarter 3 of positive AI talk",bin means,future_share_ai_talk,0.21757,,,1468
+calls,"AI talk, quarter 3 of positive AI talk",bin means,unrealized_share_of_positive_ai_talk,0.50887,,,1468
+calls,"AI talk, quarter 4 of positive AI talk",bin means,positive_ai_talk_share,0.05225,,,1468
+calls,"AI talk, quarter 4 of positive AI talk",bin means,future_share_rest_of_call,0.14121,,,1468
+calls,"AI talk, quarter 4 of positive AI talk",bin means,future_share_ai_talk,0.19341,,,1468
+calls,"AI talk, quarter 4 of positive AI talk",bin means,unrealized_share_of_positive_ai_talk,0.49644,,,1468
+calls,calls with 5+ AI sentences,positive share of AI talk vs future share of AI talk,pearson,0.18317,0.13207,0.23199,2967

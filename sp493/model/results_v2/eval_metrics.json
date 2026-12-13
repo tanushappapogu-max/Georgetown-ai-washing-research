@@ -1,0 +1,238 @@
+{
+ "about_ai": {
+  "n": 888,
+  "kappa": 0.8984004942678657,
+  "model": {
+   "accuracy": 0.9662162162162162,
+   "precision": 0.900523560209424,
+   "recall": 0.9398907103825137,
+   "f1": 0.9197860962566845
+  },
+  "model_weighted": {
+   "accuracy": 0.9944666912845318,
+   "precision": 0.7635403559314492,
+   "recall": 0.9531711039005918,
+   "f1": 0.8478822690529891
+  },
+  "model_f1_ci": [
+   0.8899228781393846,
+   0.9461097983405387
+  ],
+  "keyword_core": {
+   "accuracy": 0.954954954954955,
+   "precision": 0.903954802259887,
+   "recall": 0.8743169398907104,
+   "f1": 0.8888888888888888
+  },
+  "keyword_core_or_weak": {
+   "accuracy": 0.6880630630630631,
+   "precision": 0.39414414414414417,
+   "recall": 0.9562841530054644,
+   "f1": 0.5582137161084529
+  },
+  "keyword_core_weighted": {
+   "accuracy": 0.9946187862100503,
+   "precision": 0.9573926841071897,
+   "recall": 0.6984703939716984,
+   "f1": 0.807688092218108
+  },
+  "model_task1_weighted": {
+   "accuracy": 0.9944666912845318,
+   "precision": 0.7635403559314492,
+   "recall": 0.9531711039005918,
+   "f1": 0.8478822690529891
+  },
+  "f1_difference": 0.030897207367795665,
+  "f1_difference_ci": [
+   -0.0009089826613782768,
+   0.06411563254385273
+  ],
+  "verdict": "no clear difference from the keyword filter",
+  "by_group": {
+   "tier:core": {
+    "n": 177,
+    "human_yes": 160,
+    "model_yes": 167,
+    "accuracy": 0.9491525423728814
+   },
+   "tier:weak": {
+    "n": 267,
+    "human_yes": 15,
+    "model_yes": 14,
+    "accuracy": 0.9438202247191011
+   },
+   "tier:borderline": {
+    "n": 132,
+    "human_yes": 7,
+    "model_yes": 8,
+    "accuracy": 0.9621212121212122
+   },
+   "tier:none": {
+    "n": 312,
+    "human_yes": 1,
+    "model_yes": 2,
+    "accuracy": 0.9967948717948718
+   },
+   "era:pre": {
+    "n": 296,
+    "human_yes": 53,
+    "model_yes": 57,
+    "accuracy": 0.9594594594594594
+   },
+   "era:early": {
+    "n": 296,
+    "human_yes": 65,
+    "model_yes": 65,
+    "accuracy": 0.9864864864864865
+   },
+   "era:agent": {
+    "n": 296,
+    "human_yes": 65,
+    "model_yes": 69,
+    "accuracy": 0.9527027027027027
+   }
+  },
+  "sample_tone": {
+   "n": 175,
+   "human_yes": 166,
+   "model_yes": 174,
+   "accuracy": 0.9542857142857143
+  }
+ },
+ "tone": {
+  "n": 347,
+  "kappa": 0.3189801224524028,
+  "accuracy": 0.6628242074927954,
+  "macro_f1": 0.5970838219901891,
+  "weak_rules": {
+   "covered": 317,
+   "accuracy": 0.555205047318612,
+   "macro_f1": 0.4990999468906822
+  },
+  "positive_or_not": {
+   "kappa": 0.32654950768299423,
+   "accuracy": 0.6858789625360231,
+   "precision": 0.6942148760330579,
+   "recall": 0.8275862068965517,
+   "f1": 0.755056179775281
+  },
+  "confusion": [
+   [
+    168,
+    33,
+    2
+   ],
+   [
+    69,
+    53,
+    2
+   ],
+   [
+    5,
+    6,
+    9
+   ]
+  ],
+  "by_sample": {
+   "1": {
+    "n": 183,
+    "accuracy": 0.6284153005464481,
+    "macro_f1": 0.6089333508841209,
+    "positive_or_not_kappa": 0.2828642679016745
+   },
+   "tone": {
+    "n": 164,
+    "accuracy": 0.7012195121951219,
+    "macro_f1": 0.5803324498976673,
+    "positive_or_not_kappa": 0.37125534950071337
+   }
+  }
+ },
+ "specificity": {
+  "n": 0,
+  "validated": false
+ },
+ "actuality": {
+  "n": 165,
+  "kappa": 0.3307796304641731,
+  "accuracy": 0.6727272727272727,
+  "macro_f1": 0.5401576428396352,
+  "weak_rules": {
+   "covered": 46,
+   "accuracy": 0.6304347826086957,
+   "macro_f1": 0.5277777777777778
+  },
+  "confusion": [
+   [
+    86,
+    5,
+    14
+   ],
+   [
+    8,
+    5,
+    3
+   ],
+   [
+    21,
+    3,
+    20
+   ]
+  ]
+ },
+ "time": {
+  "n": 0,
+  "validated": false,
+  "vs_rules": {
+   "n": 921,
+   "agreement": 0.9793702497285559,
+   "table": [
+    [
+     203,
+     3,
+     4
+    ],
+    [
+     3,
+     486,
+     1
+    ],
+    [
+     2,
+     6,
+     213
+    ]
+   ],
+   "rules_silent": [
+    2,
+    137,
+    3
+   ]
+  },
+  "vs_actuality": {
+   "n": 165,
+   "table": [
+    [
+     7,
+     70,
+     28
+    ],
+    [
+     5,
+     8,
+     3
+    ],
+    [
+     11,
+     28,
+     5
+    ]
+   ],
+   "read_as_future": {
+    "realized": 0.06666666666666667,
+    "planned": 0.3125,
+    "hypothetical": 0.25
+   }
+  }
+ }
+}

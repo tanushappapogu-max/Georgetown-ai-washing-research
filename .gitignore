@@ -40,6 +40,10 @@ sp493/validation/ai_talk_labels*.csv
 sp493/validation/tone_sheet_*.csv
 sp493/validation/tone_labels*.csv
 sp493/validation/validation_sample_v2*.csv
+sp493/validation/time_coding*.csv
+sp493/validation/*.xlsx
+# a coding sheet kept anywhere else, as .xlsx or .csv ("Tone coding sheet (Advik).xlsx", time_coding_sheet.csv)
+*[Cc]oding[ _]sheet*
 
 # ---------------------------------------------------------------- our model: token windows, weights and per-sentence scores
 # (token ids are the transcript text in another form; weights and scores are large and rebuildable)
@@ -51,5 +55,18 @@ sp493/model/out/*.log
 sp493/model/out/human_labels/
 sp493/model/out/human_labels_smoke/
 sp493/model/results/smoke_*
+sp493/model/out/v2/
+sp493/model/results_v2/smoke_*
 sp493/model/out/*.tar
 sp493/model/out/*.tar.gz
+
+# ---------------------------------------------------------------- run 1's training folder: what is not committed
+# (the Colab bundle holds the token windows; the pretraining and stage-1 checkpoints are 80 to 250 MB each and are
+#  not in Git LFS. final.pt, human_fold*.pt and scores/probs.npy are tracked through LFS: see .gitattributes)
+training_data_12.12/model_training/*.tar
+training_data_12.12/model_training/*.tar.gz
+training_data_12.12/model_training/checkpoints/encoder_pretrained*.pt
+training_data_12.12/model_training/checkpoints/pretrain_latest*.pt
+training_data_12.12/model_training/checkpoints/stage1*.pt
+# the v2 model's Drive folder (model_training/v2), if downloaded here: copy its results/ into sp493/model/results_v2/
+training_data_12.12/model_training/v2/

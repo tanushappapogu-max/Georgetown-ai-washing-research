@@ -8,9 +8,15 @@ about_ai      The headline is the plain (unweighted) F1 on the coded sentences, 
 tone          positive or not (the sample has only 7 negatives, too few for a category of their own), plus the confusion
               matrix. specificity and actuality: accuracy, macro-F1 and the confusion matrix. Baseline: the weak rules.
 A head with no human labels is listed as NOT VALIDATED.
+v2 (SP493_MODEL=v2) has two coded samples. about_ai is scored on Prof. Schloetzer's sample, as in run 1, and the
+tone sample is reported after it; the other heads are scored on every coded sentence and then per sample. Until
+someone codes time, the time head gets two checks instead: against its own rules on the coded sentences, which it
+never trained on (time_vs_rules: did it learn the rules?), and against the coders' actuality codes
+(time_vs_actuality: not the same question, but the only human check there is).
 Reads   out/human_labels/oof_predictions.csv (finetune.py), out/weak_labels/, sp493/validation/sample_key.csv and
-        sample_v2_key.csv
-Writes  sp493/model/results/eval_report.md and eval_metrics.json (numbers only, no text: safe to commit)
+        sample_v2_key.csv (for v2: the same files under out/v2/)
+Writes  sp493/model/results/eval_report.md and eval_metrics.json (numbers only, no text: safe to commit; for v2 in
+        results_v2/)
 Usage:  python sp493/model/evaluate.py [--smoke]
 """
 import csv
@@ -21,9 +27,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from config import HEADS, MODEL_DIR, OUT, ROOT  # noqa: E402
-
-RESULTS = MODEL_DIR / "results"
+from config import HEADS, HUMAN_LABELS, RESULTS, ROOT, RUN_DIR, WEAK_LABELS  # noqa: E402
 
 
 def kappa(a, b, k):
@@ -106,22 +110,76 @@ def report_about_ai(lab, y, p, w, key):
     return m, md
 
 
+SAMPLE = {"1": "Prof. Schloetzer's sample", "2": "task 2", "tone": "the tone sample"}
+
+
+def time_vs_actuality(rows):
+    """(metrics, markdown lines): what the time head says about the AI sentences the coders gave an actuality."""
+    cats, acts = HEADS["time"], HEADS["actuality"]
+    lab = [r for r in rows if r["actuality_label"] in acts]
+    if not lab:
+        return {}, []
+    pred = np.array([[float(r[f"p_time_{c}"]) for c in cats] for r in lab]).argmax(1)
+    act = np.array([acts.index(r["actuality_label"]) for r in lab])
+    table = [[int(np.sum((act == a) & (pred == t))) for t in range(len(cats))] for a in range(len(acts))]
+    future = {acts[a]: (table[a][0] / sum(table[a]) if sum(table[a]) else None) for a in range(len(acts))}
+    md = [f"Against the coders' actuality codes ({len(lab)} AI sentences, none seen in training). Actuality is a "
+          "different question, but a planned sentence should mostly read as future and a realized one as present or "
+          "past:", "", "| coded actuality \\ model's time | " + " | ".join(cats) + " | read as future |",
+          "|---|" + "---:|" * (len(cats) + 1)]
+    md += [f"| {acts[a]} | " + " | ".join(str(x) for x in table[a]) + " | "
+           + (f"{future[acts[a]]:.0%}" if future[acts[a]] is not None else "") + " |" for a in range(len(acts))]
+    return {"vs_actuality": {"n": len(lab), "table": table, "read_as_future": future}}, md + [""]
+
+
+def time_vs_rules(rows, weak):
+    """(metrics, markdown lines): the time head against its own rules on the coded sentences. While time has no human
+    labels, neither stage trains it on a coded sentence, so these are sentences it has never seen."""
+    cats = HEADS["time"]
+    pred = np.array([[float(r[f"p_time_{c}"]) for c in cats] for r in rows]).argmax(1)
+    rule = np.array([int(weak[int(r["row"])]) for r in rows])
+    has = rule >= 0
+    if not has.any():
+        return {}, []
+    table = [[int(np.sum((rule == a) & (pred == b))) for b in range(len(cats))] for a in range(len(cats))]
+    silent = [int(np.sum(~has & (pred == b))) for b in range(len(cats))]
+    agree = float(np.mean(pred[has] == rule[has]))
+    md = [f"Against its own rules, on the {int(has.sum())} coded sentences the rules label (time was never trained on a "
+          f"coded sentence): the model gives the rule's answer on {agree:.1%}. This checks that the head learned its "
+          "rules, not that the rules are right.", "", "| rule \\ model's time | " + " | ".join(cats) + " |",
+          "|---|" + "---:|" * len(cats)]
+    md += [f"| {cats[a]} | " + " | ".join(str(x) for x in table[a]) + " |" for a in range(len(cats))]
+    md += ["| (rules give no label) | " + " | ".join(str(x) for x in silent) + " |", ""]
+    return {"vs_rules": {"n": int(has.sum()), "agreement": agree, "table": table, "rules_silent": silent}}, md
+
+
 def main():
     smoke = "--smoke" in sys.argv                   # read the made-up smoke labels; write smoke_* files
-    folder = OUT / ("human_labels_smoke" if smoke else "human_labels")
+    folder = RUN_DIR / "human_labels_smoke" if smoke else HUMAN_LABELS
     rows = list(csv.DictReader(open(folder / "oof_predictions.csv", encoding="utf-8")))
     key = {}                                        # item id -> hidden strata, for both task-1 samples (V#### and v2's S####)
     for name in ("sample_key.csv", "sample_v2_key.csv"):
         for r in csv.DictReader(open(ROOT / "sp493/validation" / name, encoding="utf-8")):
             key[r["unit_id"]] = r
-    weak = {h: np.load(OUT / "weak_labels" / f"{h}.npy", mmap_mode="r") for h in HEADS}
+    weak = {h: np.load(WEAK_LABELS / f"{h}.npy", mmap_mode="r") for h in HEADS}
     metrics, md = {}, ["# Model evaluation (out-of-fold, against human gold labels)", ""]
     for h, cats in HEADS.items():
         lab = [r for r in rows if r[f"{h}_label"] in cats]
+        check, check_md = time_vs_actuality(rows) if h == "time" else ({}, [])
         if not lab:
-            metrics[h] = {"n": 0, "validated": False}
-            md += [f"## {h}", "", "**NOT VALIDATED: no human labels.** Do not report this head.", ""]
+            note = "Do not report this head."
+            if h == "time":
+                note = ("It is trained from rules alone: treat its numbers as exploratory until the time sheet is coded "
+                        "(v2_labels.py --make-time-sheet).")
+                more, more_md = time_vs_rules(rows, weak[h])
+                check, check_md = {**more, **check}, more_md + check_md
+            metrics[h] = {"n": 0, "validated": False, **check}
+            md += [f"## {h}", "", f"**NOT VALIDATED: no human labels.** {note}", ""] + check_md
             continue
+        other = []
+        if h == "about_ai" and any(r["task"] == "1" for r in lab):     # run 1's sample is the yardstick for about_ai
+            other = [r for r in lab if r["task"] != "1"]
+            lab = [r for r in lab if r["task"] == "1"]
         y = np.array([cats.index(r[f"{h}_label"]) for r in lab])
         prob = np.array([[float(r[f"p_{h}_{c}"]) for c in cats] for r in lab])
         p = prob.argmax(1)
@@ -132,6 +190,15 @@ def main():
             more, lines = report_about_ai(lab, y, p, w, key)
             m.update(more)
             md += lines
+            for t in sorted({r["task"] for r in other}):
+                rs = [r for r in other if r["task"] == t]
+                yo = np.array([cats.index(r["about_ai_label"]) for r in rs])
+                po = np.array([[float(r[f"p_about_ai_{c}"]) for c in cats] for r in rs]).argmax(1)
+                m[f"sample_{t}"] = {"n": len(rs), "human_yes": int(yo.sum()), "model_yes": int(po.sum()),
+                                    "accuracy": float(np.mean(yo == po))}
+                md += ["", f"{SAMPLE.get(t, t).capitalize()} ({len(rs)} more sentences, not in the numbers above): the "
+                       f"coders call {int(yo.sum())} about AI, the model {int(po.sum())}; they agree on "
+                       f"{np.mean(yo == po):.1%}."]
         else:
             m["accuracy"], m["macro_f1"] = float(np.mean(p == y)), macro_f1(y, p, len(cats))
             wl = np.array([int(weak[h][int(r["row"])]) for r in lab])
@@ -152,8 +219,23 @@ def main():
                 wr = m["weak_rules"]
                 md += [f"Weak rules (where they vote, {wr['covered']}): accuracy {wr['accuracy']:.3f}, "
                        f"macro-F1 {wr['macro_f1']:.3f}."]
+            tasks = sorted({r["task"] for r in lab})
+            if len(tasks) > 1:                      # v2: the samples were coded by different people, so show each
+                m["by_sample"] = {}
+                for t in tasks:
+                    k = np.array([r["task"] == t for r in lab])
+                    m["by_sample"][t] = {"n": int(k.sum()), "accuracy": float(np.mean(p[k] == y[k])),
+                                         "macro_f1": macro_f1(y[k], p[k], len(cats))}
+                    if h == "tone":
+                        m["by_sample"][t]["positive_or_not_kappa"] = kappa(y[k] == 0, p[k] == 0, 2)
+                md += ["By sample: " + "; ".join(
+                    f"{SAMPLE.get(t, t)} ({v['n']}) accuracy {v['accuracy']:.3f}, macro-F1 {v['macro_f1']:.3f}"
+                    + (f", positive-or-not kappa {v['positive_or_not_kappa']:.3f}" if h == "tone" else "")
+                    for t, v in m["by_sample"].items()) + "."]
             md += ["", "| gold \\ predicted | " + " | ".join(cats) + " |", "|---|" + "---:|" * len(cats)]
             md += [f"| {cats[i]} | " + " | ".join(str(x) for x in conf[i]) + " |" for i in range(len(cats))]
+            m.update(check)
+            md += [""] + check_md if check_md else []
         md.append("")
         metrics[h] = m
     RESULTS.mkdir(exist_ok=True)

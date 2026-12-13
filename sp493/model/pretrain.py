@@ -27,7 +27,7 @@ import torch
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import checkpoint as ck  # noqa: E402
 import windows as W  # noqa: E402
-from config import CHECKPOINTS, CLS, MASK, PAD, SEP, ModelConfig, PretrainConfig  # noqa: E402
+from config import PRETRAINED, CLS, MASK, PAD, SEP, ModelConfig, PretrainConfig  # noqa: E402
 from encoder import MaskedLM, count_params  # noqa: E402
 
 N_SPECIAL = 5
@@ -162,7 +162,7 @@ def main():
         c = ModelConfig(d_model=64, n_layers=2, n_heads=2, d_ff=128)
         p = PretrainConfig(steps=30, warmup=5, eval_every=15, save_every=15, batch_size=16)
         tag = "smoke"
-    CHECKPOINTS.mkdir(parents=True, exist_ok=True)
+    PRETRAINED.mkdir(parents=True, exist_ok=True)
     ids_mm, info = W.load()
     train, hold = split(info["windows"], p.holdout_frac, p.seed)
     dev = device()
@@ -171,8 +171,8 @@ def main():
     opt = optimizer(model, p)
     scaler = grad_scaler(dev)
     step, best = 0, float("inf")
-    latest = CHECKPOINTS / f"{tag}_latest.pt"
-    enc_path = CHECKPOINTS / ("encoder_pretrained.pt" if tag == "pretrain" else "smoke_encoder.pt")
+    latest = PRETRAINED / f"{tag}_latest.pt"
+    enc_path = PRETRAINED / ("encoder_pretrained.pt" if tag == "pretrain" else "smoke_encoder.pt")
     gen = torch.Generator().manual_seed(p.seed)
     rng = np.random.default_rng(p.seed)
     st = None if a.fresh else ck.load(latest)              # on the CPU; load_state_dict moves it to the GPU
@@ -186,12 +186,12 @@ def main():
             rng.bit_generator.state = st["rng"]
             gen.set_state(st["gen"].cpu())                # random state must live on the CPU
         print(f"resumed from step {step} (best held-out loss so far {best:.3f})", flush=True)
-    ck.run_info(CHECKPOINTS, "pretrain.py", tag=tag, resumed_from=step, model=c.to_dict(), pretrain=asdict(p),
+    ck.run_info(PRETRAINED, "pretrain.py", tag=tag, resumed_from=step, model=c.to_dict(), pretrain=asdict(p),
                 windows=info)
     print(f"{count_params(model) / 1e6:.1f}M parameters on {dev}; {len(train):,} training windows, "
           f"{len(hold):,} held out; {p.steps} steps of {p.batch_size}; checkpoint every {p.save_every} steps",
           flush=True)
-    log = CHECKPOINTS / f"{tag}_log.csv"
+    log = PRETRAINED / f"{tag}_log.csv"
     new_log = not log.exists() or st is None
     with open(log, "w" if new_log else "a", newline="") as fh:
         w = csv.writer(fh)

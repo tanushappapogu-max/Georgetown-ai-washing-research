@@ -1,0 +1,10 @@
+view,period,firms,measure,value,ci_lo,ci_hi,n_ai,n_positive,n_aspirational
+human,before ChatGPT,all,aspirational_of_positive,0.57661,0.33484,0.77147,53.0,31,11
+human,before ChatGPT,tech,aspirational_of_positive,0.59204,0.24708,0.83806,25.0,17,7
+human,before ChatGPT,non-tech,aspirational_of_positive,0.55465,0.01422,0.84152,28.0,14,4
+human,"after, early (to 2024Q3)",all,aspirational_of_positive,0.83869,0.30436,0.9487,65.0,24,10
+human,"after, early (to 2024Q3)",tech,aspirational_of_positive,0.90858,0.32134,0.9785,35.0,14,7
+human,"after, early (to 2024Q3)",non-tech,aspirational_of_positive,0.34848,0.0,0.73708,30.0,10,3
+human,"after, late (2024Q4 on)",all,aspirational_of_positive,0.50611,0.26263,0.74189,65.0,35,17
+human,"after, late (2024Q4 on)",tech,aspirational_of_positive,0.496,0.10997,0.83804,30.0,16,6
+human,"after, late (2024Q4 on)",non-tech,aspirational_of_positive,0.51442,0.20978,0.82458,35.0,19,11

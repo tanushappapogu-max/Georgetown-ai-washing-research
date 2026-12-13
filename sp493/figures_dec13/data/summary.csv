@@ -1,0 +1,17 @@
+,value
+future_ai_pre,19.6877
+future_ai_post,18.869
+future_rest_pre,15.6388
+future_rest_post,15.3063
+future_ai_tech_post,18.2128
+future_ai_nontech_post,19.7822
+upbeat_plans_pre,26.658
+upbeat_plans_post,26.0803
+upbeat_real_pre,33.8058
+upbeat_real_post,25.8978
+strict_aspirational_before ChatGPT,57.661
+"strict_aspirational_after, early (to 2024Q3)",83.869
+"strict_aspirational_after, late (2024Q4 on)",50.611
+corr_calls,-0.1272
+corr_within_firm,-0.0784
+calls,3826.0
