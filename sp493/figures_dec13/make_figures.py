@@ -12,6 +12,9 @@ that uses it says "exploratory". The strict-tone chart uses no model at all.
   03_upbeat_results_vs_plans   upbeat AI talk split into: about things already real vs planned / hypothetical
   04_strict_tone_human      Prof. Schloetzer's codes: share of upbeat AI talk that is about aims, by period
   05_hype_and_future        calls with more upbeat AI talk: do they talk more about the future elsewhere?
+  06_proof_vs_promises      upbeat AI talk, corrected: about things already done vs about plans, before vs after
+  07_promise_share_by_group share of upbeat AI talk that's promises: all, tech, non-tech
+  08_measures_agree         our hand codes, the corrected model and Prof. Schloetzer's codes, side by side
 
 Usage:  python3 sp493/figures_dec13/make_figures.py [--calls results_v2/call_scores.csv]
 """
@@ -372,6 +375,158 @@ def fig0_glance(n, calls):
     save(fig, "00_at_a_glance")
 
 
+# ---------------------------------------------------------------- the story, in three charts (06-08)
+PERIODS = ("before ChatGPT", "after ChatGPT")
+
+
+def corrected():
+    """Model shares corrected for its errors with the hand codes: {(measure, group, period): (value, lo, hi)} in %."""
+    e = pd.read_csv(RES / "corrected_estimates.csv")
+    return {(r.measure, r.group, r.period): (100 * r.corrected, 100 * r.ci_lo, 100 * r.ci_hi) for r in e.itertuples()}
+
+
+def promise_share(E, group, period):
+    """Share of upbeat AI talk that is planned or hypothetical: one corrected share over another (no interval).
+    Same division as tone_time.md, so the numbers match it."""
+    plan = E[("positive_unrealized_ai_share_of_tone_frame", group, period)][0]
+    pos = E[("positive_ai_share_of_tone_frame", group, period)][0]
+    return 100 * plan / pos
+
+
+def dumbbell(ax, rows, xmax=100):
+    """rows: (label, before, after, before_ci or None, after_ci or None). Hollow dot = before, pink dot = after."""
+    n = len(rows)
+    for i, (lab, b, a, bci, aci) in enumerate(rows):
+        y = n - 1 - i
+        for ci, dy, col in ((bci, 0.17, MUTED), (aci, -0.17, C_PLAN)):
+            if ci:
+                ax.plot(ci, [y + dy] * 2, color=col, lw=1.6, solid_capstyle="butt", zorder=2)
+                for x in ci:
+                    ax.plot([x, x], [y + dy - 0.045, y + dy + 0.045], color=col, lw=1.6, zorder=2)
+        ax.annotate("", xy=(a, y), xytext=(b, y), zorder=3,
+                    arrowprops=dict(arrowstyle="-|>", color=INK2, lw=1.6, shrinkA=9, shrinkB=9, mutation_scale=14))
+        ax.plot(b, y, "o", ms=14, mfc=SURFACE, mec=MUTED, mew=2.4, zorder=4)
+        ax.plot(a, y, "o", ms=14, color=C_PLAN, mec=SURFACE, mew=2, zorder=4)
+        lo, hi = (b, a) if b <= a else (a, b)
+        ax.text(lo - 0.022 * xmax, y, f"{(b if b <= a else a):.0f}%", ha="right", va="center", fontsize=12.5,
+                fontweight="semibold", color=INK2 if b <= a else INK)
+        ax.text(hi + 0.022 * xmax, y, f"{(a if b <= a else b):.0f}%", ha="left", va="center", fontsize=12.5,
+                fontweight="semibold", color=INK if b <= a else INK2)
+        ax.text(1.01, y, f"{a - b:+.0f} pts", transform=ax.get_yaxis_transform(), ha="left", va="center",
+                fontsize=14, fontweight="bold", color=INK)
+    ax.set_yticks(range(n))
+    ax.set_yticklabels([r[0] for r in rows][::-1], fontsize=12.5, linespacing=1.3)
+    ax.set_ylim(-0.6, n - 0.4)
+    ax.set_xlim(0, xmax)
+    ax.xaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:g}%"))
+    ax.grid(axis="x", color=GRID, lw=0.8, zorder=0)
+    ax.set_axisbelow(True)
+    ax.spines["left"].set_visible(False)
+
+
+def fig6_proof_vs_promises(E):
+    real = [E[("positive_realized_ai_share_of_tone_frame", "all", p)] for p in PERIODS]
+    plan = [E[("positive_unrealized_ai_share_of_tone_frame", "all", p)] for p in PERIODS]
+    pos = [E[("positive_ai_share_of_tone_frame", "all", p)] for p in PERIODS]
+    pd.DataFrame({"period": PERIODS, "upbeat_about_done_pct": [r[0] for r in real],
+                  "upbeat_about_plans_pct": [p[0] for p in plan]}).round(2).to_csv(
+        DATA / "06_proof_vs_promises.csv", index=False)
+    fig = plt.figure(figsize=(13.333, 7.5))
+    y = header(fig, "Upbeat AI talk  ·  corrected for model errors",
+               "Firms stayed about as upbeat on AI, but less of it was\nabout things AI had already done",
+               "Upbeat AI talk as a share of all AI talk, split by what it's about. Corrected for the model's errors "
+               "with our hand codes.")
+    legend_row(fig, 0.07, y - 0.03, [("About things already done", C_REAL), ("About plans (not done yet)", C_PLAN)])
+    ax = fig.add_axes([0.07, 0.17, 0.62, y - 0.25])
+    hgrid(ax)
+    pct_axis(ax, 0, 80, 20)
+    w = 0.52
+    for i in range(2):
+        r, p = real[i][0], plan[i][0]
+        ax.bar(i, r, w, color=C_REAL, ec=SURFACE, lw=2, zorder=3)
+        ax.bar(i, p, w, bottom=r, color=C_PLAN, ec=SURFACE, lw=2, zorder=3)
+        ax.text(i, r / 2, f"{r:.0f}%", ha="center", va="center", fontsize=17, fontweight="bold", color=INK, zorder=4)
+        ax.text(i, r + p / 2, f"{p:.0f}%", ha="center", va="center", fontsize=17, fontweight="bold", color=INK,
+                zorder=4)
+        ax.text(i, r + p + 2, f"{r + p:.0f}% upbeat", ha="center", va="bottom", fontsize=12.5, fontweight="semibold",
+                color=INK2)
+    x = 1 + w / 2 + 0.06
+    ax.text(x, real[1][0] / 2, f"{real[1][0] - real[0][0]:+.0f} pts", va="center", fontsize=15, fontweight="bold")
+    ax.text(x, real[1][0] + plan[1][0] / 2, f"{plan[1][0] - plan[0][0]:+.0f} pts", va="center", fontsize=15,
+            fontweight="bold")
+    ax.set_xticks([0, 1])
+    ax.set_xticklabels(["Before ChatGPT\n2021 to 2022Q3", "After ChatGPT\n2022Q4 to 2026Q2"], fontsize=12)
+    ax.set_xlim(-0.55, 1.75)
+    rng = lambda t: f"{t[0]:.0f}% ({t[1]:.0f} to {t[2]:.0f})"            # noqa: E731
+    fig.text(0.73, y - 0.12, "What changed", fontsize=13, fontweight="bold", va="top")
+    fig.text(0.73, y - 0.17, "Talk about results shrank and talk\nabout plans grew, while the total\nbarely moved. "
+             "More of the hype is\npromises.", fontsize=12, color=INK2, va="top", linespacing=1.4)
+    fig.text(0.73, y - 0.36, "Not proven yet", fontsize=13, fontweight="bold", va="top")
+    fig.text(0.73, y - 0.41, "The before and after ranges overlap\n(below), so chance can't be ruled\nout. More hand "
+             "codes will tell.", fontsize=12, color=INK2, va="top", linespacing=1.4)
+    footer(fig, f"95% ranges, before then after. About things done: {rng(real[0])}, then {rng(real[1])}. About plans: "
+                f"{rng(plan[0])}, then {rng(plan[1])}. All upbeat, estimated on its own: {rng(pos[0])}, then "
+                f"{rng(pos[1])}.\nAI talk here = "
+                "sentences both the keyword filter and the model call AI. Plans = planned or hypothetical. Source: "
+                "sp493/model/results_v2/corrected_estimates.csv.")
+    save(fig, "06_proof_vs_promises")
+
+
+def fig7_promises_by_group(E):
+    groups = [("all", "All firms"), ("tech", "Tech firms"), ("non-tech", "Non-tech firms")]
+    vals = {g: [promise_share(E, g, p) for p in PERIODS] for g, _ in groups}
+    pd.DataFrame([(g, *v) for g, v in vals.items()], columns=["firms", "before_pct", "after_pct"]).round(2).to_csv(
+        DATA / "07_promise_share_by_group.csv", index=False)
+    fig = plt.figure(figsize=(13.333, 7.5))
+    t = vals["tech"]
+    y = header(fig, "Share of upbeat AI talk that's promises  ·  corrected for model errors",
+               f"Tech firms shifted the most: promises went from {t[0]:.0f}% to {t[1]:.0f}%\nof their upbeat AI talk",
+               "Of the upbeat AI talk, the share about plans rather than things already done, before vs after ChatGPT.")
+    legend_row(fig, 0.2, y - 0.03, [("Before ChatGPT", MUTED), ("After ChatGPT", C_PLAN)])
+    ax = fig.add_axes([0.2, 0.17, 0.66, y - 0.26])
+    dumbbell(ax, [(lab, *vals[g], None, None) for g, lab in groups], xmax=60)
+    footer(fig, "Each share is one corrected estimate divided by another, so it has no 95% range yet; the ranges of "
+                "its parts overlap (chart 06). Tech firms should have the most real AI\nto report, yet they moved the "
+                "most toward promises. Source: sp493/model/results_v2/corrected_estimates.csv.")
+    save(fig, "07_promise_share_by_group")
+
+
+def fig8_measures_agree(E):
+    tt = pd.read_csv(RES / "tone_time.csv")
+    co = {p: tt[(tt.view == "coders") & (tt.group == p) & (tt.subject == "positive")
+                & (tt.measure == "planned_or_hypothetical_share")].iloc[0] for p in PERIODS}
+    st = pd.read_csv(RES / "strict_tone.csv")
+    js = {p: st[(st.view == "human") & (st.period == p) & (st.firms == "all")
+                & (st.measure == "aspirational_of_positive")].iloc[0] for p in PERIODS}
+    early = st[(st.view == "human") & (st.period == "after, early (to 2024Q3)") & (st.firms == "all")
+               & (st.measure == "aspirational_of_positive")].value.iloc[0]
+    pc = lambda r: (100 * r.ci_lo, 100 * r.ci_hi)                          # noqa: E731
+    n_co, n_js = sum(int(co[p].n) for p in PERIODS), sum(int(js[p].n_positive) for p in PERIODS)
+    rows = [(f"Our hand codes\nno model, {n_co} upbeat AI sentences", 100 * co[PERIODS[0]].value,
+             100 * co[PERIODS[1]].value, pc(co[PERIODS[0]]), pc(co[PERIODS[1]])),
+            ("The model, corrected\nevery call, 2021 to 2026", promise_share(E, "all", PERIODS[0]),
+             promise_share(E, "all", PERIODS[1]), None, None),
+            (f"Prof. Schloetzer's strict codes\nno model, {n_js} upbeat AI sentences", 100 * js[PERIODS[0]].value,
+             100 * js[PERIODS[1]].value, pc(js[PERIODS[0]]), pc(js[PERIODS[1]]))]
+    pd.DataFrame([(r[0].split("\n")[0], r[1], r[2], *(r[3] or ("", "")), *(r[4] or ("", ""))) for r in rows],
+                 columns=["measure", "before_pct", "after_pct", "before_lo", "before_hi", "after_lo", "after_hi"]).round(
+        2).to_csv(DATA / "08_measures_agree.csv", index=False)
+    fig = plt.figure(figsize=(13.333, 7.5))
+    y = header(fig, "Three measures  ·  same direction",
+               "Hand codes and the model agree: after ChatGPT, more of the\nupbeat AI talk is about promises",
+               "Share of upbeat AI talk about plans or aims rather than results. Dots: estimate; thin lines: 95% range.")
+    legend_row(fig, 0.27, y - 0.03, [("Before ChatGPT", MUTED), ("After ChatGPT", C_PLAN)])
+    ax = fig.add_axes([0.27, 0.19, 0.62, y - 0.28])
+    dumbbell(ax, rows, xmax=100)
+    footer(fig, "Levels differ because the rules differ: Prof. Schloetzer's strict rule counts any aim or goal as not a "
+                "result; ours counts only planned or hypothetical. His right-after period alone\n(2022Q4 to 2024Q3): "
+                f"{100 * early:.0f}%. The model is corrected with our hand codes, so the top two rows share data; his "
+                "codes are a separate sample. Every row's ranges overlap:\na consistent direction, not yet "
+                "statistically significant. Sources: sp493/model/results_v2/tone_time.csv, corrected_estimates.csv, "
+                "strict_tone.csv.")
+    save(fig, "08_measures_agree")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--calls", default=str(RES / "call_scores.csv"))
@@ -392,6 +547,10 @@ def main():
     n.update(fig4_strict())
     n.update(fig5_hype_future(c))
     fig0_glance(n, len(c))
+    E = corrected()
+    fig6_proof_vs_promises(E)
+    fig7_promises_by_group(E)
+    fig8_measures_agree(E)
     pd.Series(n).round(4).to_csv(DATA / "summary.csv", header=["value"])
     print({k: round(float(v), 3) for k, v in n.items()})
 

@@ -1,0 +1,39 @@
+section,measure,value,ci_lo,ci_hi,n
+1 headline,"promise share of upbeat AI talk, all, before ChatGPT",0.28169,0.1491,0.41386,
+1 headline,"promise share of upbeat AI talk, all, after ChatGPT",0.38464,0.23534,0.53771,
+1 headline,"change after ChatGPT, all",0.10295,-0.09224,0.29713,
+1 headline,"share of draws where it rose, all",0.841,,,
+1 headline,"promise share of upbeat AI talk, tech, before ChatGPT",0.23203,0.07721,0.38714,
+1 headline,"promise share of upbeat AI talk, tech, after ChatGPT",0.39245,0.20569,0.57452,
+1 headline,"change after ChatGPT, tech",0.16042,-0.07631,0.39092,
+1 headline,"share of draws where it rose, tech",0.909,,,
+1 headline,"promise share of upbeat AI talk, non-tech, before ChatGPT",0.34974,0.14451,0.57122,
+1 headline,"promise share of upbeat AI talk, non-tech, after ChatGPT",0.37629,0.15614,0.60091,
+1 headline,"change after ChatGPT, non-tech",0.02655,-0.29361,0.33815,
+1 headline,"share of draws where it rose, non-tech",0.553,,,
+2 timing,"promise share, before",0.44089,0.43025,0.45333,3283
+2 timing,"promise share, early",0.51037,0.50051,0.52041,3834
+2 timing,"promise share, late",0.49683,0.48926,0.50469,3373
+3 same firm,within-firm change in promise share (weighted by upbeat AI talk after),0.06432,0.04718,0.08267,200
+3 same firm,share of firms whose promise share rose,0.735,,,200
+4 cohorts,"promise share after, already talking",0.49198,0.48309,0.50097,135
+4 cohorts,"promise share before, already talking",0.43758,0.42607,0.45025,135
+4 cohorts,"promise share after, new to AI talk",0.52486,0.51487,0.53509,351
+4 cohorts,"promise share before, new to AI talk",0.45823,0.43441,0.48423,339
+5 counts,"AI sentences per call, before",1.68504,,,
+5 counts,"AI sentences per call, after",12.06632,,,
+5 counts,"upbeat AI sentences per call, before",1.01884,,,
+5 counts,"upbeat AI sentences per call, after",6.27185,,,
+5 counts,"upbeat, about things done per call, before",0.56964,,,
+5 counts,"upbeat, about things done per call, after",3.12492,,,
+5 counts,"upbeat, about plans per call, before",0.4492,,,
+5 counts,"upbeat, about plans per call, after",3.14693,,,
+5 counts,"firms with any call holding 1+ upbeat AI promise sentence, before",163.0,,,
+5 counts,"firms with any call holding 1+ upbeat AI promise sentence, after",417.0,,,
+6 sectors,"promise share change, Financials",0.09798,,,
+6 sectors,"promise share change, Consumer Discretionary",0.07477,,,
+6 sectors,"promise share change, Information Technology",0.05911,,,
+6 sectors,"promise share change, Health Care",0.04998,,,
+6 sectors,"promise share change, Industrials",0.03005,,,
+6 concentration,share of upbeat AI promise sentences after ChatGPT from the top 10% of firms,0.54393,,,486
+6 concentration,share from the top 20 firms,0.3202,,,

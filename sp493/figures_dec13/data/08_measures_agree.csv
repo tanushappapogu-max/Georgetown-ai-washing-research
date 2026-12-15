@@ -1,0 +1,4 @@
+measure,before_pct,after_pct,before_lo,before_hi,after_lo,after_hi
+Our hand codes,24.95,36.4,12.678,39.296,22.216,50.883
+"The model, corrected",28.17,38.9,,,,
+Prof. Schloetzer's strict codes,57.66,69.73,33.484,77.147,36.919000000000004,86.888

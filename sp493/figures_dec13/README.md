@@ -33,3 +33,16 @@ so the 95% ranges are wide.
 of the call is about the future. Calls with more upbeat AI talk are not more future-focused elsewhere (correlation
 -0.13; -0.08 within the same firm), so the upbeat AI talk is not just a generally forward-looking call. Those two
 numbers are over the 3,826 calls with 3 or more AI sentences; over all 10,490 calls `tone_time.md` gives -0.11 and -0.06.
+
+**06 Proof vs promises (corrected for model errors).** Upbeat AI talk as a share of AI talk, stacked: about things
+already done fell from 50% to 41%, about plans rose from 20% to 26%, and the total barely moved (70% to 66%). All the
+95% ranges overlap, so this is a direction, not yet a significant change. Fig 3's 34% to 26% are the model's raw shares;
+these are corrected with our hand codes, which is why the levels differ.
+
+**07 Promises by firm type (corrected).** Share of upbeat AI talk that is about plans: all firms 28% to 39%, tech 23% to
+40%, non-tech 35% to 38%. No interval yet (one corrected share divided by another).
+
+**08 Three measures agree.** Share of upbeat AI talk about plans or aims, before vs after ChatGPT: our hand codes 25% to
+36%, the corrected model 28% to 39%, Prof. Schloetzer's strict codes 58% to 70%. All rise by 11 to 12 points. Levels
+differ because the rules differ; the model is corrected with our hand codes, so those two rows share data, while his
+codes are a separate sample. Every row's ranges overlap.
