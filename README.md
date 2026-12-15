@@ -10,7 +10,7 @@
   <a href="sp493/README.md"><img src="https://img.shields.io/badge/S%26P_493-Study-041E42" alt="S&amp;P 493 study"></a>
   <a href="EARNINGS_CALL_SCOPE.md"><img src="https://img.shields.io/badge/Mag_7-Study-041E42" alt="Magnificent Seven study"></a>
   <a href="sp493/figures_nov13/SPEAKER_NOTES.md"><img src="https://img.shields.io/badge/Results-Figures-63666A" alt="Research figures"></a>
-  <a href="sp493/model/README.md"><img src="https://img.shields.io/badge/Transformer-Training_pending-63666A" alt="Transformer training pending"></a>
+  <a href="sp493/model/README.md"><img src="https://img.shields.io/badge/Transformer-Trained-63666A" alt="Transformer trained"></a>
 </p>
 
 <p>
@@ -107,7 +107,7 @@ Explore the [complete S&P 493 figure set](sp493/figures_nov13), [figure notes](s
   <a href="sp493/model/figures/architecture_pipeline.png"><img src="sp493/model/figures/architecture_pipeline.png" width="100%" alt="Classifier data preparation, pretraining, weak labels, expert labels, evaluation and corpus scoring pipeline"></a>
 </p>
 
-The secondary model is a custom **20.4-million-parameter transformer**, trained in the planned protocol using earnings-call language rather than relying solely on a general-purpose pretrained classifier. Its architecture and training pipeline are implemented; full training has not yet run (December 10, 2026 status).
+The secondary model is a custom **20.4-million-parameter transformer**, trained in the planned protocol using earnings-call language rather than relying solely on a general-purpose pretrained classifier. It was trained on December 11, 2026 (run 1). A disclosed second run (v2, December 13) adds human labels for tone and actuality and an exploratory future / present / past head; it is reported next to run 1, never in its place.
 
 <p align="center">
   <a href="sp493/model/figures/architecture_model.png"><img src="sp493/model/figures/architecture_model.png" width="78%" alt="Transformer encoder and classification heads"></a>
@@ -122,18 +122,18 @@ The secondary model is a custom **20.4-million-parameter transformer**, trained 
 | Input | Target sentence + neighboring context |
 | Prepared windows | 5,169,766 |
 
-The architecture implements heads for AI relevance, tone, specificity and actuality. Only AI relevance is the primary planned model endpoint; tone is exploratory, and specificity and actuality have no human labels yet.
+The architecture implements heads for AI relevance, tone, specificity and actuality. Only AI relevance is the primary planned model endpoint; tone is exploratory. Actuality has human labels only in the second run (165 sentences), specificity has none and is not reported, and the second run's time head is trained from rules alone.
 
 | Stage | Status |
 | --- | --- |
 | Tokenizer, context windows and weak labels | Prepared |
 | Expert coding | 900 sentences; 888 linked to S&P 493 corpus |
 | Training and evaluation implementation | Prepared and rehearsed on a tiny model |
-| Full pretraining, cross-validation and scoring | Not yet run |
+| Full pretraining, cross-validation and scoring | Run 1: December 11, 2026. Second run (v2): December 13, 2026 |
 
-On the 888 expert-coded in-corpus sentences, the **core keyword filter** achieves F1 = 0.889. This is a baseline, not a transformer result. The planned evaluation uses firm-grouped five-fold cross-validation; expert labels are from a single coder who is also an author, with no inter-coder reliability yet.
+On the 888 expert-coded in-corpus sentences, the model reaches F1 = 0.920 out of fold (95% interval 0.890 to 0.947), against 0.889 for the **core keyword filter**: no clear difference (+0.031, interval -0.001 to +0.064). The evaluation uses firm-grouped five-fold cross-validation; expert labels are from a single coder who is also an author, with no inter-coder reliability yet. The second run's tone and actuality heads agree only moderately with human codes (kappa about 0.32).
 
-See the [model design and status](sp493/model/README.md) and [Colab training notebook](sp493/model/colab_train.ipynb).
+See the [model design and status](sp493/model/README.md), the results of [run 1](sp493/model/results/eval_report.md) and [the second run](sp493/model/results_v2/eval_report.md), the [December 13 figures](sp493/figures_dec13/README.md), and the [Colab training notebook](sp493/model/colab_train.ipynb).
 
 ## Quick start
 

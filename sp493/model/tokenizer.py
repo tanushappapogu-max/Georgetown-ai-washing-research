@@ -475,7 +475,10 @@ def main():
     out = Path(args.out_dir)
     tok.save(out / "tokenizer.json")
     (out / "tokenizer_report.md").write_text(report, encoding="utf-8")
-    print(report)
+    try:
+        print(report)
+    except UnicodeEncodeError:  # a console that is not UTF-8 (Windows cp1252) cannot show the word-start mark
+        print(report.encode("ascii", "replace").decode("ascii"))
 
 
 if __name__ == "__main__":

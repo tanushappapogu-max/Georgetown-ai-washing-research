@@ -18,11 +18,14 @@ filter as the Mag 7 study (`../filter_earnings_calls.py`, pinned by hash in `ENV
 | 5. AI measure | `analysis_full/` | `run_measure.py` (filter over every call), `summarize.py`, `call_measures.csv`, the official vs third-party agreement test (`source_agreement.py`), and the brief's numbers |
 | 6. Figures | `figures/` | Nov 12 figure set with `TALKING_POINTS.md` (built by `analysis_full/make_figures.py`) |
 | | `figures_nov13/` | The meeting deck: `make_figures.py`, `make_wave_table.py` (Fig 1b, companies in each wave), `SPEAKER_NOTES.md`, and `send_to_jason/` |
+| | `figures_nov21/` | Diffusion numbers for the paper: waves, lags with bootstrap intervals, the Mag 7 table, `REPORT.md` |
+| | `figures_dec12_compare/` | Each Nov 18 meeting chart next to the same chart drawn with the model's counts (run 1) |
+| | `figures_dec13/` | The v2 model's charts: is the AI talk about results or about the future? Its `README.md` says how far to trust each one |
 | | `appendix_buckets/` | Adoption-bucket appendix for the paper (csv, md, tex), with the NIM sensitivity column |
 | | `obsidian_meeting/` | Obsidian vault for the meeting (figures, sectors, topics) |
-| 7. Validation | `validation/` | Coding task 1 (900 sentences, AI or not): `build_sample.py`, `CODING_GUIDE.md`, `score.py`, `make_coder_copies.py`, `RA_TRAINING_CHECKLIST.md`. Coding task 2 (400 AI sentences: tone, specificity, actuality): `build_ai_talk_sample.py`, `AI_TALK_CODING_GUIDE.md`, `score_ai_talk.py` |
+| 7. Validation | `validation/` | Coding task 1 (900 sentences, AI or not): `build_sample.py`, `CODING_GUIDE.md`, `score.py`, `make_coder_copies.py`, `RA_TRAINING_CHECKLIST.md`. Coding task 2 (400 AI sentences: tone, specificity, actuality): `build_ai_talk_sample.py`, `AI_TALK_CODING_GUIDE.md`, `score_ai_talk.py` (drafted, never sent). The sample Prof. Schloetzer coded (900 sentences, 888 of them in the corpus): `build_sample_v2.py`, `build_v2_key.py`. The tone sample (175 AI sentences coded by Advik and Tanush for tone and actuality): `build_tone_sample.py`, `TONE_CODING_GUIDE.md`. Time coding (not coded yet): `TIME_CODING_GUIDE.md` |
 | 8. Models | `classifier/` | Robustness check: pretrained sentence embeddings plus a small classifier, trained on the coded sample |
-| | `model/` | Our own classifier: tokenizer, ~20M-parameter encoder, weak labels, training, scoring and bias correction; Colab notebook with crash-safe checkpoints on Drive. See `model/README.md` |
+| | `model/` | Our own classifier: tokenizer, ~20M-parameter encoder, weak labels, training, scoring and bias correction; Colab notebook with crash-safe checkpoints on Drive. Trained twice: run 1 (Dec 11, `model/results/`) and the v2 model with a future / present / past head (Dec 13, `model/results_v2/`). See `model/README.md` |
 | Notes | `docs/` | Audit log, data-section draft, task handoffs, the ISEF plan, and meeting notes (`docs/meetings/`) |
 
 ## Rebuilding the numbers

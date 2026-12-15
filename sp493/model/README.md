@@ -17,10 +17,11 @@ running, planned or hypothetical?) is the head that adds texture to the waves.
 
 Diagrams: `figures/architecture_pipeline.png` (the whole pipeline) and `figures/architecture_model.png` (the model).
 
-## Where it stands (Dec 12, 2026)
+## Where it stands (Dec 13, 2026)
 
-**Run 1 is trained** (Dec 11, on a Colab T4): its numbers are in `results/`. The v2 model (below) is set up and
-tested, and not trained yet.
+**Run 1 is trained** (Dec 11, on a Colab T4): its numbers are in `results/`. **The v2 model (below) is trained**
+(Dec 13, on Colab): its numbers are in `results_v2/` and its charts in `sp493/figures_dec13/`. Its time head has no
+human labels yet, so every future / present / past number is exploratory.
 
 | | State |
 |---|---|
@@ -130,7 +131,9 @@ the coding guide, never from the human labels the model is tested on.
 | `dsl.py` | The bias correction (design-based supervised learning, Egami et al. 2023), with a stratified bootstrap interval |
 | `checkpoint.py` | Crash-safe saving and loading, and a record of every run's settings |
 | `pack_for_colab.py`, `colab_train.ipynb` | Training on Google Colab |
+| `train_on_colab.py` | Runs either notebook on a Colab GPU from a terminal (`--v2` for the v2 model); how to use it is at the top of the file |
 | `v2_labels.py`, `tone_time.py`, `colab_train_v2.ipynb` | The v2 model (below): its human labels, its report, and its Colab notebook |
+| `strict_tone.py` | Prof. Schloetzer's strict tone codes (Dec 13): how much positive AI talk is about an aim, not a result, and a check of v2's time and actuality heads against them |
 
 Tests: `tests/test_model.py`, `tests/test_v2_labels.py`, `tests/test_tokenizer.py`, `tests/test_check_tokenizer.py`,
 `tests/test_time_rules.py` (the time rules of the v2 model).
@@ -208,7 +211,9 @@ the tone sample.)
 keyword filter and run 1 call AI, drawn in six strata (before or after ChatGPT, by run 1's tone) and coded by hand by
 Advik and Tanush, 100 each with 25 coded by both. On those 25 they gave the same tone on 23 and the same actuality on
 all 25. A sentence coded twice keeps a value only where they agree. `v2_labels.py` reads the two returned sheets
-(.xlsx or .csv), checks them against `tone_key.csv`, and writes `out/v2/human_labels/`.
+(.xlsx or .csv), checks them against `tone_key.csv`, and writes `out/v2/human_labels/`. The sheets hold transcript
+text and stay local. Their codes are committed without it, as `sp493/validation/tone_codes_advik.csv` and
+`tone_codes_tanush.csv` (item id, tone, actuality): `v2_labels.py --tone` builds the same labels from those two files.
 
 **What it is for.** Is positive AI talk about things that are already real, or about the future?
 - *Inside AI talk, with human codes:* tone crossed with actuality. The coders alone already answer part of it
@@ -261,7 +266,12 @@ python sp493/model/finetune.py --stage human
 python sp493/model/evaluate.py                  # results_v2/eval_report.md
 python sp493/model/score_corpus.py              # results_v2/call_scores.csv, corrected_estimates.csv
 python sp493/model/tone_time.py                 # results_v2/tone_time.md, tone_time.csv
+python sp493/model/strict_tone.py <his v3 coded sheet> --oof sp493/model/out/v2/human_labels/oof_predictions.csv
+                                                # results_v2/strict_tone.md, strict_tone.csv
 ```
+
+`train_on_colab.py --v2` does the upload, the training and the reports from a terminal instead of the notebook's
+Run all (see the top of that file).
 
 **What v2 adds to the outputs.**
 - `call_scores.csv`, per call: `time_future_share`, `time_present_share`, `time_past_share` (all sentences),
@@ -271,12 +281,32 @@ python sp493/model/tone_time.py                 # results_v2/tone_time.md, tone_
   sentences): the AI, positive, realized / planned / hypothetical, positive-and-realized and
   positive-and-not-yet-realized shares, each corrected with the coders' labels.
 - `tone_time.md`: the three views above.
+- `strict_tone.md` (from `strict_tone.py`): Prof. Schloetzer's strict tone column, returned Dec 13 with his 900
+  sentences. It is his tone, except that a positive sentence about an aim or the future becomes neutral. Human codes
+  only: the share of positive AI talk that is aspirational, by period and firm type.
 
-**Where it stands (Dec 12).** Labels built from the two coded sheets; time's rule labels built. Tested: the whole
-pipeline end to end with a tiny model; both training stages at real size on a CPU for a few steps, starting from run
-1's encoder; the scoring roll-ups and the report at full size on made-up scores (all of those outputs deleted
-afterwards). With the edited scripts run 1 still draws exactly its stage 1 sample and rewrites `results/` byte for
-byte. Not trained yet: the notebook has not been run on Colab.
+**Where it stands (Dec 13).** Trained, evaluated and scored on all 10,490 calls. Against the human codes, out of fold
+(`results_v2/eval_report.md`):
+
+| Head | Coded sentences | Result |
+|---|---:|---|
+| about_ai | 888 | F1 0.920 (95% interval 0.890 to 0.946), the same as run 1; no clear difference from the keyword filter (0.889) |
+| tone | 347 | accuracy 0.663, kappa 0.319: moderate |
+| actuality | 165 | accuracy 0.673, kappa 0.331: moderate; planned is the weak class (5 of 16 found) |
+| specificity | 0 | not validated, not reported |
+| time | 0 | not validated. It gives its own rules' answer on 97.9% of the coded sentences, which shows it learned the rules, not that the rules are right |
+
+The one human check of the time head so far: on the 90 AI sentences Prof. Schloetzer coded positive, P(future)
+separates the 38 his strict rule calls aspirational from the rest with AUC 0.73 (0.61 to 0.83); the actuality head's
+P(planned or hypothetical) does it with AUC 0.77 (0.66 to 0.87). Coding time (above) is the open step.
+
+Checked on a second machine (Dec 15): from the held-out predictions and per-sentence scores on Drive, `evaluate.py`,
+`score_corpus.py`'s roll-ups and `tone_time.py` rewrite `eval_report.md`, `eval_metrics.json`, `call_scores.csv`,
+`corrected_estimates.csv` and `tone_time.md` exactly as committed. `strict_tone.md` was not rebuilt there: it needs
+the v3 coded sheet. A download of Drive's `model_training/v2/` belongs in `training_data_12.12/model_training/v2/`.
+
+Before training, the pipeline was tested end to end with a tiny model, and both stages at real size on a CPU for a few
+steps. With the edited scripts run 1 still draws exactly its stage 1 sample and rewrites `results/` byte for byte.
 
 ## Smoke test (seconds, tiny model)
 
