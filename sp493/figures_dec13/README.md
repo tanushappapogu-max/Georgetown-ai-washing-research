@@ -31,4 +31,5 @@ so the 95% ranges are wide.
 
 **05 Hype and future talk.** Calls sorted into tenths by how much upbeat AI talk they have, against how much of the rest
 of the call is about the future. Calls with more upbeat AI talk are not more future-focused elsewhere (correlation
--0.13; -0.08 within the same firm), so the upbeat AI talk is not just a generally forward-looking call.
+-0.13; -0.08 within the same firm), so the upbeat AI talk is not just a generally forward-looking call. Those two
+numbers are over the 3,826 calls with 3 or more AI sentences; over all 10,490 calls `tone_time.md` gives -0.11 and -0.06.

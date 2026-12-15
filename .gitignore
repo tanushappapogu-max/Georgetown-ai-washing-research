@@ -70,3 +70,5 @@ training_data_12.12/model_training/checkpoints/pretrain_latest*.pt
 training_data_12.12/model_training/checkpoints/stage1*.pt
 # the v2 model's Drive folder (model_training/v2), if downloaded here: copy its results/ into sp493/model/results_v2/
 training_data_12.12/model_training/v2/
+# the same Drive folder downloaded to the repository root (checkpoints, per-sentence scores, labels): never commit it
+/model_training/
