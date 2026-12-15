@@ -83,7 +83,7 @@ Here is the intended journey from an SEC filing to a research result. “SEC” 
 
 ### Data, tests, and housekeeping
 
-`export/` contains raw extracted text plus the saved result tables. `derived/` contains newer passages and annotation work. `blind_annotation/` contains the sampling, two-machine-coder workflow, labels, and unfinished items. `output/risk_factor_text/` contains readable extracts produced by the composition script; `export/backup_pre_rerun/` is an older snapshot and should not be used for current numbers. `tests/test_pipeline.py` tests pieces of the planned workflow; passing tests do not mean the full research pipeline has run. `requirements.txt` lists the software libraries the code expects.
+`export/` contains raw extracted text plus the saved result tables. `derived/` contains newer passages and annotation work. `blind_annotation/` contains the sampling, two-machine-coder workflow, labels, and unfinished items. `output/risk_factor_text/` contains readable extracts produced by the composition script; An older snapshot, `export/backup_pre_rerun/`, was removed from the repo on Dec 15, 2026 (still in the git history). `tests/test_pipeline.py` tests pieces of the planned workflow; passing tests do not mean the full research pipeline has run. `requirements.txt` lists the software libraries the code expects.
 
 ## 4. REAL vs. NOT REAL
 
