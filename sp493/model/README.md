@@ -211,7 +211,9 @@ the tone sample.)
 keyword filter and run 1 call AI, drawn in six strata (before or after ChatGPT, by run 1's tone) and coded by hand by
 Advik and Tanush, 100 each with 25 coded by both. On those 25 they gave the same tone on 23 and the same actuality on
 all 25. A sentence coded twice keeps a value only where they agree. `v2_labels.py` reads the two returned sheets
-(.xlsx or .csv), checks them against `tone_key.csv`, and writes `out/v2/human_labels/`.
+(.xlsx or .csv), checks them against `tone_key.csv`, and writes `out/v2/human_labels/`. The sheets hold transcript
+text and stay local. Their codes are committed without it, as `sp493/validation/tone_codes_advik.csv` and
+`tone_codes_tanush.csv` (item id, tone, actuality): `v2_labels.py --tone` builds the same labels from those two files.
 
 **What it is for.** Is positive AI talk about things that are already real, or about the future?
 - *Inside AI talk, with human codes:* tone crossed with actuality. The coders alone already answer part of it
