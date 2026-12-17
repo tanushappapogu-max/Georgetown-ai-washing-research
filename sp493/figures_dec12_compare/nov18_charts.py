@@ -1,6 +1,8 @@
 """The Nov 18 meeting charts (copied from sp493/figures_nov13/make_figures.py), drawn two ways for a side-by-side.
 
   MODE=filter  the keyword filter, exactly as shown to Prof. Schloetzer on Nov 18 (same code, same numbers)
+  MODE=v2      the same as model, with the v2 model's counts (sp493/model/results_v2/call_scores.csv, Dec 13)
+  OUT=<folder> write somewhere other than sp493/figures_dec12_compare/<MODE>/ (sp493/figures_dec17 uses this)
   MODE=model   the same charts with our model's counts (sp493/model/results/call_scores.csv): a sentence counts as
                AI talk when the model gives P(about AI) >= 0.5. Raw counts, not the design-based correction.
 
@@ -39,16 +41,19 @@ from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, PathPatch, Recta
 from matplotlib.path import Path as MPath
 
 MODE = os.environ.get("MODE", "filter")
-assert MODE in ("filter", "model"), MODE
+assert MODE in ("filter", "model", "v2"), MODE
 SRC_DIR = Path(__file__).resolve().parent
 ROOT = SRC_DIR.parents[1]
-HERE = SRC_DIR / MODE                                     # MODE: output folder per measure
+HERE = Path(os.environ["OUT"]).resolve() if os.environ.get("OUT") else SRC_DIR / MODE                                     # MODE: output folder per measure
 DATA = HERE / "data"
 TECH = "Information Technology"
 # "AI is a talking point": at least 3 core-AI sentences on the call. MODE: the model counts about twice as many AI
 # sentences on the same calls (model/data/summary.json, "model_over_filter"), so its bar is 6.
-TH = 3 if MODE == "filter" else 6
-CALL_SRC = "sp493/analysis_full/call_measures.csv" if MODE == "filter" else "sp493/model/results/call_scores.csv"
+# v2 counts about 1.8 times as many (1.78 over the same 10,490 calls), so its bar is 5.
+TH = {"filter": 3, "model": 6, "v2": 5}[MODE]
+MANY = {"filter": "", "model": "about twice as many", "v2": "about 1.8 times as many"}[MODE]
+CALL_SRC = {"filter": "sp493/analysis_full/call_measures.csv", "model": "sp493/model/results/call_scores.csv",
+            "v2": "sp493/model/results_v2/call_scores.csv"}[MODE]
 
 # ---------------------------------------------------------------- design tokens
 SURFACE, INK, INK2, MUTED = "#fcfcfb", "#0b0b0b", "#52514e", "#898781"
@@ -84,9 +89,9 @@ TITLE_FONT = "Inter Display" if FONT == "Inter" else FONT
 def load_calls():
     c = pd.read_csv(ROOT / "sp493/analysis_full/call_measures.csv")
     c = c[c.ai_share.notna()].copy()                     # 18 calls parse to zero units
-    if MODE == "model":                                  # MODE: swap in the model's AI-sentence count and share
+    if MODE != "filter":                                 # MODE: swap in the model's AI-sentence count and share
         k = ["ticker", "calendar_year", "calendar_quarter"]
-        s = pd.read_csv(ROOT / "sp493/model/results/call_scores.csv")[k + ["ai_sentences", "model_ai_share"]]
+        s = pd.read_csv(ROOT / CALL_SRC)[k + ["ai_sentences", "model_ai_share"]]
         c = c.merge(s, on=k, how="inner", validate="one_to_one")   # 10,490 of 10,491 (MET 2025 Q2 not scored)
         c["kw_core"] = c.ai_core
         c["ai_core"], c["ai_core_share"] = c.ai_sentences, c.model_ai_share
@@ -150,8 +155,9 @@ def header(fig, kicker, title, sub, top=0.955):
     """Kicker + title + subtitle. Returns the figure-y just below the subtitle."""
     H = fig.get_figheight()
     fig.text(0.035, top, kicker.upper(), fontsize=10, fontweight="semibold", color=LAUNCH, ha="left", va="top")
-    stamp = ("AI-WASHING PROJECT  ·  S&P 493 EXPANSION  ·  NOV 13, 2026" if MODE == "filter" else
-             "AI DIFFUSION PROJECT  ·  S&P 493  ·  OUR MODEL  ·  DEC 12, 2026")
+    stamp = {"filter": "AI-WASHING PROJECT  ·  S&P 493 EXPANSION  ·  NOV 13, 2026",
+             "model": "AI DIFFUSION PROJECT  ·  S&P 493  ·  OUR MODEL  ·  DEC 12, 2026",
+             "v2": "AI DIFFUSION PROJECT  ·  S&P 493  ·  OUR MODEL (V2)  ·  DEC 17, 2026"}[MODE]
     fig.text(0.965, top, stamp, fontsize=9, color=MUTED, ha="right", va="top", fontweight="medium")
     nlines = title.count("\n") + 1
     y = top - 0.30 / H
@@ -208,14 +214,14 @@ MODEL_WORDS = [                                           # MODE: relabel the me
     ("Core-AI share", "Model AI share"), ("core-AI share", "model AI share"),
     ("Core-AI sentences", "Model AI sentences"), ("core-AI sentences", "model AI sentences"),
     ("core-AI sentence", "model AI sentence"), ("core-AI", "model AI"),
-    ("Source: sp493/analysis_full/call_measures.csv", "Source: sp493/model/results/call_scores.csv"),
-    ("sp493/analysis_full/call_measures.csv", "sp493/model/results/call_scores.csv"),
+    ("Source: sp493/analysis_full/call_measures.csv", "Source: " + CALL_SRC),
+    ("sp493/analysis_full/call_measures.csv", CALL_SRC),
     ("→", "to"),                                          # Helvetica Neue has no arrow glyph
 ]
 
 
 def save(fig, name):
-    if MODE == "model":
+    if MODE != "filter":
         import matplotlib.text as mtext
         for t in fig.findobj(mtext.Text):
             s = t.get_text()
@@ -297,7 +303,7 @@ def fig0_glance():
         ("Plateau at the top", "~16%",
          "Mag 7 core-AI share, flat since 2023\nwhile the S&P 493 keeps climbing", C_MAG7),
     ]
-    if MODE == "model":                                  # MODE: the model was not run on the Mag 7 calls
+    if MODE != "filter":                                 # MODE: the model was not run on the Mag 7 calls
         r = CALLS.ai_core.sum() / CALLS.kw_core.sum()
         SUMMARY["model_over_filter"] = float(r)
         tiles[-1] = ("Model vs. keyword filter", f"{r:.1f}×",
@@ -320,8 +326,8 @@ def fig0_glance():
     else:
         footer(fig, "Unweighted means of call-level shares; firm-bootstrap 95% CIs (1,000 draws, seed 20261107), same "
                     f"method as the keyword version. \"Talking point\" bar = {TH} model AI sentences (the model counts\n"
-                    "about twice as many). Raw model counts, not corrected with the 888 hand-coded sentences. "
-                    "Source: sp493/model/results/call_scores.csv.")
+                    f"{MANY}). Raw model counts, not corrected with the 888 hand-coded sentences. "
+                    f"Source: {CALL_SRC}.")
     save(fig, "00_at_a_glance")
     pd.DataFrame([{"tile": t[0], "value": t[1], "detail": t[2].replace("\n", " ")} for t in tiles]).to_csv(
         DATA / "00_at_a_glance.csv", index=False)
@@ -473,8 +479,8 @@ def fig1_waves():
                 "on one or two calls.\nWave 2 also shows up within a single transcript source (Fig 7). Color = core-AI "
                 f"sentences ÷ all sentences on that call (log scale). {N_CALLS:,} calls, {len(firms)} firms. "
                 "Source: sp493/analysis_full/call_measures.csv.", y=0.014)
-    if MODE == "model":                                   # MODE: name the bar change where the chart is read
-        fig.text(0.035, 0.81, f"Bar: ≥{TH} model AI sentences\n(keyword version: ≥3), since the\nmodel counts about twice as many",
+    if MODE != "filter":                                  # MODE: name the bar change where the chart is read
+        fig.text(0.035, 0.81, f"Bar: ≥{TH} model AI sentences\n(keyword version: ≥3), since the\nmodel counts {MANY}",
                  fontsize=9.5, color=LAUNCH, fontweight="semibold", va="center", linespacing=1.25)
     save(fig, "01_two_waves")
     out = firms.reset_index()[["ticker", "name", "sector", "tech", "onset", "bucket", "post_mean"]]
@@ -506,7 +512,7 @@ def fig2_ripple():
     x_m = first_cross(m.values, lvl_t, m.index.values)
     today = len(Q) - 2.5                                   # middle of the last 4 quarters
     yrs_n, yrs_t = (today - x_t) / 4, (today - x_m) / 4
-    if MODE == "model":                                    # MODE: the Mag 7 line is keyword-only; the model never
+    if MODE != "filter":                                   # MODE: the Mag 7 line is keyword-only; the model never
         m, x_m, yrs_t = None, np.nan, np.nan               # scored those calls, so it and its lag are left out
     SUMMARY["ripple"] = {"lag_nontech_vs_tech_years": float(yrs_n), "lag_tech_vs_mag7_years": float(yrs_t),
                          "tech_last4_pct": float(lvl_t), "nontech_last4_pct": float(lvl_n)}
@@ -973,7 +979,7 @@ def fig7_sources(min_calls=10):
                 rows.append({"group": ttl, "source": src, "quarter": Q[i], "calls": int(r["size"]),
                              "mean_core_pct": round(r["mean"], 4)})
         ax.text(0, 1.04, ttl, transform=ax.transAxes, fontsize=14, fontweight="bold", family=TITLE_FONT, va="bottom")
-        if MODE == "model":                               # MODE: the notes point at keyword values; skip them here
+        if MODE != "filter":                              # MODE: the notes point at keyword values; skip them here
             continue
         if grp:
             ax.annotate("official tech transcripts reach\n10 calls a quarter only from 2025", (QI["2025Q2"], 7.0),
@@ -994,7 +1000,7 @@ def fig7_sources(min_calls=10):
     else:
         footer(fig, "Quartr-based = MarketBeat, ROIC, stockanalysis.com and similar sites whose text traces back to Quartr. "
                     "The 45 machine transcripts of official audio are too few to plot.\nSame calls and sources as the "
-                    "keyword version; only the count of AI sentences changes. Source: sp493/model/results/call_scores.csv.",
+                    "keyword version; only the count of AI sentences changes. Source: " + CALL_SRC + ".",
                y=0.014)
     save(fig, "07_same_rise_every_source")
     pd.DataFrame(rows).to_csv(DATA / "07_core_share_by_source.csv", index=False)
