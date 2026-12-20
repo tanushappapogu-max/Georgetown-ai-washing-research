@@ -8,7 +8,8 @@ not_ai are left out of that coder's comparisons and counted.
 Reads   sp493/validation/labels/blind_tone/blind_tone_key.csv and the two coded sheets (default:
         labels/blind_tone/coded/blind_tone_sheet_<coder>_coded.csv; download each Google Sheet as CSV to that name),
         labels/jason_v3/validation_sample_v3_coding.csv, sp493/model/out/v2/human_labels/oof_predictions.csv
-Writes  sp493/validation/labels/blind_tone/results.md (counts and agreement only, no text)
+Writes  sp493/validation/labels/blind_tone/results.md and a tracked copy, sp493/validation/blind_tone_results.md
+        (counts and agreement only: no text, no per-sentence codes, so it can't unblind a coder)
 
 Usage: python3 sp493/validation/score_blind_tone.py [--tanush PATH] [--advik PATH]
 """
@@ -57,6 +58,24 @@ def compare(name_a, A, name_b, B, lines):
         f"{r} " + "/".join(str(v) for v in row) for r, row in zip(TONES, conf))
 
 
+def paired(name, C, M, H, lines, reps=2000, seed=20261217):
+    """Coder and model vs his tone on the same sentences, with a 95% range for the difference."""
+    common = [i for i in C if C[i] in TONES and M.get(i) in TONES and H.get(i) in TONES]
+    c, m, h = (np.array([X[i] for i in common]) for X in (C, M, H))
+    kc, km = cohen_kappa_score(c, h, labels=TONES), cohen_kappa_score(m, h, labels=TONES)
+    rng = np.random.default_rng(seed)
+    d = []
+    for _ in range(reps):
+        i = rng.integers(0, len(common), len(common))
+        if len(set(h[i])) > 1:
+            d.append(cohen_kappa_score(c[i], h[i], labels=TONES) - cohen_kappa_score(m[i], h[i], labels=TONES))
+    lo, hi = np.percentile(d, [2.5, 97.5])
+    both = sum(1 for x, y, z in zip(c, m, h) if x == y == "positive" and z == "neutral")
+    lines.append(f"| {name} | {len(common)} | {kc:.2f} | {km:.2f} | {kc - km:+.2f} ({lo:+.2f} to {hi:+.2f}) | "
+                 f"{sum((c == 'positive') & (h == 'neutral'))} / {sum((m == 'positive') & (h == 'neutral'))} "
+                 f"({both} the same) |")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     for c in ("tanush", "advik"):
@@ -87,9 +106,10 @@ def main():
                 p = [float(r[f"p_tone_{t}"]) for t in TONES]
                 model[s2i[r["item"]]] = TONES[int(np.argmax(p))]
     lines = ["# Blind tone check: do we agree with Prof. Schloetzer?", "",
-             f"{len(key)} of his AI sentences, coded by Tanush and Advik without seeing his codes "
-             "(build_blind_tone.py). Kappa: Cohen's, 0 = chance, 1 = perfect, 95% range from resampling sentences. "
-             "Positive-or-not kappa treats neutral and negative as one.", "",
+             f"{len(key)} of his AI sentences, coded by "
+             + (" and ".join(c.capitalize() for c in coders) or "nobody yet")
+             + " without seeing his codes (build_blind_tone.py). Kappa: Cohen's, 0 = chance, 1 = perfect, "
+             "95% range from resampling sentences. Positive-or-not kappa treats neutral and negative as one.", "",
              "| comparison | sentences | kappa (95% range) | positive-or-not kappa | same code |",
              "|---|---:|---|---:|---:|"]
     notes = []
@@ -102,6 +122,13 @@ def main():
         notes.append(compare("Model (v2, out-of-fold)", model, "his tone", his, lines))
         for c, codes in coders.items():
             compare("Model (v2, out-of-fold)", model, c.capitalize(), codes, lines)
+    if model and coders:
+        lines += ["", "Same sentences only (each coder's tone sentences that the model also has), so the coder and "
+                  "the model are compared on equal footing:", "",
+                  "| coder | sentences | coder vs his tone | model vs his tone | difference (95% range) | "
+                  "upbeat where he said neutral: coder / model |", "|---|---:|---:|---:|---|---|"]
+        for c, codes in coders.items():
+            paired(c.capitalize(), codes, model, his, lines)
     lines += ["", "Confusion counts (positive / neutral / negative):", ""] + [f"- {n}" for n in notes]
     lines += ["", "Left out: " + "; ".join(f"{c} marked {not_ai[c]} not_ai and left {blank[c]} blank"
                                           for c in coders) if coders else "No coded sheets yet."]
@@ -109,6 +136,7 @@ def main():
               "problem, not the model; write one rule with him. If we agree with him well above the model, the model "
               "is the problem; more hand codes and a retrain without the word-rule stage for tone."]
     (DIR / "results.md").write_text("\n".join(lines) + "\n")
+    (HERE / "blind_tone_results.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
 
 
