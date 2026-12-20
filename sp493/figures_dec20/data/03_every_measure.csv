@@ -1,0 +1,6 @@
+measure,before_pct,after_pct,before_lo,before_hi,after_lo,after_hi
+"Our hand codes, no model, 113 upbeat AI sentences",24.95,36.4,12.68,39.3,22.22,50.88
+"The model, corrected, all firms, every call",28.17,38.46,14.91,41.39,23.53,53.77
+"The model, corrected, tech firms",23.2,39.25,7.72,38.71,20.57,57.45
+"The model, corrected, non-tech firms",34.97,37.63,14.45,57.12,15.61,60.09
+"Your strict codes, no model, 90 upbeat AI sentences",57.66,69.73,33.48,77.15,36.92,86.89
