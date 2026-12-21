@@ -1,0 +1,8 @@
+date_2026,event,why_it_matters,commit,when
+Oct 28,Firm list locked,S&P 493: the S&P 500 minus the seven largest tech firms. Every call is used.,0feef69,before first model results
+Nov 21,Hand-coding sample drawn by a fixed rule,"A third from each era, fixed seed. Coders see the sentence and its neighbors: no firm, no date, no keyword flag.","74772d5, 876626e",before first model results
+Nov 22 to Dec 3,Model code written,"Pretraining on unlabeled text, then training with five-fold testing split by firm.","cf23771, 34b5fce",before first model results
+Dec 10,Prof. Schloetzer's 900 codes in; plan committed,"Main test, baseline and the rule for calling a winner, written down before training.",bf560e0,before first model results
+Dec 11,First results (run 1),"Reported as planned, including ""no clear difference"" from the keyword filter.",cb38130,after first model results
+Dec 12 to 13,"Second model (v2), our tone sample and the promise measure","Not in the Dec 10 plan. Disclosed as a second run, next to run 1. Our coders also saw no firm or date.","8bf9a6a, 4e5a41c",after first model results
+Dec 20,Blind tone check,Advik codes 50 of Prof. Schloetzer's sentences without seeing his codes.,001c7c1,after first model results

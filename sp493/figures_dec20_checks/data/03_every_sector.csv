@@ -1,0 +1,13 @@
+sector,change_pts,lo,hi,firms
+All S&P 493,6.09,5.01,7.3,487
+Energy,15.36,6.76,35.7,21
+Financials,9.8,6.3,12.65,75
+Consumer Discretionary,7.48,1.78,13.12,44
+Communication Services,6.76,0.69,13.83,17
+Information Technology,5.91,4.57,7.39,72
+Health Care,5.0,-0.38,10.64,60
+Consumer Staples,4.74,-1.69,12.7,33
+Utilities,4.69,-5.33,14.18,30
+Real Estate,4.29,-2.37,10.5,30
+Materials,3.61,-6.61,15.62,24
+Industrials,3.0,-0.32,6.94,81

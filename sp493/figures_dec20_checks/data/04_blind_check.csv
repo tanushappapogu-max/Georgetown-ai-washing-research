@@ -1,0 +1,4 @@
+who vs Prof. Schloetzer,sentences,kappa,lo,hi,same_code_pct
+"Advik, coding blind",44,0.689,0.465,0.873,84.091
+"Our model, never trained on these",44,0.609,0.352,0.822,79.545
+"difference, Advik minus model",44,0.079,-0.166,0.345,
